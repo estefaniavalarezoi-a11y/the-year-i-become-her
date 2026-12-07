@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6d9e6">
+<title>The Year I Become Her</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px;font-family:Manrope,system-ui,sans-serif;color:#4a2f45;
+ background:radial-gradient(ellipse 60% 45% at 10% 15%,rgba(246,184,206,.75),transparent 70%),radial-gradient(ellipse 55% 45% at 90% 85%,rgba(170,200,240,.8),transparent 70%),radial-gradient(ellipse 50% 40% at 80% 10%,rgba(214,196,240,.7),transparent 70%),#f3e6f0}
+.card{width:min(440px,100%);padding:38px 32px 32px;border-radius:32px;background:rgba(255,255,255,.55);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.7);box-shadow:0 30px 80px -30px rgba(120,70,120,.35);text-align:center}
+.star{width:34px;height:34px;margin:0 auto 10px;animation:tw 2.6s ease-in-out infinite;filter:drop-shadow(0 0 8px rgba(245,197,66,.8))}
+@keyframes tw{50%{transform:scale(1.15) rotate(12deg)}}
+h1{font-family:'Instrument Serif',serif;font-weight:400;font-size:44px;line-height:1;color:#8a4a74}
+.sub{font-family:'Instrument Serif',serif;font-style:italic;font-size:19px;color:#9a6a8c;margin:8px 0 26px}
+label{display:block;text-align:left;font-size:13px;color:#8a6a82;margin-bottom:6px}
+input{width:100%;font:inherit;font-size:16px;padding:14px 16px;border-radius:16px;border:1px solid rgba(160,120,160,.25);background:rgba(255,255,255,.8);color:#4a2f45;outline:none}
+input:focus{border-color:#d68fb4;box-shadow:0 0 0 4px rgba(230,150,190,.2)}
+button{width:100%;margin-top:14px;font:inherit;font-weight:600;font-size:15px;padding:14px;border:0;border-radius:999px;background:#4a2742;color:#fff;cursor:pointer}
+button:disabled{opacity:.6;cursor:default}
+.msg{margin-top:16px;font-size:14px;line-height:1.5;color:#7a4d6c;min-height:21px}
+.msg.err{color:#b2385f}
+.fine{margin-top:18px;font-size:12px;color:#a088a0}
+.loading .form{display:none}
+</style>
+</head>
+<body class="loading">
+<main class="card">
+  <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 6.6L21.5 9l-5.3 4.6L18 21l-6-3.8L6 21l1.8-7.4L2.5 9l6.9-.4z" fill="#f5c542"/></svg>
+  <h1>The Year I Become Her</h1>
+  <p class="sub">2027 · a new era of me</p>
+  <form class="form" id="form">
+    <label for="email">Your email</label>
+    <input id="email" type="email" autocomplete="email" inputmode="email" required placeholder="you@email.com">
+    <button id="go" type="submit">✦ Send my magic link</button>
+    <p class="fine">No password. We email you a link that opens your page.</p>
+  </form>
+  <p class="msg" id="msg" role="status">Opening your universe…</p>
+</main>
+<script type="module" src="/src/login.js"></script>
+</body>
+</html>
