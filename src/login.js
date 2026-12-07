@@ -37,7 +37,10 @@ $('#form').addEventListener('submit', async (e) => {
   msg('Sending…');
   const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: location.origin + '/' } });
   $('#go').disabled = false;
-  if (error) return msg(error.message, true);
+  if (error) {
+    const busy = /rate limit|too many|seconds/i.test(error.message);
+    return msg(busy ? 'Too many links for now ✦ Use the last email you got, or try again in about an hour.' : error.message, true);
+  }
   msg('✦ Check your email and tap the link to open your page. You can close this tab.');
 });
 
