@@ -1,5 +1,6 @@
 {
   "name": "the-year-i-become-her",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./dist" }
+  "assets": { "directory": "./dist" },
+  "preview_urls": false
 }
