@@ -1024,6 +1024,170 @@ body.night .yhc.yh-done[data-l="4"]{box-shadow:0 0 6px rgba(243,171,198,.55)}
 .yhpop p{margin:0;color:var(--mute)}.yhpop small{display:block;margin-top:8px;color:var(--mute);font-size:12px}
 .yhpop li em{font-style:normal;color:var(--mute);font-size:12px}
 @media(max-width:700px){.yhm{padding:22px 14px 20px}.yhhd h2{font-size:30px}.yhhd p{font-size:13.5px}.yhq{font-size:clamp(12.5px,3.9vw,17px)}.yhfoot{justify-content:center}.yhkey{justify-content:center;gap:10px;font-size:11.5px}.yhleg{font-size:11.5px}.yhseg button{padding:7px 12px;font-size:12px}}
+/* My Abundance (My Year): jars + income evolution. Prefix ab. */
+#abund .abin{max-width:780px;margin:0 auto}
+#abund .head{margin-bottom:16px}
+.abfit{display:block;max-width:100%;text-wrap:balance}
+.abkpi{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.abk{padding:16px 14px 15px;text-align:center;border-radius:22px;position:relative;overflow:hidden}
+.abk .abl{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.abk .abv{font-family:var(--serif);font-size:clamp(28px,4.2vw,40px);color:var(--head);line-height:1.1;margin-top:4px;font-variant-numeric:tabular-nums}
+.abk .abs{font-size:12.5px;color:var(--mute);margin-top:2px}
+.abk .abs button{text-decoration:underline;text-underline-offset:3px;color:var(--rose);font-size:inherit}
+.abbar{height:6px;border-radius:9px;background:light-dark(rgba(255,255,255,.6),rgba(255,255,255,.12));margin:9px auto 0;max-width:170px;overflow:hidden}
+.abbar i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#f6c3d8,#c9a6f2,#f7c948);transition:width 1.3s cubic-bezier(.2,.8,.2,1)}
+.abbar.wide{max-width:none;height:8px}
+.abk .abtw{position:absolute;color:#f7c948;font-size:10px;opacity:.7;text-shadow:0 0 6px rgba(247,201,72,.8);animation:abtw 3.4s ease-in-out infinite}
+@keyframes abtw{50%{opacity:.15;transform:scale(.7)}}
+.abacc{margin-top:12px;border-radius:22px;overflow:hidden}
+.abacc>.abh{width:100%;display:flex;align-items:center;gap:14px;padding:14px 18px;text-align:left}
+.abacc .abt{flex:1;min-width:0}
+.abacc .abt b{font-family:var(--serif);font-weight:400;font-size:24px;color:var(--head);display:block;line-height:1.15}
+.abacc .abt small{font-size:14px;color:var(--mute);font-family:var(--serif);font-style:italic}
+.abico{width:34px;height:34px;flex:0 0 34px;border-radius:50%;display:grid;place-items:center;background:light-dark(rgba(255,255,255,.55),rgba(255,255,255,.1));color:#e0a93a;font-size:15px}
+.abchev{width:30px;height:30px;flex:0 0 30px;border-radius:50%;display:grid;place-items:center;background:light-dark(rgba(255,255,255,.45),rgba(255,255,255,.08));transition:transform .55s cubic-bezier(.2,.8,.2,1);color:var(--mute)}
+.abacc.open .abchev{transform:rotate(180deg)}
+.abpw{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s cubic-bezier(.2,.8,.2,1)}
+.abacc.open .abpw{grid-template-rows:1fr}
+.abp{overflow:hidden;min-height:0}
+.abpi{padding:2px 18px 20px;opacity:0;transform:translateY(-8px);transition:opacity .35s,transform .5s}
+.abacc.open .abpi{opacity:1;transform:none;transition-delay:.15s}
+/* the shelf */
+.abshelf{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 10px;padding-top:6px}
+@media(max-width:640px){.abshelf{grid-template-columns:repeat(2,1fr)}}
+.abj{display:flex;flex-direction:column;align-items:center;text-align:center;padding:8px 4px 6px;border-radius:18px;transition:transform .35s,background .35s}
+.abj:hover{transform:translateY(-3px);background:light-dark(rgba(255,255,255,.3),rgba(255,255,255,.05))}
+.abjar{position:relative;width:74px;height:92px}
+.abjar svg{width:100%;height:100%;overflow:visible;display:block}
+.abjar::after{content:"";position:absolute;left:12%;right:12%;bottom:-4px;height:8px;border-radius:50%;background:radial-gradient(closest-side,light-dark(rgba(140,80,130,.22),rgba(0,0,0,.35)),transparent)}
+.abj .abn{font-family:var(--serif);font-size:18px;line-height:1.12;color:var(--head);margin-top:8px;max-width:100%;text-wrap:balance;overflow-wrap:anywhere}
+.abj .abm{font-size:12.5px;margin-top:2px;font-variant-numeric:tabular-nums}
+.abj .abm span{color:var(--mute)}
+.abnew .abjar svg path{stroke-dasharray:5 5}
+.abnew .abn{color:var(--mute)}
+.abliq{transition:transform 1.5s cubic-bezier(.3,.7,.2,1)}
+.abwv{animation:abwv 4.5s linear infinite}
+@keyframes abwv{to{transform:translateX(-60px)}}
+.abfl{animation:abfl 3.2s ease-in-out infinite}
+@keyframes abfl{50%{transform:translateY(-4px);opacity:.55}}
+.abgold svg{animation:abglow 3s ease-in-out infinite}
+@keyframes abglow{0%,100%{filter:drop-shadow(0 0 6px rgba(247,201,72,.45))}50%{filter:drop-shadow(0 0 14px rgba(247,201,72,.85))}}
+.abgold .ablid{fill:url(#abGoldLid)}
+.abfund{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#c8961f;margin-top:2px}
+body.night .abfund{color:#f7d77a}
+.abempty{font-family:var(--serif);font-style:italic;color:var(--mute);text-align:center;font-size:16px;padding:4px 0 2px}
+/* pop-up */
+.abov{position:fixed;inset:0;z-index:85;display:grid;place-items:center;padding:14px;background:rgba(70,40,80,.2);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;transition:opacity .4s}
+.abov[hidden]{display:none}.abov.on{opacity:1}
+body.night .abov{background:rgba(15,10,35,.4)}
+.abcard{position:relative;width:min(440px,100%);max-height:calc(100dvh - 28px);overflow:auto;overscroll-behavior:contain;border-radius:28px;padding:30px 22px 22px;color:var(--ink);
+ background:radial-gradient(120% 70% at 50% 0%,rgba(255,240,246,.98),rgba(240,232,252,.97) 55%,rgba(226,236,250,.97));border:1px solid rgba(255,255,255,.85);box-shadow:0 30px 80px -30px rgba(110,60,120,.55);transform:translateY(14px) scale(.96);opacity:0;transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .4s}
+.abov.on .abcard{transform:none;opacity:1}
+body.night .abcard{background:radial-gradient(120% 70% at 50% 0%,rgba(92,66,140,.98),rgba(58,46,104,.98) 60%,rgba(40,50,96,.98));border-color:rgba(255,255,255,.16);color:#f6e9f4}
+.abx{position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.55);font-size:18px;opacity:.75;z-index:3}
+body.night .abx{background:rgba(255,255,255,.1)}
+.absky{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(1.5px 1.5px at 12% 14%,#f7c948,transparent),radial-gradient(1px 1px at 84% 10%,#f7c948,transparent),radial-gradient(1.5px 1.5px at 92% 60%,#fff,transparent),radial-gradient(1px 1px at 7% 70%,#f7c948,transparent),radial-gradient(1px 1px at 52% 4%,#fff,transparent)}
+.abbody{position:relative}
+.abstep{animation:abin .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes abin{from{opacity:0;transform:translateY(8px)}}
+.abcard h3{font-size:30px;text-align:center;line-height:1.1;overflow-wrap:anywhere}
+.abcard .abwhy{font-family:var(--serif);font-style:italic;text-align:center;color:var(--mute);font-size:16px;margin-top:4px}
+.abeye{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);text-align:center;margin-bottom:4px}
+.abpj{position:relative;width:120px;height:150px;margin:0 auto 8px}
+.abpj .abjar{width:120px;height:150px}
+.abpj .abjar::after{bottom:-6px}
+.abdrop{position:absolute;left:50%;top:-26px;color:#f7c948;font-size:14px;text-shadow:0 0 8px rgba(247,201,72,.95);pointer-events:none;z-index:2;animation:abdrop 1s cubic-bezier(.5,0,.8,.6) forwards;opacity:0}
+@keyframes abdrop{0%{opacity:0;transform:translate(calc(-50% + var(--x)),0) scale(1)}15%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--x2)),var(--y)) scale(.4)}}
+.abburst{position:absolute;left:50%;top:45%;color:#f7c948;font-size:13px;text-shadow:0 0 10px rgba(247,201,72,.95);pointer-events:none;z-index:2;animation:abburst 1.6s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes abburst{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}20%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--tx)),calc(-50% + var(--ty))) scale(1) rotate(160deg)}}
+.abyay{text-align:center;font-family:var(--serif);font-size:22px;color:#c8961f;margin:2px 0 4px;animation:abin .8s}
+body.night .abyay{color:#f7d77a}
+.abst{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 4px;text-align:center}
+.abst div{padding:9px 4px;border-radius:16px;background:light-dark(rgba(255,255,255,.5),rgba(255,255,255,.07))}
+.abst small{display:block;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.abst b{font-family:var(--serif);font-weight:400;font-size:20px;color:var(--head);font-variant-numeric:tabular-nums}
+.abmeta{text-align:center;font-size:13px;color:var(--mute);margin-top:6px}
+.abdream{display:flex;justify-content:center;margin-top:8px}
+.abdream span{font-size:12.5px;padding:5px 12px;border-radius:999px;background:light-dark(rgba(255,255,255,.55),rgba(255,255,255,.08))}
+.abseg{display:flex;gap:4px;padding:4px;border-radius:999px;background:light-dark(rgba(255,255,255,.5),rgba(255,255,255,.08));margin:16px auto 10px;width:max-content;max-width:100%}
+.abseg button{padding:7px 14px;border-radius:999px;font-size:13px;color:var(--mute);white-space:nowrap}
+.abseg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.abform{display:grid;gap:8px}
+.abform .abrow{display:flex;gap:8px;flex-wrap:wrap}
+.abform .abrow>*{flex:1 1 120px}
+.abform input,.abform select,.abform textarea{width:100%;min-height:42px;padding:9px 12px;border-radius:14px;border:1px solid var(--line);background:var(--field,rgba(255,246,249,.8));font-size:16px;color:var(--ink)}
+.abform textarea{min-height:64px;resize:vertical}
+.abform label{display:grid;gap:4px;font-size:12.5px;color:var(--mute)}
+.abform .btn{justify-self:center}
+.abmsg{text-align:center;font-size:13px;color:var(--rose);min-height:18px}
+.absw{display:flex;gap:9px;flex-wrap:wrap}
+.absw button{width:28px;height:28px;border-radius:50%;border:2px solid transparent}
+.absw button[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 2px var(--rose)}
+.abhist{margin-top:14px}
+.abhist h4,.absec h4{font-family:var(--serif);font-weight:400;font-size:20px;color:var(--head);margin:0 0 6px;text-align:center}
+.ablist{max-height:220px;overflow:auto;display:grid;gap:6px;padding-right:2px}
+.abit{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:14px;background:light-dark(rgba(255,255,255,.5),rgba(255,255,255,.06));font-size:13.5px}
+.abit .abwho{flex:1;min-width:0}
+.abit .abwho small{display:block;color:var(--mute);font-size:12px;overflow-wrap:anywhere}
+.abit .abamt{font-variant-numeric:tabular-nums;white-space:nowrap}
+.abit .abamt.out{color:var(--mute)}
+.abmini{min-width:28px;height:28px;padding:0 8px;border-radius:999px;font-size:12.5px;color:var(--mute);background:light-dark(rgba(255,255,255,.5),rgba(255,255,255,.08));white-space:nowrap}
+.abmini.sure{background:var(--rose);color:#fff}
+.abmini.ok{background:var(--ink);color:var(--bg)}
+.abfoot .abmini{min-height:36px;padding:0 14px}
+.abfoot{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:16px;flex-wrap:wrap}
+.abdot{width:10px;height:10px;border-radius:50%;flex:0 0 10px}
+.abtag{font-size:10.5px;padding:2px 7px;border-radius:999px;background:light-dark(rgba(247,201,72,.22),rgba(247,201,72,.18));color:light-dark(#9a6a12,#f7d77a);margin-left:4px;white-space:nowrap}
+/* income evolution */
+.abgrow{text-align:center;font-family:var(--serif);font-style:italic;color:var(--mute);font-size:16px;margin-bottom:10px}
+.abov3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center}
+.abov3>div{padding:10px 6px;border-radius:16px;background:light-dark(rgba(255,255,255,.45),rgba(255,255,255,.06))}
+.abov3 small{display:block;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.abov3 b{font-family:var(--serif);font-weight:400;font-size:clamp(19px,2.6vw,24px);color:var(--head);font-variant-numeric:tabular-nums}
+.abov3 button.abedit{font-size:11.5px;color:var(--rose);text-decoration:underline;text-underline-offset:3px;display:block;margin:2px auto 0}
+.abgoalf{display:flex;gap:6px;justify-content:center;margin-top:6px}
+.abgoalf input{width:110px;min-height:34px;padding:4px 10px;border-radius:12px;border:1px solid var(--line);background:var(--field,rgba(255,246,249,.8));font-size:16px;text-align:center}
+.abynav{display:flex;align-items:center;justify-content:center;gap:10px;margin:16px 0 4px;font-family:var(--serif);font-size:20px;color:var(--head)}
+.abynav button{width:30px;height:30px;border-radius:50%;background:light-dark(rgba(255,255,255,.5),rgba(255,255,255,.08));color:var(--mute)}
+.abynav button:disabled{opacity:.3}
+.abchart{position:relative;width:100%;min-height:200px}
+.abchart svg{display:block;width:100%;overflow:visible}
+.abchart .abcol{cursor:pointer}
+.abchart .abcol .abtip{opacity:0;transition:opacity .25s}
+.abchart .abcol:hover .abtip,.abchart .abcol.sel .abtip{opacity:1}
+.abchart .abcol:hover .abhov{opacity:1}
+.abchart .abhov{opacity:0;transition:opacity .25s}
+.ablegend{display:flex;justify-content:center;gap:16px;font-size:12px;color:var(--mute);margin-top:4px;flex-wrap:wrap}
+.ablegend i{display:inline-block;width:18px;height:0;border-top:2.5px solid;vertical-align:middle;margin-right:6px;border-radius:2px}
+.ablegend i.dash{border-top-style:dashed}
+.absec{margin-top:18px;padding-top:14px;border-top:1px dashed var(--line)}
+.abmnav{display:flex;align-items:center;justify-content:center;gap:10px;font-size:14px;margin-bottom:8px}
+.abmnav button{width:26px;height:26px;border-radius:50%;background:light-dark(rgba(255,255,255,.5),rgba(255,255,255,.08));color:var(--mute)}
+.abmnav button:disabled{opacity:.3}
+.abstack{display:flex;height:10px;border-radius:9px;overflow:hidden;background:light-dark(rgba(255,255,255,.55),rgba(255,255,255,.1));margin:6px 0 10px}
+.abstack i{display:block;height:100%;transition:flex-grow .9s cubic-bezier(.2,.8,.2,1)}
+.absrc{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px 14px;font-size:13px}
+.absrc div{display:flex;align-items:center;gap:8px}
+.absrc span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.absrc em{font-style:normal;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.abpend{font-size:12.5px;text-align:center;margin-top:10px;color:light-dark(#9a6a12,#f7d77a)}
+.abcta{display:flex;justify-content:center;margin-top:12px}
+.abins{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;text-align:center}
+@media(max-width:700px){.abins{grid-template-columns:repeat(2,1fr)}.abins>div:last-child{grid-column:1/-1}}
+.abins>div{padding:10px 6px;border-radius:16px;background:light-dark(rgba(255,255,255,.45),rgba(255,255,255,.06))}
+.abins small{display:block;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);line-height:1.3}
+.abins b{font-family:var(--serif);font-weight:400;font-size:20px;color:var(--head);font-variant-numeric:tabular-nums;display:block;margin-top:2px}
+.abins em{font-style:normal;font-size:11.5px;color:var(--mute)}
+.abkind{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.abkind button{padding:6px 12px;border-radius:999px;font-size:12.5px;background:light-dark(rgba(255,255,255,.55),rgba(255,255,255,.08));color:var(--mute)}
+.abkind button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media(max-width:640px){
+ .abk{padding:13px 8px 12px}.abk .abl{font-size:10px;letter-spacing:.12em}
+ .abacc>.abh{padding:12px 14px;gap:10px}.abacc .abt b{font-size:21px}.abacc .abt small{font-size:13px}.abico{display:none}
+ .abpi{padding:2px 12px 16px}
+ .abov3 small{font-size:9.5px;letter-spacing:.06em}
+ .abcard{padding:28px 16px 18px}
+}
 </style>
 <script>if(!localStorage.getItem("tyibh-uid"))location.replace("/");</script><script type="module" src="/src/sync.js"></script></head>
 <body>
@@ -1420,6 +1584,24 @@ body.night #mnxModes button{background:rgba(255,255,255,.12)}
       <form id="numForm" class="row" style="margin-top:12px"><input type="text" id="numName" placeholder="Goal, like Pilates classes" aria-label="Number goal" style="flex:1;min-width:140px"><input type="number" id="numTarget" placeholder="Target" aria-label="Target" min="1" style="width:100px;flex:0 0 auto"><button class="btn sm dark">Add</button></form></div>
   </div>
 </section>
+<section class="band wrap" id="abund">
+ <div class="abin">
+  <div class="head"><h2>My Abundance</h2><p class="abfit" id="abSub">Little by little, I'm creating the life I dream of.</p></div>
+  <div class="abkpi">
+   <div class="abk glass"><i class="abtw" style="top:12px;left:16px">✦</i><div class="abl">Total saved</div><div class="abv" id="abTot">—</div><div class="abs abfit" id="abTotS"></div></div>
+   <div class="abk glass"><i class="abtw" style="top:14px;right:16px;animation-delay:1.2s">✦</i><div class="abl">Monthly income</div><div class="abv" id="abInc">—</div><div class="abs abfit" id="abIncS"></div><div class="abbar" id="abIncBar" hidden><i></i></div></div>
+  </div>
+  <div class="abacc glass" id="abAccJ">
+   <button type="button" class="abh" data-ab="acc" aria-expanded="false" aria-controls="abPJar"><span class="abico" aria-hidden="true">✦</span><span class="abt"><b>My Abundance Jars</b><small class="abfit">Every little contribution counts.</small></span><span class="abchev" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9l6 6 6-6"/></svg></span></button>
+   <div class="abpw" id="abPJar"><div class="abp"><div class="abpi"><div class="abshelf" id="abShelf"></div></div></div></div>
+  </div>
+  <div class="abacc glass" id="abAccI">
+   <button type="button" class="abh" data-ab="acc" aria-expanded="false" aria-controls="abPInc"><span class="abico" aria-hidden="true">☾</span><span class="abt"><b>My Income Evolution</b><small class="abfit">Watch my abundance grow.</small></span><span class="abchev" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9l6 6 6-6"/></svg></span></button>
+   <div class="abpw" id="abPInc"><div class="abp"><div class="abpi" id="abEvo"></div></div></div>
+  </div>
+ </div>
+</section>
+
 </div>
 </main>
 <button type="button" class="mostar" id="moStar" aria-label="A moment for you"><span class="mohalo"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5C12.9 8 14.6 10.4 22.5 12 14.6 13.6 12.9 16 12 22.5 11.1 16 9.4 13.6 1.5 12 9.4 10.4 11.1 8 12 1.5Z"/></svg><i class="mosp s1">✦</i><i class="mosp s2">✦</i><i class="mosp s3">✦</i><span class="motip">A moment for you</span></button>
@@ -1471,7 +1653,7 @@ const prog=d=>d.ms.length?Math.round(d.ms.filter(m=>m.done).length/d.ms.length*1
 const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return(h>>>0)/4294967295};
 let toastT;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),1800)};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));$('#saved').textContent='Saved'}catch(e){$('#saved').textContent='Not saved: browser storage is full';toast('Browser storage is full. Try a smaller photo.')}};
-S.moon=S.moon||{items:[],rel:0};S.agenda=S.agenda||{};S.feel=S.feel||{};S.moment=Object.assign({auto:true,hide:false,mS:'05:00',mE:'12:00',nS:'19:00',nE:'04:59',seen:{},done:{},aid:{},jar:{}},S.moment||{});S.her=S.her||{a:{},photo:'',mood:[],words:[],day:'',use:false};window.tyFeel={get:()=>S.feel,save:()=>save()};window.tyMoon={get:()=>S.moon,save:()=>save()};
+S.moon=S.moon||{items:[],rel:0};S.agenda=S.agenda||{};S.feel=S.feel||{};S.moment=Object.assign({auto:true,hide:false,mS:'05:00',mE:'12:00',nS:'19:00',nE:'04:59',seen:{},done:{},aid:{},jar:{}},S.moment||{});S.her=S.her||{a:{},photo:'',mood:[],words:[],day:'',use:false};window.tyFeel={get:()=>S.feel,save:()=>save()};window.tyMoon={get:()=>S.moon,save:()=>save()};window.tyAbund={get:()=>{if(!S.abund||typeof S.abund!=='object')S.abund={};const a=S.abund;a.cur=a.cur||'USD';['jars','streams','rec','goals'].forEach(k=>{if(!Array.isArray(a[k]))a[k]=[]});['inc','skip'].forEach(k=>{if(!a[k]||typeof a[k]!=='object'||Array.isArray(a[k]))a[k]={}});return a},save:()=>save(),dreams:()=>(S.dreams||[]).map(d=>({id:d.id,title:d.title}))};
 const commit=()=>{save();render()};
 const ask=msg=>new Promise(r=>{$('#askMsg').textContent=msg;$('#ask').classList.add('open');const done=v=>{$('#ask').classList.remove('open');$('#askYes').onclick=$('#askNo').onclick=null;r(v)};$('#askYes').onclick=()=>done(true);$('#askNo').onclick=()=>done(false)});
 const ICON={edit:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>',swap:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12a8 8 0 0114-5l2 2M20 12a8 8 0 01-14 5l-2-2M20 4v5h-5M4 20v-5h5"/></svg>',heart:f=>`<svg viewBox="0 0 24 24" fill="${f?'currentColor':'none'}" stroke="currentColor" stroke-width="1.6" style="width:16px;height:16px"><path d="M12 20s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.5-7 10-7 10z"/></svg>`,up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 15l6-6 6 6"/></svg>',down:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 9l6 6 6-6"/></svg>',del:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg>'};
@@ -1874,7 +2056,7 @@ function openDream(id){const d=S.dreams.find(x=>x.id===id);if(!d)return;const a=
  $('#modal').classList.add('open');$('#scrim').classList.add('open');$('#modal').dataset.id=id}
 /* ---------- editor drawer ---------- */
 let tab='cover',edDream=null;
-const TABS=[['cover','Cover'],['dreams','Dreams'],['areas','Areas'],['habits','Habits'],['aff','Affirmations'],['stories','Stories & audio'],['moment','A moment for you'],['backup','Backup']];
+const TABS=[['cover','Cover'],['dreams','Dreams'],['areas','Areas'],['habits','Habits'],['aff','Affirmations'],['stories','Stories & audio'],['moment','A moment for you'],['abund','My Abundance'],['backup','Backup']];
 function openEdit(t){tab=t||tab;edDream=null;$('#drawer').classList.add('open');$('#scrim').classList.add('open');$('#modal').classList.remove('open');$('#saved').textContent='Changes save automatically';renderEdit()}
 const field=(lab,key,val,area)=>`<label class="f">${lab}${area?`<textarea data-bind="${key}">${esc(val)}</textarea>`:`<input type="text" data-bind="${key}" value="${esc(val)}">`}</label>`;
 function renderEdit(){
@@ -1891,6 +2073,7 @@ function renderEdit(){
  if(tab==='aff')h=field('Main mantra','cover.mantra',c.mantra)+`<label class="f">Affirmations (one per line; one shows each morning)<textarea data-bind="aff" style="min-height:220px">${esc(S.aff.join('\n'))}</textarea></label>`+`<h3 style="font-size:20px">Favourites</h3>`+(S.favAff.map((q,i)=>`<div class="ed" style="grid-template-columns:minmax(0,1fr) auto"><span>${esc(q)}</span><button class="ib" data-act="unfav" data-i="${i}" aria-label="Remove favourite">${ICON.del}</button></div>`).join('')||'<p class="sm mute">Tap the heart under the daily mindset to save one.</p>');
  if(tab==='stories')h=(S.stories.map((s,i)=>`<label class="f">${esc(s.title)}<textarea data-story="${i}" style="min-height:160px">${esc(s.text)}</textarea></label><div class="row"><button class="btn sm" data-act="delStory" data-id="${s.id}">Delete story</button></div>`).join('')||'<p class="sm mute">No saved stories yet. Write one in the Manifestation studio.</p>')+'<p class="note">Your voice recordings and audio files are kept in your private cloud and synced across your devices.</p>';
  if(tab==='moment')h=momSettings();
+ if(tab==='abund')h=window.tyAbund&&tyAbund.settings?tyAbund.settings():'';
  if(tab==='backup')h=`<p>Download a complete copy of your universe in one file: every dream, photo, habit, journal, letter and story. Keep it somewhere safe, like iCloud or Drive.</p><button class="btn dark" data-act="dlBk" style="justify-self:start">Download my universe</button><label class="btn sm" style="justify-self:start;cursor:pointer">Restore from file<input type="file" id="bkFile" accept=".json,application/json" hidden></label><p class="sm mute" id="bkMsg"></p><p class="sm mute" style="margin-top:14px">Quick text backup:</p><button class="btn dark" data-act="copyBk" style="justify-self:start">Copy backup to clipboard</button><label class="f">Restore from a backup<textarea id="bkIn" placeholder="Paste a backup here"></textarea></label><button class="btn sm" data-act="restore" style="justify-self:start">Restore</button><button class="btn sm" data-act="reset" style="justify-self:start">Start over with an empty universe</button>`;
  $('#pane').innerHTML=h;
 }
@@ -2839,6 +3022,285 @@ function frame(ms){requestAnimationFrame(frame);if(!vis)return;if(cv.width<4)siz
  cx.save();blob(R*1.035,t-.35);cx.strokeStyle=night?'rgba(255,255,255,.5)':'rgba(232,140,185,.75)';cx.lineWidth=1.3;cx.stroke();cx.restore();
  if(has||b>0){for(let i=0;i<7;i++){const a=i*0.9+t*.05,r=Z*(.3+.06*Math.sin(t*.7+i)+b*.12),x=Z/2+Math.cos(a)*r,y=Z/2+Math.sin(a)*r,al=(.5+.4*Math.sin(t*1.1+i))*(has?1:b);const gg=cx.createRadialGradient(x,y,0,x,y,5);gg.addColorStop(0,`rgba(255,240,180,${al})`);gg.addColorStop(1,'rgba(255,240,180,0)');cx.fillStyle=gg;cx.beginPath();cx.arc(x,y,5,0,6.283);cx.fill()}}}
 show();addEventListener('tyfeel',()=>{if(fm.hidden)show()});requestAnimationFrame(frame);setInterval(()=>{if(fm.hidden)show()},60000)})();
+</script>
+<script>
+(()=>{const AB=window.tyAbund,root=document.getElementById('abund');if(!AB||!root)return;
+/* My Abundance: dream jars + income evolution. Data lives in S.abund (synced with the rest of her universe). */
+const q=(s,r=document)=>r.querySelector(s),qa=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const D=()=>AB.get(),save=()=>AB.save();
+const pad=n=>String(n).padStart(2,'0'),ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>ymd(new Date()),curM=()=>today().slice(0,7);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const MN=['January','February','March','April','May','June','July','August','September','October','November','December'],Ms=MN.map(m=>m.slice(0,3));
+const mName=m=>MN[+m.slice(5)-1],mLabel=m=>mName(m)+' '+m.slice(0,4);
+const prevM=m=>{let y=+m.slice(0,4),k=+m.slice(5)-1;if(k<1){k=12;y--}return y+'-'+pad(k)};
+const r2=n=>Math.round(n*100)/100;
+const YMIN=2026,YMAX=2028,DMIN='2026-12-01',DMAX='2028-12-31';
+const snd=k=>{try{window.uiSound&&uiSound(k)}catch(_){}};
+const night=()=>document.body.classList.contains('night');
+function money(n,compact){const c=D().cur||'USD',fr=!compact&&Math.abs(n%1)>.004;
+ try{return new Intl.NumberFormat('en-US',compact?{style:'currency',currency:c,notation:'compact',maximumFractionDigits:1}:{style:'currency',currency:c,minimumFractionDigits:fr?2:0,maximumFractionDigits:fr?2:0}).format(n)}catch(_){return c+' '+(+n).toFixed(fr?2:0)}}
+const num=v=>{const n=parseFloat(String(v).replace(',','.'));return isFinite(n)?r2(n):NaN};
+/* jars */
+const COL=[['#f9c9dc','#e9a3c4'],['#cfe0f7','#a9c2ee'],['#dccbf1','#b9a0e6'],['#fff0bf','#f5cf6e'],['#cfeedd','#9fd6b8'],['#ffdccb','#f3ad8f']];
+const bal=j=>r2((j.mv||[]).reduce((s,m)=>s+m.a,0));
+const pctOf=j=>j.goal>0?Math.max(0,Math.min(100,bal(j)/j.goal*100)):0;
+const pctTxt=p=>p>=100?'100%':p>0&&p<1?'<1%':Math.floor(p)+'%';
+const JP='M24 34 Q14 46 14 68 L14 130 Q14 142 30 142 L90 142 Q106 142 106 130 L106 68 Q106 46 96 34 Z';
+const liqY=p=>142-104*Math.min(1,p/100)-(p>0?0:6);
+function starsSvg(p){const h=104*Math.min(1,p/100),n=Math.round(Math.min(1,p/100)*7);return[...Array(n)].map((_,k)=>`<text class="abfl" style="animation-delay:${(k*.45).toFixed(2)}s" x="${24+(k*29)%70}" y="${(138-((k*37)%Math.max(8,h-8))).toFixed(1)}" font-size="${7+k%3*2}" fill="#fff8d6">✦</text>`).join('')}
+function jarSvg(j,key,p){const [a,b]=COL[j.c||0]||COL[0],id='ab'+key;
+ return `<svg viewBox="0 0 120 150" aria-hidden="true"><defs><linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient><clipPath id="${id}c"><path d="${JP}"/></clipPath></defs>
+ <rect class="ablid" x="32" y="12" width="56" height="16" rx="6" fill="#f3d7a0"/><path d="M30 28 h60" stroke="#e8c27f" stroke-width="2"/><path d="M38 17 h20" stroke="rgba(255,255,255,.7)" stroke-width="2" stroke-linecap="round"/>
+ <g clip-path="url(#${id}c)"><g class="abliq" style="transform:translateY(${liqY(p)}px)"><path class="abwv" d="M0 4 q15 -6 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 V200 H0Z" fill="url(#${id}g)"/></g><g class="abstars">${starsSvg(p)}</g></g>
+ <path d="${JP}" fill="rgba(255,255,255,.22)" stroke="rgba(150,110,170,.45)" stroke-width="1.5"/>
+ <path d="M26 56 Q22 90 27 122" stroke="rgba(255,255,255,.85)" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>`}
+function setLevel(box,p){const g=q('.abliq',box),s=q('.abstars',box);if(g)g.style.transform=`translateY(${liqY(p)}px)`;if(s)setTimeout(()=>{s.innerHTML=starsSvg(p)},700)}
+const NEWJ=`<svg viewBox="0 0 120 150" aria-hidden="true"><rect x="32" y="12" width="56" height="16" rx="6" fill="none" stroke="rgba(200,150,60,.55)" stroke-width="1.5" stroke-dasharray="4 4"/><path d="${JP}" fill="rgba(255,255,255,.18)" stroke="rgba(150,110,170,.5)" stroke-width="1.5"/><text x="60" y="100" text-anchor="middle" font-size="34" font-family="Instrument Serif,Georgia,serif" fill="currentColor" opacity=".55">+</text></svg>`;
+/* income */
+const SCOL=['#e9a3c4','#a9c2ee','#b9a0e6','#f2c55c','#8fcfae','#f3ad8f','#d39bd6','#86c3d6'];
+const stream=id=>D().streams.find(s=>s.id===id)||{n:'Other',c:'#c9b8d8'};
+const ents=m=>D().inc[m]||[];
+const mTotal=m=>{const e=D().inc[m];return e&&e.length?r2(e.reduce((s,x)=>s+x.a,0)):null};
+function goalFor(m){const g=D().goals.slice().sort((a,b)=>a.from<b.from?-1:1);if(!g.length)return null;let v=g[0].v;for(const x of g)if(x.from<=m)v=x.v;return v}
+function pending(m){const d=D(),have=new Set(ents(m).map(x=>x.rid).filter(Boolean)),sk=d.skip[m]||[];return d.rec.filter(r=>r.from<=m&&(!r.to||m<=r.to)&&m<=curM()&&!have.has(r.id)&&!sk.includes(r.id))}
+const yMonths=y=>[...Array(12)].map((_,i)=>y+'-'+pad(i+1));
+/* one line when it fits (a little smaller), otherwise two even lines */
+function fit(el,min){if(!el||!el.clientWidth)return;el.style.fontSize='';el.style.whiteSpace='nowrap';const max=parseFloat(getComputedStyle(el).fontSize);let f=max;while(el.scrollWidth>el.clientWidth+1&&f>min){f-=.5;el.style.fontSize=f+'px'}if(el.scrollWidth>el.clientWidth+1){el.style.whiteSpace='';el.style.fontSize=''}}
+function fitAll(){qa('.abfit',root).forEach(el=>fit(el,el.id==='abSub'?13:el.tagName==='SMALL'&&el.closest('.abov3')?8:11))}
+/* gentle count-up */
+function tween(el,to,fmt){const from=+el.dataset.v||0;el.dataset.v=to;if(!el.isConnected||from===to||matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=fmt(to);return}const t0=performance.now();const st=t=>{const k=Math.min(1,(t-t0)/900),e=1-Math.pow(1-k,3);el.textContent=fmt(from+(to-from)*e);if(k<1)requestAnimationFrame(st);else el.textContent=fmt(to)};requestAnimationFrame(st)}
+/* ---------- overview ---------- */
+function renderTop(){const d=D(),tot=r2(d.jars.reduce((s,j)=>s+bal(j),0)),n=d.jars.length;
+ tween(q('#abTot'),tot,v=>money(Math.round(v*100)/100));
+ q('#abTotS').textContent=n?`Across ${n} dream fund${n>1?'s':''}`:'My first dream fund awaits';
+ const m=curM(),t=mTotal(m),g=goalFor(m),bar=q('#abIncBar');
+ if(t==null){q('#abInc').dataset.v=0;q('#abInc').textContent='—'}else tween(q('#abInc'),t,v=>money(Math.round(v*100)/100));
+ const sub=q('#abIncS');
+ if(g){const p=t?t/g*100:0;sub.textContent=t==null?`Nothing logged in ${mName(m)} yet`:`${Math.round(p)}% of my ${money(g)} goal`;bar.hidden=false;requestAnimationFrame(()=>{q('i',bar).style.width=Math.min(100,p)+'%'})}
+ else{sub.innerHTML=`<button type="button" data-ab="setgoal">Set my dream income</button>`;bar.hidden=true}
+ fitAll()}
+/* ---------- accordions ---------- */
+function toggleAcc(btn){const acc=btn.closest('.abacc'),open=!acc.classList.contains('open');qa('.abacc',root).forEach(a=>{const o=a===acc&&open;a.classList.toggle('open',o);q('.abh',a).setAttribute('aria-expanded',o)});
+ if(open&&acc.id==='abAccI'){renderEvo();setTimeout(()=>drawChart(true),120)}
+ if(open)setTimeout(()=>{const r=acc.getBoundingClientRect();if(r.top<70||r.top>innerHeight*.6)acc.scrollIntoView({behavior:'smooth',block:'start'})},420)}
+/* ---------- jars shelf ---------- */
+function renderShelf(){const d=D();q('#abShelf').innerHTML=d.jars.map(j=>{const p=pctOf(j),full=p>=100;
+ return `<button type="button" class="abj" data-ab="jar" data-id="${j.id}" aria-label="${esc(j.n)}, ${esc(money(bal(j)))} saved, ${pctTxt(p)}"><span class="abjar${full?' abgold':''}">${jarSvg(j,'s'+j.id,p)}</span><span class="abn">${esc(j.n)}</span><span class="abm">${esc(money(bal(j)))} <span>· ${pctTxt(p)}</span></span>${full?'<span class="abfund">✦ fully funded</span>':''}</button>`}).join('')
+ +`<button type="button" class="abj abnew" data-ab="newjar"><span class="abjar">${NEWJ}</span><span class="abn">New jar</span><span class="abm"><span>for any dream</span></span></button>`}
+/* ---------- pop-up ---------- */
+let ov,body,popKind='',popId='';
+function mkPop(){ov=document.createElement('div');ov.className='abov';ov.hidden=true;ov.innerHTML='<div class="abcard" role="dialog" aria-modal="true"><button type="button" class="abx" data-ab="close" aria-label="Close">×</button><div class="absky" aria-hidden="true"></div><div class="abbody"></div></div><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="abGoldLid" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1b8"/><stop offset=".5" stop-color="#f7c948"/><stop offset="1" stop-color="#e0a93a"/></linearGradient></defs></svg>';document.body.appendChild(ov);body=q('.abbody',ov);
+ ov.addEventListener('pointerdown',e=>{if(e.target===ov)closePop()})}
+function openPop(kind,id,html){if(!ov)mkPop();popKind=kind;popId=id;body.innerHTML=`<div class="abstep">${html}</div>`;if(ov.hidden){ov.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>ov.classList.add('on')))}q('.abcard',ov).scrollTop=0}
+function closePop(){if(!ov||ov.hidden)return;ov.classList.remove('on');popKind='';setTimeout(()=>{if(!ov.classList.contains('on'))ov.hidden=true},420)}
+addEventListener('keydown',e=>{if(e.key==='Escape'&&ov&&!ov.hidden)closePop()});
+/* two-tap confirm for removals */
+function sure(btn){if(btn.classList.contains('sure'))return true;qa('.abmini.sure',ov).forEach(b=>{b.classList.remove('sure');b.textContent=b.dataset.t||'×'});btn.dataset.t=btn.textContent;btn.classList.add('sure');btn.textContent=btn.dataset.sure||'Remove?';clearTimeout(btn._t);btn._t=setTimeout(()=>{btn.classList.remove('sure');btn.textContent=btn.dataset.t},3500);return false}
+/* ---------- jar pop-up ---------- */
+let jMode='in';
+const dreams=()=>{try{return AB.dreams()||[]}catch(_){return[]}};
+function jarView(id,anim){const j=D().jars.find(x=>x.id===id);if(!j)return closePop();const p=pctOf(j),b=bal(j),left=Math.max(0,r2(j.goal-b));
+ const sp=anim?anim.from:p,dr=j.dream&&dreams().find(x=>x.id===j.dream);
+ let when='';if(j.date){const t=new Date(j.date+'T12:00'),now=new Date(),mo=(t.getFullYear()-now.getFullYear())*12+t.getMonth()-now.getMonth();when=` · by ${Ms[t.getMonth()]} ${t.getDate()}, ${t.getFullYear()}`+(p<100&&mo>0?` · ${mo} month${mo>1?'s':''} to go`:'')}
+ const mv=(j.mv||[]).slice().sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:0);
+ openPop('jar',id,`<p class="abeye">My abundance jar</p>
+ <div class="abpj" id="abPJ"><span class="abjar${sp>=100?' abgold':''}">${jarSvg(j,'p'+j.id,sp)}</span></div>
+ <div id="abYay">${sp>=100?'<p class="abyay">This dream is fully funded ✦</p>':''}</div>
+ <h3>${esc(j.n)}</h3>${j.why?`<p class="abwhy">${esc(j.why)}</p>`:''}
+ <div class="abst"><div><small>Saved</small><b>${esc(money(b))}</b></div><div><small>Goal</small><b>${esc(money(j.goal))}</b></div><div><small>To go</small><b>${esc(money(left))}</b></div></div>
+ <div class="abbar wide"><i style="width:${anim?Math.min(100,anim.from):p}%"></i></div><p class="abmeta">${pctTxt(p)} funded${esc(when)}</p>
+ ${dr?`<div class="abdream"><span>✦ For my dream: ${esc(dr.title)}</span></div>`:''}
+ <div class="abseg" role="group" aria-label="Add or withdraw"><button type="button" data-ab="jmode" data-v="in" aria-pressed="${jMode==='in'}">Add money</button><button type="button" data-ab="jmode" data-v="out" aria-pressed="${jMode==='out'}">Withdraw</button></div>
+ <form class="abform" id="abMv"><div class="abrow"><input type="number" id="abMvA" inputmode="decimal" min="0.01" step="0.01" placeholder="Amount" aria-label="Amount" required><input type="date" id="abMvD" value="${today()}" min="${DMIN}" max="${DMAX}" aria-label="Date" required></div><input type="text" id="abMvT" maxlength="80" placeholder="A little note (optional)" aria-label="Note"><button class="btn dark sm" id="abMvB">${jMode==='in'?'✦ Add to my jar':'Take it out'}</button><p class="abmsg" id="abMvM" role="status"></p></form>
+ <div class="abhist"><h4>History</h4>${mv.length?`<div class="ablist">${mv.map(m=>`<div class="abit"><span class="abwho">${m.a>0?'Added':'Withdrawn'}<small>${esc(fmtD(m.d))}${m.t?' · '+esc(m.t):''}</small></span><span class="abamt${m.a<0?' out':''}">${m.a>0?'+':'−'}${esc(money(Math.abs(m.a)))}</span><button type="button" class="abmini" data-ab="mvdel" data-id="${m.id}" aria-label="Remove this entry">×</button></div>`).join('')}</div>`:'<p class="abempty">Your first contribution will appear here.</p>'}</div>
+ <div class="abfoot"><button type="button" class="btn sm" data-ab="jedit">Edit my jar</button><button type="button" class="abmini" data-ab="jdel" data-sure="Delete this jar?">Delete jar</button></div>`);
+ if(anim)requestAnimationFrame(()=>animJar(j,anim))}
+const fmtD=d=>{const t=new Date(d+'T12:00');return `${Ms[t.getMonth()]} ${t.getDate()}, ${t.getFullYear()}`};
+function animJar(j,{from,to,add,celebrate}){const box=q('#abPJ');if(!box)return;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(add&&!reduce)for(let i=0;i<7;i++){const s=document.createElement('span');s.className='abdrop';s.textContent='✦';s.style.setProperty('--x',(Math.random()*40-20).toFixed(0)+'px');s.style.setProperty('--x2',(Math.random()*30-15).toFixed(0)+'px');s.style.setProperty('--y',(150-104*Math.min(1,to/100)+10).toFixed(0)+'px');s.style.animationDelay=(i*.09)+'s';s.style.fontSize=(10+Math.random()*7).toFixed(0)+'px';box.appendChild(s);setTimeout(()=>s.remove(),1900)}
+ setTimeout(()=>{setLevel(box,to);const bar=q('.abbar.wide i',ov);if(bar)bar.style.width=Math.min(100,to)+'%'},add&&!reduce?520:60);
+ if(celebrate)setTimeout(()=>{const jr=q('.abjar',box);jr.classList.add('abgold');snd('done');if(!reduce)for(let i=0;i<16;i++){const s=document.createElement('span');s.className='abburst';s.textContent=i%3?'✦':'✧';const a=i/16*Math.PI*2,r=70+Math.random()*40;s.style.setProperty('--tx',(Math.cos(a)*r).toFixed(0)+'px');s.style.setProperty('--ty',(Math.sin(a)*r).toFixed(0)+'px');s.style.animationDelay=(Math.random()*.25).toFixed(2)+'s';box.appendChild(s);setTimeout(()=>s.remove(),2200)}
+  q('#abYay').innerHTML='<p class="abyay">This dream is fully funded ✦</p>'},add&&!reduce?2000:600)}
+function jarForm(id){const j=id?D().jars.find(x=>x.id===id):null,c=j?j.c||0:D().jars.length%COL.length;
+ openPop('jform',id||'',`<p class="abeye">${j?'Edit my jar':'A new abundance jar'}</p><h3>${j?esc(j.n):'What am I saving for?'}</h3>
+ <form class="abform" id="abJF" style="margin-top:14px" data-c="${c}">
+ <label>Name of my dream fund<input type="text" id="abJn" maxlength="40" required value="${esc(j?j.n:'')}" placeholder="Like My trip, My new laptop"></label>
+ <label>Why it matters<textarea id="abJw" maxlength="140" placeholder="My motivation (optional)">${esc(j?j.why:'')}</textarea></label>
+ <div class="abrow"><label>Goal amount<input type="number" id="abJg" inputmode="decimal" min="1" step="0.01" required value="${j?j.goal:''}"></label>${j?'':`<label>Already saved<input type="number" id="abJs" inputmode="decimal" min="0" step="0.01" placeholder="0"></label>`}</div>
+ <label>Liquid color<span class="absw" role="radiogroup">${COL.map((x,k)=>`<button type="button" data-ab="jcol" data-c="${k}" aria-label="Color ${k+1}" aria-pressed="${k===c}" style="background:linear-gradient(${x[0]},${x[1]})"></button>`).join('')}</span></label>
+ <div class="abrow"><label>Target date (optional)<input type="date" id="abJd" min="${DMIN}" max="${DMAX}" value="${j&&j.date||''}"></label>
+ <label>Link to a dream (optional)<select id="abJr"><option value="">None</option>${dreams().map(x=>`<option value="${esc(x.id)}"${j&&j.dream===x.id?' selected':''}>${esc(x.title)}</option>`).join('')}</select></label></div>
+ <p class="abmsg" id="abJM" role="status"></p>
+ <div class="abfoot" style="margin-top:4px">${j?'<button type="button" class="btn sm" data-ab="jback">Cancel</button>':''}<button class="btn dark sm">${j?'Save changes':'✦ Create my jar'}</button></div></form>`);
+ if(!j)setTimeout(()=>{const n=q('#abJn');n&&n.focus({preventScroll:true})},350)}
+function saveJar(f){const id=popId,n=q('#abJn').value.trim(),g=num(q('#abJg').value);
+ if(!n||!(g>0)){q('#abJM').textContent='Give it a name and a goal ✦';return}
+ const d=D(),data={n,why:q('#abJw').value.trim(),goal:g,c:+f.dataset.c||0,date:q('#abJd').value||'',dream:q('#abJr').value||''};
+ if(id){const j=d.jars.find(x=>x.id===id);Object.assign(j,data);j.full=pctOf(j)>=100;save();renderAll();jarView(id);return}
+ const s=num(q('#abJs').value),j={id:'j'+uid(),...data,mv:[],at:today()};if(s>0)j.mv.push({id:'m'+uid(),d:today(),a:s,t:'Starting amount'});j.full=pctOf(j)>=100;
+ d.jars.push(j);save();renderAll();snd('chime');jarView(j.id,s>0?{from:0,to:pctOf(j),add:true}:null)}
+function addMove(){const j=D().jars.find(x=>x.id===popId);if(!j)return;const a=num(q('#abMvA').value),dt=q('#abMvD').value||today(),t=q('#abMvT').value.trim(),msg=q('#abMvM');
+ if(!(a>0)){msg.textContent='Write an amount ✦';return}
+ if(dt<DMIN||dt>DMAX){msg.textContent='Choose a date between Dec 2026 and Dec 2028';return}
+ if(jMode==='out'&&a>bal(j)+.001){msg.textContent=`There's ${money(bal(j))} in this jar`;return}
+ const from=pctOf(j);j.mv.push({id:'m'+uid(),d:dt,a:jMode==='in'?a:-a,t});const to=pctOf(j),celebrate=jMode==='in'&&to>=100&&!j.full;j.full=to>=100;
+ save();renderAll();if(jMode==='in')snd('chime');jarView(j.id,{from,to,add:jMode==='in',celebrate})}
+function delMove(mid){const j=D().jars.find(x=>x.id===popId);if(!j)return;const m=j.mv.find(x=>x.id===mid);if(!m)return;
+ if(bal(j)-m.a<-.001){const msg=q('#abMvM');if(msg)msg.textContent='Remove the withdrawal first, so the jar never goes below zero';return}
+ const from=pctOf(j);j.mv=j.mv.filter(x=>x!==m);j.full=pctOf(j)>=100;save();renderAll();jarView(j.id,{from,to:pctOf(j)})}
+/* ---------- income evolution ---------- */
+let cy=Math.min(YMAX,Math.max(2027,new Date().getFullYear())),selM='';
+function pickSel(){const ms=yMonths(cy);if(selM&&selM.startsWith(cy+'-'))return;const c=curM();selM=ms.includes(c)?c:([...ms].reverse().find(m=>mTotal(m)!=null)||ms[0])}
+function renderEvo(){const el=q('#abEvo');pickSel();const m=curM(),t=mTotal(m),g=goalFor(m),p=g&&t?t/g*100:0;
+ el.innerHTML=`<p class="abgrow">Growing into abundance.</p>
+ <div class="abov3"><div><small class="abfit">Current monthly</small><b>${t==null?'—':esc(money(t))}</b></div><div><small class="abfit">Dream monthly</small><b>${g?esc(money(g)):'—'}</b><button type="button" class="abedit" data-ab="setgoal">${g?'Change':'Set it'}</button></div><div><small class="abfit">Of my goal</small><b>${g?Math.round(p)+'%':'—'}</b></div></div>
+ <div id="abGoalF"></div>
+ <div class="abbar wide" style="margin-top:12px"><i id="abEvoBar"></i></div>
+ <div class="abynav"><button type="button" data-ab="yr" data-d="-1" aria-label="Previous year"${cy<=YMIN?' disabled':''}>‹</button><span>${cy}</span><button type="button" data-ab="yr" data-d="1" aria-label="Next year"${cy>=YMAX?' disabled':''}>›</button></div>
+ <div class="abchart" id="abChart"></div>
+ <div class="ablegend"><span><i id="abLgI"></i>My income</span><span><i class="dash" id="abLgG"></i>My dream income</span></div>
+ <div class="absec" id="abStreams"></div>
+ <div class="absec" id="abIns"></div>`;
+ requestAnimationFrame(()=>{const b=q('#abEvoBar');if(b)b.style.width=Math.min(100,p)+'%';fitAll()});legendColors();renderStreams();renderIns();chartRO()}
+function renderStreams(){const el=q('#abStreams');if(!el)return;const ms=yMonths(cy),i=ms.indexOf(selM),e=ents(selM),t=mTotal(selM),pd=pending(selM);
+ const by={};e.forEach(x=>{by[x.s]=(by[x.s]||0)+x.a});const rows=Object.entries(by).sort((a,b)=>b[1]-a[1]);
+ el.innerHTML=`<h4>My Streams of Abundance</h4>
+ <div class="abmnav"><button type="button" data-ab="sm" data-d="-1" aria-label="Previous month"${i<=0?' disabled':''}>‹</button><span><b style="font-weight:600">${mLabel(selM)}</b>${t!=null?' · '+esc(money(t)):''}</span><button type="button" data-ab="sm" data-d="1" aria-label="Next month"${i>=11?' disabled':''}>›</button></div>
+ ${rows.length?`<div class="abstack">${rows.map(([s,a])=>`<i style="flex-grow:${a};background:${stream(s).c}" title="${esc(stream(s).n)}"></i>`).join('')}</div><div class="absrc">${rows.map(([s,a])=>`<div><i class="abdot" style="background:${stream(s).c}"></i><span>${esc(stream(s).n)}</span><em>${esc(money(a))} · ${t>0?Math.round(a/t*100):0}%</em></div>`).join('')}</div>`:`<p class="abempty">No income logged for ${mName(selM)}.</p>`}
+ ${pd.length?`<p class="abpend">✦ ${pd.length} expected income${pd.length>1?'s':''} to confirm</p>`:''}
+ <div class="abcta"><button type="button" class="btn sm dark" data-ab="month" data-m="${selM}">${e.length||pd.length?'Open '+mName(selM):'+ Add income'}</button></div>`}
+function renderIns(){const el=q('#abIns');if(!el)return;const ms=yMonths(cy),vals=ms.map(mTotal),have=ms.filter((m,i)=>vals[i]!=null);
+ if(!have.length){el.innerHTML=`<h4>Income Insights</h4><p class="abempty">My insights will appear as I log my income.</p>`;return}
+ const yt=r2(have.reduce((s,m)=>s+mTotal(m),0)),avg=yt/have.length,hi=have.reduce((a,m)=>mTotal(m)>mTotal(a)?m:a,have[0]);
+ const c=curM(),tc=mTotal(c),tp=mTotal(prevM(c));let gr='<b>—</b><em>Needs two months</em>';
+ if(tc!=null&&tp!=null&&tp>0){const g=(tc-tp)/tp*100;gr=`<b>${g>=0?'+':'−'}${Math.abs(g).toFixed(Math.abs(g)<10?1:0)}%</b><em>vs ${Ms[+prevM(c).slice(5)-1]}</em>`}
+ el.innerHTML=`<h4>Income Insights</h4><div class="abins">
+ <div><small>This month</small><b>${tc==null?'—':esc(money(tc))}</b><em>${Ms[+c.slice(5)-1]} ${c.slice(0,4)}</em></div>
+ <div><small>This year</small><b>${esc(money(yt))}</b><em>${cy}</em></div>
+ <div><small>Monthly average</small><b>${esc(money(Math.round(avg)))}</b><em>${have.length} month${have.length>1?'s':''}</em></div>
+ <div><small>Highest month</small><b>${esc(money(mTotal(hi)))}</b><em>${mName(hi)}</em></div>
+ <div><small>Growth</small>${gr}</div></div>`}
+/* ---------- chart ---------- */
+let prev=null,raf=0,ro=null,lastW=0;
+function chartRO(){const el=q('#abChart');if(!el)return;if(ro)ro.disconnect();ro=new ResizeObserver(()=>{const w=Math.round(el.clientWidth);if(lastW&&w&&w!==lastW)drawChart(false)});ro.observe(el)}
+function legendColors(){const C=cols();const a=q('#abLgI'),b=q('#abLgG');if(a)a.style.borderColor=C.inc;if(b)b.style.borderColor=C.goal}
+const cols=()=>night()?{inc:'#f6b8d4',fill:'#f6b8d4',goal:'#f7d77a',grid:'rgba(255,255,255,.12)',txt:'rgba(240,225,245,.7)',dot:'#2e2552',sel:'rgba(255,255,255,.08)'}:{inc:'#d47fa6',fill:'#e9a3c4',goal:'#dcae3f',grid:'rgba(120,80,120,.12)',txt:'rgba(110,80,110,.75)',dot:'#fff',sel:'rgba(255,255,255,.3)'};
+function nice(v){if(v<=0)return 100;const p=Math.pow(10,Math.floor(Math.log10(v))),f=v/p;return (f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*p}
+function smooth(pts){if(pts.length<2)return'';let d=`M${pts[0][0]},${pts[0][1]}`;for(let i=0;i<pts.length-1;i++){const p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2,t=.18;d+=` C${p1[0]+(p2[0]-p0[0])*t},${p1[1]+(p2[1]-p0[1])*t} ${p2[0]-(p3[0]-p1[0])*t},${p2[1]-(p3[1]-p1[1])*t} ${p2[0]},${p2[1]}`}return d}
+function drawChart(anim){const box=q('#abChart');if(!box)return;const W=Math.round(box.clientWidth);if(!W)return;
+ const ms=yMonths(cy),inc=ms.map(mTotal),gl=ms.map(goalFor),all=[...inc,...gl].filter(v=>v!=null),top=nice(Math.max(1,...all)*1.12);
+ const next={inc,gl,top};cancelAnimationFrame(raf);lastW=W;
+ if(anim&&!prev)prev={inc:inc.map(v=>v==null?null:0),gl:gl.map(v=>v==null?null:0),top};
+ if(!anim||!prev||matchMedia('(prefers-reduced-motion: reduce)').matches){paint(box,W,next,next,1);prev=next;return}
+ const from=prev,t0=performance.now();const st=t=>{const k=Math.min(1,(t-t0)/850),e=1-Math.pow(1-k,3);paint(box,W,from,next,e);if(k<1)raf=requestAnimationFrame(st);else prev=next};raf=requestAnimationFrame(st)}
+function paint(box,W,A,B,e){const C=cols(),mob=W<520,H=mob?190:230,L=mob?40:50,R=10,T=22,Bt=26,ms=yMonths(cy),cur=curM();
+ const top=A.top+(B.top-A.top)*e,x=i=>L+(W-L-R)*(i+.5)/12,y=v=>T+(H-T-Bt)*(1-v/top);
+ const lerp=(a,b)=>b==null?null:a==null?b*e:a+(b-a)*e;
+ const inc=B.inc.map((v,i)=>lerp(A.inc[i],v)),gl=B.gl.map((v,i)=>lerp(A.gl[i]!=null?A.gl[i]:v,v));
+ let s=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="My income in ${cy}, month by month"><defs><linearGradient id="abFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.fill}" stop-opacity=".38"/><stop offset="1" stop-color="${C.fill}" stop-opacity="0"/></linearGradient></defs>`;
+ for(let k=0;k<=4;k++){const v=B.top*k/4,yy=T+(H-T-Bt)*(1-k/4);s+=`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="${C.grid}" stroke-dasharray="${k?'2 5':''}"/><text x="${L-8}" y="${yy+4}" text-anchor="end" font-size="10.5" fill="${C.txt}">${k?esc(money(v,true)):'0'}</text>`}
+ const sel=ms.indexOf(selM);if(sel>=0)s+=`<rect x="${x(sel)-(W-L-R)/24}" y="${T-12}" width="${(W-L-R)/12}" height="${H-T-Bt+12}" rx="10" fill="${C.sel}"/>`;
+ /* income segments */
+ let seg=[],segs=[];inc.forEach((v,i)=>{if(v==null){if(seg.length)segs.push(seg);seg=[]}else seg.push([x(i),y(v)])});if(seg.length)segs.push(seg);
+ segs.forEach(p=>{if(p.length>1){const d=smooth(p);s+=`<path d="${d} L${p[p.length-1][0]},${y(0)} L${p[0][0]},${y(0)} Z" fill="url(#abFill)"/><path d="${d}" fill="none" stroke="${C.inc}" stroke-width="2.4" stroke-linecap="round"/>`}});
+ /* dream line */
+ const gp=gl.map((v,i)=>v==null?null:[x(i),y(v)]).filter(Boolean);if(gp.length>1)s+=`<path d="M${gp.map(p=>p.join(',')).join(' L')}" fill="none" stroke="${C.goal}" stroke-width="1.8" stroke-dasharray="6 6" stroke-linecap="round" opacity=".9"/>`;
+ else if(gp.length===1)s+=`<line x1="${gp[0][0]-12}" x2="${gp[0][0]+12}" y1="${gp[0][1]}" y2="${gp[0][1]}" stroke="${C.goal}" stroke-width="1.8" stroke-dasharray="4 4"/>`;
+ /* months, dots, hit areas */
+ ms.forEach((m,i)=>{const v=inc[i],has=B.inc[i]!=null,cx=x(i),lab=mob?MN[i][0]:Ms[i];
+  s+=`<g class="abcol${i===sel?' sel':''}" data-ab="month" data-m="${m}" role="button" tabindex="0" aria-label="${mLabel(m)}${has?': '+esc(money(B.inc[i])):', no data'}"><rect x="${cx-(W-L-R)/24}" y="0" width="${(W-L-R)/12}" height="${H}" fill="transparent"/>`;
+  if(has){s+=`<circle class="abhov" cx="${cx}" cy="${y(v)}" r="9" fill="${C.inc}" opacity="0" style="opacity:0"/><circle cx="${cx}" cy="${y(v)}" r="4.6" fill="${C.dot}" stroke="${C.inc}" stroke-width="2.2"/>`;
+   const ty=Math.max(12,y(v)-13);s+=`<text class="abtip" x="${Math.min(W-R-4,Math.max(L+4,cx))}" y="${ty}" text-anchor="middle" font-size="11" font-weight="600" fill="${C.txt}">${esc(money(B.inc[i],true))}</text>`}
+  s+=`<text x="${cx}" y="${H-7}" text-anchor="middle" font-size="11" fill="${C.txt}" font-weight="${m===cur?700:400}">${lab}</text></g>`});
+ if(!B.inc.some(v=>v!=null))s+=`<text x="${(L+W-R)/2}" y="${(T+H-Bt)/2}" text-anchor="middle" font-size="16" font-style="italic" font-family="Instrument Serif,Georgia,serif" fill="${C.txt}">Tap a month to log my income ✦</text>`;
+ box.innerHTML=s+'</svg>'}
+/* ---------- month pop-up (streams of abundance) ---------- */
+let kind='once',editE='';
+function monthView(m){const e=ents(m).slice(),t=mTotal(m),pd=pending(m),d=D(),recs=d.rec.filter(r=>r.from<=m&&(!r.to||m<=r.to));
+ const by={};e.forEach(x=>{by[x.s]=(by[x.s]||0)+x.a});const rows=Object.entries(by).sort((a,b)=>b[1]-a[1]);const ed=editE&&e.find(x=>x.id===editE);
+ openPop('month',m,`<p class="abeye">My streams of abundance</p><h3>${mLabel(m)}</h3><p class="abwhy">${t==null?'No income logged yet':esc(money(t))+' received'}</p>
+ ${rows.length?`<div class="abstack" style="margin-top:12px">${rows.map(([s,a])=>`<i style="flex-grow:${a};background:${stream(s).c}"></i>`).join('')}</div>`:''}
+ ${pd.length?`<div class="absec" style="margin-top:12px"><h4>Expected this month</h4><div class="ablist">${pd.map(r=>`<div class="abit"><i class="abdot" style="background:${stream(r.s).c}"></i><span class="abwho">${esc(stream(r.s).n)}<small>${r.t?esc(r.t)+' · ':''}every month</small></span><input type="number" inputmode="decimal" min="0.01" step="0.01" value="${r.a}" aria-label="Amount received" data-rq="${r.id}" style="width:96px;min-height:32px;padding:4px 8px;border-radius:10px;border:1px solid var(--line);background:var(--field,rgba(255,246,249,.8));font-size:16px;text-align:right"><button type="button" class="abmini ok" data-ab="rok" data-id="${r.id}">Received ✓</button><button type="button" class="abmini" data-ab="rskip" data-id="${r.id}" data-sure="Skip?" aria-label="Skip this month">×</button></div>`).join('')}</div></div>`:''}
+ <div class="absec" style="margin-top:12px"><h4>Received</h4>${e.length?`<div class="ablist">${e.map(x=>`<div class="abit"><i class="abdot" style="background:${stream(x.s).c}"></i><span class="abwho">${esc(stream(x.s).n)}${x.rid?'<span class="abtag">monthly</span>':x.x?'<span class="abtag">✦ extra</span>':''}${x.t?`<small>${esc(x.t)}</small>`:''}</span><span class="abamt">${esc(money(x.a))}</span><button type="button" class="abmini" data-ab="eedit" data-id="${x.id}" aria-label="Edit">✎</button><button type="button" class="abmini" data-ab="edel" data-id="${x.id}" aria-label="Remove">×</button></div>`).join('')}</div>`:'<p class="abempty">Nothing here yet.</p>'}</div>
+ <div class="absec"><h4>${ed?'Edit this income':'Add income'}</h4><form class="abform" id="abIF">
+  <div class="abrow"><select id="abIs" aria-label="Source">${d.streams.map(s=>`<option value="${s.id}"${ed&&ed.s===s.id?' selected':''}>${esc(s.n)}</option>`).join('')}<option value="__new"${d.streams.length?'':' selected'}>+ New source…</option></select><input type="number" id="abIa" inputmode="decimal" min="0.01" step="0.01" placeholder="Amount" aria-label="Amount" required value="${ed?ed.a:''}"></div>
+  <input type="text" id="abIn" maxlength="30" placeholder="Name it, like Freelance projects" aria-label="New source name"${d.streams.length&&!(ed&&false)?' hidden':''}>
+  <input type="text" id="abIt" maxlength="80" placeholder="A little note (optional)" aria-label="Note" value="${esc(ed?ed.t:'')}">
+  ${ed?'':`<div class="abkind" role="group" aria-label="Kind"><button type="button" data-ab="kind" data-v="once" aria-pressed="${kind==='once'}">This month</button><button type="button" data-ab="kind" data-v="rec" aria-pressed="${kind==='rec'}">Monthly</button><button type="button" data-ab="kind" data-v="x" aria-pressed="${kind==='x'}">✦ Extra</button></div>`}
+  <p class="abmsg" id="abIM" role="status"></p>
+  <div class="abfoot" style="margin-top:0">${ed?'<button type="button" class="btn sm" data-ab="ecancel">Cancel</button>':''}<button class="btn dark sm">${ed?'Save':'✦ Add income'}</button></div></form></div>
+ ${recs.length?`<div class="absec"><h4>Every month</h4><p class="abmeta" style="margin:-2px 0 8px">Expected incomes wait for my ✓ before they count.</p><div class="ablist">${recs.map(r=>`<div class="abit"><i class="abdot" style="background:${stream(r.s).c}"></i><span class="abwho">${esc(stream(r.s).n)}<small>${esc(money(r.a))} · since ${Ms[+r.from.slice(5)-1]} ${r.from.slice(0,4)}</small></span><button type="button" class="abmini" data-ab="rstop" data-id="${r.id}" data-sure="Stop from ${Ms[+m.slice(5)-1]}?">Stop</button></div>`).join('')}</div></div>`:''}`);
+ if(ed)setTimeout(()=>{const f=q('#abIF');f&&f.scrollIntoView({block:'nearest',behavior:'smooth'})},200)}
+function streamFrom(){const v=q('#abIs').value;if(v!=='__new')return v;const n=q('#abIn').value.trim();if(!n)return'';const d=D(),ex=d.streams.find(s=>s.n.toLowerCase()===n.toLowerCase());if(ex)return ex.id;const s={id:'s'+uid(),n,c:SCOL[d.streams.length%SCOL.length]};d.streams.push(s);return s.id}
+function saveIncome(){const m=popId,d=D(),a=num(q('#abIa').value),msg=q('#abIM');
+ if(!(a>0)){msg.textContent='Write an amount ✦';return}
+ if(q('#abIs').value==='__new'&&!q('#abIn').value.trim()){msg.textContent='Name this source ✦';return}
+ const s=streamFrom(),t=q('#abIt').value.trim();
+ if(editE){const x=ents(m).find(z=>z.id===editE);if(x)Object.assign(x,{s,a,t});editE=''}
+ else{const L=d.inc[m]=d.inc[m]||[],e={id:'i'+uid(),s,a,t};if(kind==='rec'){const r={id:'r'+uid(),s,a,t,from:m,to:''};d.rec.push(r);e.rid=r.id}if(kind==='x')e.x=1;L.push(e);snd('chime')}
+ save();afterIncome(m)}
+function afterIncome(m){renderTop();if(q('#abAccI').classList.contains('open')){selM=m.startsWith(cy+'-')?m:selM;renderEvo();drawChart(true)}monthView(m)}
+/* ---------- settings in Edit my universe ---------- */
+const CUR=['USD','EUR','GBP','CAD','AUD','MXN','COP','PEN','CLP','ARS','BRL','CHF','JPY'];
+AB.settings=()=>{const d=D(),m=curM(),g=goalFor(m),used=new Set([...Object.values(d.inc).flat().map(x=>x.s),...d.rec.map(r=>r.s)]);
+ const gh=d.goals.slice().sort((a,b)=>a.from<b.from?1:-1);
+ return `<p>My Abundance lives in My Year: my dream jars and my income evolution. Jars are created and edited right there.</p>
+ <label class="f">Currency<select data-abs="cur">${CUR.map(c=>`<option${c===d.cur?' selected':''}>${c}</option>`).join('')}</select></label>
+ <label class="f">Dream monthly income<input type="number" inputmode="decimal" min="1" step="0.01" data-abs="goal" value="${g||''}" placeholder="My dream monthly income"></label>
+ <p class="sm mute">A new goal counts from this month on. Past months keep the goal they had.</p>
+ ${gh.length?`<div class="note">${gh.map(x=>`Since ${MN[+x.from.slice(5)-1]} ${x.from.slice(0,4)} · ${esc(money(x.v))}`).join('<br>')}</div>`:''}
+ <h3 style="font-size:22px;margin-top:8px">Streams of abundance</h3>
+ ${d.streams.length?d.streams.map(s=>`<div class="row" style="gap:8px;align-items:center"><input type="color" value="${s.c}" data-abs="scol" data-id="${s.id}" aria-label="Color" style="width:40px;height:40px;border:0;background:none;padding:0;flex:0 0 40px"><input type="text" value="${esc(s.n)}" data-abs="sname" data-id="${s.id}" maxlength="30" aria-label="Source name" style="flex:1">${used.has(s.id)?'':`<button class="btn sm" data-abs="sdel" data-id="${s.id}">Remove</button>`}</div>`).join(''):'<p class="sm mute">My sources appear here once I add my first income.</p>'}`};
+function settingsChange(el){const d=D(),k=el.dataset.abs;
+ if(k==='cur'){d.cur=el.value}
+ else if(k==='goal'){setGoal(num(el.value));return}
+ else if(k==='sname'){const s=d.streams.find(x=>x.id===el.dataset.id),v=el.value.trim();if(s&&v)s.n=v}
+ else if(k==='scol'){const s=d.streams.find(x=>x.id===el.dataset.id);if(s)s.c=el.value}
+ save();renderAll();if(k==='cur')repane()}
+const repane=()=>{const p=document.getElementById('pane');if(p&&p.querySelector('[data-abs]'))p.innerHTML=AB.settings()};
+function setGoal(v){const d=D(),m=curM();if(!(v>0))return;const ex=d.goals.find(g=>g.from===m);if(ex)ex.v=v;else d.goals.push({from:m,v});save();renderAll();repane();snd('chime')}
+function goalForm(){const f=q('#abGoalF');if(f){f.innerHTML=`<form class="abgoalf" id="abGF"><input type="number" inputmode="decimal" min="1" step="0.01" id="abGv" value="${goalFor(curM())||''}" aria-label="Dream monthly income" placeholder="Amount"><button class="btn dark sm">Save</button></form>`;q('#abGv').focus();return}}
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ab],[data-abs]');if(!b)return;
+ if(b.dataset.abs==='sdel'){const d=D();d.streams=d.streams.filter(s=>s.id!==b.dataset.id);save();renderAll();repane();return}
+ const a=b.dataset.ab;if(!a)return;
+ if(a==='acc')return toggleAcc(b);
+ if(a==='jar'){jMode='in';return jarView(b.dataset.id)}
+ if(a==='newjar')return jarForm(null);
+ if(a==='close')return closePop();
+ if(a==='jmode'){jMode=b.dataset.v;qa('[data-ab="jmode"]',ov).forEach(x=>x.setAttribute('aria-pressed',x===b));q('#abMvB').textContent=jMode==='in'?'✦ Add to my jar':'Take it out';q('#abMvM').textContent='';return}
+ if(a==='jedit')return jarForm(popId);
+ if(a==='jback')return jarView(popId);
+ if(a==='jcol'){const f=q('#abJF');f.dataset.c=b.dataset.c;qa('[data-ab="jcol"]',f).forEach(x=>x.setAttribute('aria-pressed',x===b));return}
+ if(a==='jdel'){if(!sure(b))return;const d=D();d.jars=d.jars.filter(j=>j.id!==popId);save();renderAll();return closePop()}
+ if(a==='mvdel'){if(!sure(b))return;return delMove(b.dataset.id)}
+ if(a==='setgoal'){if(!q('#abAccI').classList.contains('open'))toggleAcc(q('#abAccI .abh'));setTimeout(goalForm,b.closest('.abk')?650:0);return}
+ if(a==='yr'){cy=Math.min(YMAX,Math.max(YMIN,cy+ +b.dataset.d));selM='';renderEvo();drawChart(true);return}
+ if(a==='sm'){const ms=yMonths(cy),i=ms.indexOf(selM)+ +b.dataset.d;if(ms[i]){selM=ms[i];renderStreams();drawChart(false)}return}
+ if(a==='month'){const m=b.dataset.m;if(!m)return;if(b.closest('#abChart')){selM=m;renderStreams();drawChart(false)}editE='';kind='once';return monthView(m)}
+ if(a==='kind'){kind=b.dataset.v;qa('[data-ab="kind"]',ov).forEach(x=>x.setAttribute('aria-pressed',x===b));return}
+ if(a==='eedit'){editE=b.dataset.id;return monthView(popId)}
+ if(a==='ecancel'){editE='';return monthView(popId)}
+ if(a==='edel'){if(!sure(b))return;const d=D(),m=popId;d.inc[m]=ents(m).filter(x=>x.id!==b.dataset.id);if(!d.inc[m].length)delete d.inc[m];if(editE===b.dataset.id)editE='';save();return afterIncome(m)}
+ if(a==='rok'){const d=D(),m=popId,r=d.rec.find(x=>x.id===b.dataset.id);if(!r)return;const inp=q(`[data-rq="${r.id}"]`,ov),v=num(inp?inp.value:r.a);if(!(v>0))return;(d.inc[m]=d.inc[m]||[]).push({id:'i'+uid(),s:r.s,a:v,t:r.t,rid:r.id});snd('chime');save();return afterIncome(m)}
+ if(a==='rskip'){if(!sure(b))return;const d=D(),m=popId;(d.skip[m]=d.skip[m]||[]).push(b.dataset.id);save();return afterIncome(m)}
+ if(a==='rstop'){if(!sure(b))return;const d=D(),m=popId,r=d.rec.find(x=>x.id===b.dataset.id);if(!r)return;const to=prevM(m);
+  /* keep what was already received; stop expecting it from this month on */
+  if(to<r.from){const kept=Object.values(d.inc).flat().some(x=>x.rid===r.id);if(kept)r.to=to;else d.rec=d.rec.filter(x=>x!==r)}else r.to=to;
+  save();return afterIncome(m)}
+});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('#abChart .abcol')){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+document.addEventListener('change',e=>{const t=e.target;if(t.matches('[data-abs]'))return settingsChange(t);if(t.id==='abIs'){const n=q('#abIn');if(n){n.hidden=t.value!=='__new';if(!n.hidden)n.focus()}}});
+document.addEventListener('submit',e=>{const f=e.target;if(!f.id||!/^ab/.test(f.id))return;e.preventDefault();
+ if(f.id==='abMv')return addMove();if(f.id==='abJF')return saveJar(f);if(f.id==='abIF')return saveIncome();if(f.id==='abGF'){setGoal(num(q('#abGv').value));return}});
+function renderAll(){renderTop();renderShelf();if(q('#abAccI').classList.contains('open')){renderEvo();drawChart(true)}}
+new MutationObserver(()=>{if(q('#abAccI').classList.contains('open')){legendColors();drawChart(false)}}).observe(document.body,{attributes:true,attributeFilter:['class']});
+let rt=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(fitAll,150)});
+new ResizeObserver(()=>fitAll()).observe(root);
+mkPop();renderAll();
+})();
 </script>
 </body>
 </html>
