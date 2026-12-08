@@ -707,7 +707,7 @@ body.night .brxbox{background:linear-gradient(180deg,rgba(90,60,130,.95),rgba(60
 <section class="band wrap" id="week"><div class="wk glass" id="weekCard"></div><div class="glist wlist" id="wList" hidden></div></section>
 <section class="band wrap" id="matcha">
   <div class="matcha glass">
-    <button class="bowlbtn" data-act="matcha" aria-label="Whisk and log today's matcha (or press Enter)">
+    <button class="bowlbtn" data-act="matcha" aria-label="Move the whisk around the bowl to log today's matcha">
     <svg id="bowl" viewBox="0 0 400 300" role="img" aria-label="Matcha bowl with a bamboo whisk">
       <ellipse cx="190" cy="262" rx="150" ry="20" fill="rgba(120,80,110,.15)"/>
       <path d="M50 130 Q55 250 190 255 Q325 250 330 130 Z" fill="#fbf6ef"/>
@@ -1199,7 +1199,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  if(act==='cday'){consSel=b.dataset.d;renderCons();return}
  if(act==='cm'){const nm=new Date(consMonth.getFullYear(),consMonth.getMonth()+ +b.dataset.d,1);if(nm<new Date(2026,11,1)||nm>new Date(2028,11,1))return;consMonth=nm;consSel='';renderCons();return}
  if(act==='ydayOld'){return}
- if(act==='matcha'){if(e.detail>0)return;logMatcha();return}
+ if(act==='matcha')return
  if(act==='prev')return railGo(-1);if(act==='next')return railGo(1);
  if(act==='open'){if(!b.classList.contains('on')){b.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});return}openDream(id);return}
  if(act==='close'){if(e.target.closest('.modal,.drawer')||b.id==='scrim')closeAll();return}
