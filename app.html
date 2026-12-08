@@ -1748,7 +1748,7 @@ function srRange(k){const e=srD(k),b=new Date(e);b.setDate(b.getDate()-6);return
 const srHas=e=>!!(e&&(e.r||e.l||e.a));
 let srK='',srStep=0,srFrom='',srHY=0,srHM=0,srT=0;
 function srRender(){const c=$('#srCard');if(!c)return;const o=SRS(),k=srWeekKey(),e=o.w[k],cur=o.cur[k]||0,sun=srSun(),g=$('#srGo');c.classList.toggle('sunday',sun);g.disabled=!sun;
- g.textContent=!sun?'Opens on Sunday ✦':e&&e.done?'Revisit my reset':cur>0||srHas(e)?'Continue my reset':'Begin my reset';
+ g.textContent=!sun?'Opens on Sunday':e&&e.done?'Revisit my reset':cur>0||srHas(e)?'Continue my reset':'Begin my reset';
  $('#srMeta').textContent=sun&&e&&e.done?'This week’s reset is saved ✦':'Three little reflections · No pressure.';srFitAll()}
 /* On Sundays, a gentle note when she arrives (once per Sunday, never while another window is open). */
 function srNoteHide(){const n=$('#srNote');if(!n||n.hidden)return;const o=SRS();o.n[srWeekKey()]=1;const ks=Object.keys(o.n).sort();ks.slice(0,Math.max(0,ks.length-8)).forEach(x=>delete o.n[x]);save();n.classList.remove('on');setTimeout(()=>{n.hidden=true},800)}
