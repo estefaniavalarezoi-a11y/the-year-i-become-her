@@ -168,7 +168,7 @@ body.night .greet{background:linear-gradient(100deg,rgba(60,90,150,.6),rgba(120,
 .mhph{position:absolute;inset:0;background-size:cover;background-position:center}
 .mhphl{position:absolute;left:0;right:0;bottom:14px;font-size:12px;font-weight:600;color:#8c4a6e;text-shadow:0 0 8px #fff}
 .mhphoto.has .mhphl{opacity:0;transition:opacity .3s}.mhphoto.has:hover .mhphl{opacity:1}
-body.night .mhphoto{background:linear-gradient(160deg,rgba(125,90,158,.6),rgba(62,90,147,.6))}
+body.night .mhphl{color:#fff;text-shadow:0 0 8px rgba(60,30,80,.6)}body.night .mhphoto{background:linear-gradient(160deg,rgba(125,90,158,.6),rgba(62,90,147,.6))}
 .mheye{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
 #meet .mhintro h2{font-size:clamp(40px,5vw,60px);line-height:1;margin-top:6px;text-transform:uppercase;letter-spacing:.04em}
 .mhsub{font-family:var(--serif);font-style:italic;font-size:clamp(19px,2vw,23px);margin-top:8px;color:var(--head)}
@@ -222,7 +222,7 @@ body.night .mhadd{background:rgba(255,255,255,.06);color:#f3c9e0}
 .mhwords{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .mhw{display:inline-flex;align-items:center;gap:6px;padding:7px 8px 7px 14px;border-radius:999px;background:linear-gradient(110deg,rgba(246,195,216,.55),rgba(201,166,242,.45));font-family:var(--serif);font-style:italic;font-size:17px;animation:mhpop .4s ease}
 .mhw button{border:0;background:rgba(255,255,255,.7);width:20px;height:20px;border-radius:50%;cursor:pointer;font-size:11px;color:#5a3150;line-height:1}
-.mhwin{border:1px dashed var(--line);border-radius:999px;padding:8px 14px;background:transparent;color:inherit;font:15px var(--sans);min-width:200px}
+.mhwin{border:1px dashed var(--line);border-radius:999px;padding:8px 14px;background:transparent;color:inherit;font:15px var(--sans);width:150px}
 .mhuse{display:flex;align-items:center;gap:10px;font-size:13.5px;cursor:pointer;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.4)}
 body.night .mhuse{background:rgba(255,255,255,.06)}
 .mhuse input{position:absolute;opacity:0;pointer-events:none}
@@ -1338,7 +1338,7 @@ const MH=[
  {k:'non',t:'Her non-negotiables',s:'Her standards and promises',q:[['priority','What does she prioritize?'],['tolerate','What does she no longer tolerate?'],['promises','What promises does she keep to herself?']]},
  {k:'career',t:'Her dream career',s:'Her work, her worth',q:[['work','What does she do professionally?'],['earn','How much does she earn?'],['workday','What does her ideal working day look like?'],['feelcareer','How does she feel about her career?']]},
  {k:'rel',t:'Her relationships',s:'How she loves and is loved',q:[['love','How does she give and receive love?'],['people','What kind of people surround her?'],['nurture','How does she nurture her relationships?']]},
- {k:'aesthetic',t:'Her aesthetic',s:'Her moodboard, her energy',q:[]},
+ {k:'aesthetic',t:'Her aesthetic',s:'',q:[]},
  {k:'day',t:'A day in her life',s:'Written by you, in the present',q:[]}];
 const ROM=['I','II','III','IV','V','VI','VII','VIII'];
 let mhOpen=new Set(),mhT=0;
@@ -1350,7 +1350,7 @@ function mhSave(){clearTimeout(mhT);mhT=setTimeout(()=>{save();document.querySel
 const mhGrow=t=>{t.style.height='auto';t.style.height=Math.max(52,t.scrollHeight+2)+'px'};
 function mhPhoto(){const u=S.her.photo;$('#mhPhImg').style.backgroundImage=u?`url("${u}")`:'';$('#mhPhoto').classList.toggle('has',!!u);$('#mhPhLbl').textContent=u?'✦ Change photo':'✦ Add her photo';$('#mhPhDel').hidden=!u}
 function mhMood(){const H=S.her,b=$('#mhMood');if(!b)return;b.innerHTML=(H.mood||[]).map((u,i)=>`<div class="mhm" style="background-image:url('${u}')"><div class="mhmo"><button type="button" data-mh="left" data-i="${i}" aria-label="Move left">‹</button><button type="button" data-mh="del" data-i="${i}" aria-label="Remove photo">×</button><button type="button" data-mh="right" data-i="${i}" aria-label="Move right">›</button></div></div>`).join('')+((H.mood||[]).length<9?'<button type="button" class="mhadd" data-mh="add"><i>+</i>Add inspiration</button>':'');
- $('#mhWords').innerHTML=(H.words||[]).map((w,i)=>`<span class="mhw">${esc(w)}<button type="button" data-mh="wdel" data-i="${i}" aria-label="Remove word">×</button></span>`).join('')+'<input class="mhwin" id="mhWin" maxlength="24" placeholder="+ a word for her style or energy" aria-label="Add a word">'}
+ $('#mhWords').innerHTML=(H.words||[]).map((w,i)=>`<span class="mhw">${esc(w)}<button type="button" data-mh="wdel" data-i="${i}" aria-label="Remove word">×</button></span>`).join('')+'<input class="mhwin" id="mhWin" maxlength="24" placeholder="+ add a word" aria-label="Add a word">'}
 function mhShrink(f,max,cb){const r=new FileReader();r.onload=()=>{const img=new Image();img.onload=()=>{const k=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.78))};img.onerror=()=>toast('That image could not be read');img.src=r.result};r.readAsDataURL(f)}
 function initMeet(){const H=S.her;H.a=H.a||{};H.mood=H.mood||[];H.words=H.words||[];
  const chev='<svg class="mhchev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 9l6 6 6-6"/></svg>';
@@ -1358,7 +1358,7 @@ function initMeet(){const H=S.her;H.a=H.a||{};H.mood=H.mood||[];H.words=H.words|
   if(c.k==='aesthetic')body=`<p class="mhhint">Photos that feel like her. Hover a photo to move or remove it.</p><div class="mhmood" id="mhMood"></div><input type="file" accept="image/*" id="mhMoodIn" multiple hidden><div class="mhq"><span>Words for her style, energy and essence</span><div class="mhwords" id="mhWords"></div></div>`;
   else if(c.k==='day')body=`<div class="mhday mhq"><span>Write a full day in her life, in first person and present tense.</span><textarea data-mhday placeholder="I wake up slowly, the light is soft…">${esc(H.day||'')}</textarea></div>`;
   else body=c.q.map(([k,q])=>`<label class="mhq"><span>${q}</span><textarea data-mhq="${k}" rows="1" placeholder="Write it as if it's already true…">${esc(H.a[k]||'')}</textarea></label>`).join('');
-  return `<div class="mhc" data-k="${c.k}"><button type="button" class="mhch" aria-expanded="false" aria-controls="mhb${i}"><span class="mhn">${ROM[i]}</span><span class="mht">${c.t}<small>${c.s}</small></span><span class="mhcnt"><span></span><b>✦</b></span>${chev}</button><div class="mhcb" id="mhb${i}"><div class="mhin"><div class="mhinner">${body}<span class="mhsaved">Saved ✦</span></div></div></div></div>`}).join('');
+  return `<div class="mhc" data-k="${c.k}"><button type="button" class="mhch" aria-expanded="false" aria-controls="mhb${i}"><span class="mhn">${ROM[i]}</span><span class="mht">${c.t}${c.s?`<small>${c.s}</small>`:''}</span><span class="mhcnt"><span></span><b>✦</b></span>${chev}</button><div class="mhcb" id="mhb${i}"><div class="mhin"><div class="mhinner">${body}<span class="mhsaved">Saved ✦</span></div></div></div></div>`}).join('');
  $('#mhUse').checked=!!H.use;mhPhoto();mhMood();mhProgress();
  $('#mhCats').addEventListener('click',e=>{const h=e.target.closest('.mhch');if(h){const c=h.parentElement,o=!c.classList.contains('open');c.classList.toggle('open',o);h.setAttribute('aria-expanded',o);if(o)setTimeout(()=>c.querySelectorAll('textarea').forEach(mhGrow),30);return}
   const b=e.target.closest('[data-mh]');if(!b)return;const m=b.dataset.mh,i=+b.dataset.i,L=H.mood;
