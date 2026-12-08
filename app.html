@@ -1612,7 +1612,7 @@ let pondAC=null,pondLast=0,pondMuted=(()=>{try{return localStorage.getItem('tyib
 function pondDrop(v,drag){if(pondMuted)return;const now=performance.now();if(drag&&now-pondLast<320)return;pondLast=now;
  try{pondAC=pondAC||new (window.AudioContext||window.webkitAudioContext)();if(pondAC.state==='suspended')pondAC.resume();const c=pondAC,t=c.currentTime;
  const tn=(f0,f1,d,pk,dl)=>{const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(f0,t+dl);o.frequency.exponentialRampToValueAtTime(f1,t+dl+d*.6);g.gain.setValueAtTime(.0001,t+dl);g.gain.exponentialRampToValueAtTime(pk*v,t+dl+.005);g.gain.exponentialRampToValueAtTime(.0001,t+dl+d);o.connect(g);g.connect(c.destination);o.start(t+dl);o.stop(t+dl+d+.05)};
- const f=700+Math.random()*200;tn(f,f*2,.18,.32,0);tn(1200,2400,.12,.09,.05)}catch(_){}}
+ const o=c.createOscillator(),g=c.createGain(),lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=900;o.type='sine';o.frequency.setValueAtTime(300,t);o.frequency.exponentialRampToValueAtTime(520,t+.2);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.12*v,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+.36);o.connect(lp);lp.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.45)}catch(_){}}
 function setPondMute(m){pondMuted=m;try{localStorage.setItem('tyibh-sound',m?'off':'on')}catch(_){}document.querySelectorAll('.sndbtn').forEach(b=>{b.textContent=m?'🔇':'🔈';b.setAttribute('aria-label',m?'Turn pond sound on':'Turn pond sound off')})}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.sndbtn');if(b){e.stopPropagation();setPondMute(!pondMuted)}},true);
 setTimeout(()=>setPondMute(pondMuted),0);
