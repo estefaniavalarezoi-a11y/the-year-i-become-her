@@ -231,6 +231,93 @@ body.night .mhuse{background:rgba(255,255,255,.06)}
 .mhuse input:checked+.mhsw{background:linear-gradient(110deg,#e79bbf,#c9a6f2)}
 .mhuse input:checked+.mhsw::after{transform:translateX(16px)}
 .mhuse input:focus-visible+.mhsw{box-shadow:0 0 0 3px rgba(240,182,207,.6)}
+/* ---------- A moment for you (floating ritual) ---------- */
+.mostar{position:fixed;right:22px;bottom:22px;z-index:60;width:46px;height:46px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center;-webkit-tap-highlight-color:transparent}
+@media(max-width:700px){.mostar{right:14px;bottom:calc(92px + env(safe-area-inset-bottom));width:40px;height:40px}}
+.mostar[hidden]{display:none}
+.mostar svg{position:relative;width:26px;height:26px;fill:#f5c84a;filter:drop-shadow(0 0 6px rgba(247,201,72,.9));animation:mobr 4.5s ease-in-out infinite}
+.mohalo{position:absolute;inset:2px;border-radius:50%;background:radial-gradient(circle,rgba(255,226,150,.55),rgba(255,226,150,0) 70%);animation:mohl 4.5s ease-in-out infinite}
+body.night .mostar svg{fill:#eef0ff;filter:drop-shadow(0 0 6px rgba(220,226,255,.95))}
+body.night .mohalo{background:radial-gradient(circle,rgba(210,220,255,.5),rgba(210,220,255,0) 70%)}
+@keyframes mobr{50%{transform:scale(1.1) translateY(-2px)}}
+@keyframes mohl{50%{transform:scale(1.25);opacity:.75}}
+.mosp{position:absolute;font-style:normal;font-size:9px;color:#ffe7a0;opacity:0;pointer-events:none}
+body.night .mosp{color:#fff}
+.mosp.s1{top:2px;left:4px}.mosp.s2{top:6px;right:0}.mosp.s3{bottom:4px;left:10px}
+body.night .mostar .mosp{animation:motw 3s ease-in-out infinite}.mostar .s2{animation-delay:1s!important}.mostar .s3{animation-delay:2s!important}
+@keyframes motw{50%{opacity:1;transform:scale(1.2)}}
+.mostar.glow .mosp{animation:motw 1s ease-in-out infinite}.mostar.glow .mohalo{animation:mohl 1.2s ease-in-out infinite}
+.mostar.flash svg{animation:mofl 1.2s ease}
+@keyframes mofl{40%{transform:scale(1.5) rotate(20deg);filter:drop-shadow(0 0 16px rgba(255,226,150,1))}}
+.motip{position:absolute;right:52px;top:50%;translate:0 -50%;white-space:nowrap;font:italic 16px var(--serif);color:var(--ink);background:rgba(255,255,255,.85);padding:6px 12px;border-radius:999px;box-shadow:0 6px 18px -8px rgba(120,60,100,.4);opacity:0;transform:translateX(6px);transition:opacity .3s,transform .3s;pointer-events:none}
+body.night .motip{background:rgba(52,38,88,.92);color:#f6e9f4}
+.mostar:hover .motip,.mostar:focus-visible .motip{opacity:1;transform:none}
+@media(hover:none){.motip{display:none}}
+.moov{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:16px;background:rgba(70,40,80,.18);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;transition:opacity .45s}
+.moov[hidden]{display:none}.moov.on{opacity:1}
+body.night .moov{background:rgba(15,10,35,.35)}
+.mocard{position:relative;width:min(420px,100%);max-height:calc(100vh - 32px);overflow:auto;border-radius:30px;padding:34px 26px 24px;text-align:center;color:var(--ink);
+ background:radial-gradient(120% 70% at 50% 0%,rgba(255,240,246,.98),rgba(240,232,252,.97) 55%,rgba(226,236,250,.97));border:1px solid rgba(255,255,255,.85);box-shadow:0 30px 80px -30px rgba(110,60,120,.55);
+ transform:translate(var(--dx,0),var(--dy,0)) scale(.08);opacity:0;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .5s}
+.moov.on .mocard{transform:none;opacity:1}
+body.night .mocard{background:radial-gradient(120% 70% at 50% 0%,rgba(92,66,140,.98),rgba(58,46,104,.98) 60%,rgba(40,50,96,.98));border-color:rgba(255,255,255,.16);color:#f6e9f4}
+.mosky{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(1.5px 1.5px at 12% 18%,#f7c948,transparent),radial-gradient(1px 1px at 82% 12%,#f7c948,transparent),radial-gradient(1.5px 1.5px at 90% 70%,#fff,transparent),radial-gradient(1px 1px at 8% 80%,#f7c948,transparent),radial-gradient(1px 1px at 55% 6%,#fff,transparent);opacity:.9}
+.mox{position:absolute;top:12px;right:14px;width:32px;height:32px;border-radius:50%;border:0;background:rgba(255,255,255,.5);color:inherit;font-size:18px;cursor:pointer;opacity:.7;z-index:2}
+body.night .mox{background:rgba(255,255,255,.1)}
+.mobody{position:relative}
+.mostep{animation:moin .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes moin{from{opacity:0;transform:translateY(10px)}}
+.moeye{font-size:11px;letter-spacing:.22em;text-transform:uppercase;opacity:.6}
+.mobody h3{font-family:var(--serif);font-weight:400;font-size:34px;line-height:1.08;margin-top:8px;color:var(--head)}
+body.night .mobody h3{color:#f3c9e0}
+.mobody h4{font-family:var(--serif);font-weight:400;font-size:25px;line-height:1.15;color:var(--head);margin-top:4px}
+body.night .mobody h4{color:#f3c9e0}
+.molead{font-family:var(--serif);font-style:italic;font-size:18px;line-height:1.4;margin-top:10px;opacity:.85}
+.mometa{font-size:12px;letter-spacing:.08em;opacity:.6;margin-top:14px}
+.mobig{display:block;width:100%;margin-top:20px;border:0;cursor:pointer;font:600 14.5px var(--sans);padding:13px 20px;border-radius:999px;color:#fff;background:linear-gradient(110deg,#e79bbf,#c9a6f2);box-shadow:0 8px 24px -8px rgba(200,110,170,.6)}
+.molater{margin-top:8px;border:0;background:none;font:500 13px var(--sans);color:inherit;opacity:.6;cursor:pointer;padding:8px}
+.modots{display:flex;gap:8px;justify-content:center;margin-bottom:14px}
+.modots i{width:7px;height:7px;border-radius:50%;background:rgba(160,110,150,.25);transition:.4s}
+body.night .modots i{background:rgba(255,255,255,.22)}
+.modots i.on{background:#f7c948;box-shadow:0 0 8px 2px rgba(247,201,72,.6);width:20px;border-radius:999px}
+.modots i.past{background:#f7c948}
+.mochips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+.mochip{border:1px solid rgba(200,140,175,.35);background:rgba(255,255,255,.55);color:inherit;border-radius:999px;padding:9px 14px;font:500 13.5px var(--sans);cursor:pointer;transition:transform .25s,background .3s,box-shadow .3s;display:inline-flex;align-items:center;gap:7px}
+body.night .mochip{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18)}
+.mochip:hover{transform:translateY(-2px)}
+.mochip.on{background:linear-gradient(110deg,#fbd3e4,#e3d4fb);border-color:#f0b6cf;box-shadow:0 0 0 3px rgba(247,201,72,.25)}
+body.night .mochip.on{background:linear-gradient(110deg,rgba(246,195,216,.4),rgba(201,166,242,.4))}
+.mochip em{font-style:normal;font-size:15px}
+.moecho{font-family:var(--serif);font-style:italic;font-size:16.5px;min-height:24px;margin-top:12px;opacity:.8;transition:opacity .4s}
+.mobody input[type=text],.mobody textarea{width:100%;margin-top:14px;border:1px solid rgba(200,140,175,.35);border-radius:16px;padding:11px 14px;background:rgba(255,255,255,.65);color:inherit;font:15px var(--sans);text-align:left;resize:none}
+body.night .mobody input[type=text],body.night .mobody textarea{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18)}
+.mobody textarea{min-height:64px;line-height:1.5}
+.mobody input:focus,.mobody textarea:focus{outline:0;border-color:#f0b6cf;box-shadow:0 0 0 4px rgba(240,182,207,.25)}
+.mogr{display:grid;gap:4px;text-align:left;margin-top:12px}
+.mogr label{font:italic 16px var(--serif);opacity:.85}
+.mogr textarea{margin-top:2px;min-height:54px}
+.mosub{font-size:13px;opacity:.65;margin-top:4px}
+.monav{display:flex;align-items:center;justify-content:space-between;margin-top:20px;gap:8px}
+.monav .mobig{margin-top:0;width:auto;padding:11px 22px}
+.monav .molater{margin:0;white-space:nowrap}
+.monav>div{display:flex;align-items:center;gap:4px}
+.mosoft{margin:16px 0 -6px;font:italic 400 13px var(--serif);opacity:.62;text-align:center}
+.moreplace{text-align:left;margin-top:12px;display:grid;gap:6px}
+.moreplace label{display:flex;gap:10px;align-items:center;padding:9px 12px;border-radius:14px;background:rgba(255,255,255,.5);font-size:14px;cursor:pointer}
+body.night .moreplace label{background:rgba(255,255,255,.08)}
+.monote{font-size:12.5px;opacity:.7;margin-top:10px}
+.mofin{padding:10px 0 4px}
+.mofin .mobigstar{font-size:56px;color:#f7c948;text-shadow:0 0 18px rgba(247,201,72,.9);animation:mofin 2.6s ease-in-out infinite;display:inline-block}
+body.night .mofin .mobigstar{color:#f3f0ff;text-shadow:0 0 18px rgba(230,230,255,.9)}
+@keyframes mofin{50%{transform:scale(1.12) rotate(12deg)}}
+.mosparks{position:absolute;inset:0;pointer-events:none}
+.mosparks i{position:absolute;left:50%;top:22%;font-style:normal;color:#f7c948;animation:mospk 1.6s ease-out forwards}
+body.night .mosparks i{color:#fff}
+@keyframes mospk{from{opacity:1}to{opacity:0;transform:translate(var(--x),var(--y)) scale(.4)}}
+.mojar{width:70px;margin:6px auto 0;display:block}
+.mojar .drop{animation:modrop 1.2s cubic-bezier(.5,0,.6,1) forwards}
+@keyframes modrop{from{transform:translateY(-40px);opacity:0}30%{opacity:1}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.mostar svg,.mohalo,.mosp,.mostep,.mofin .mobigstar,.mosparks i,.mojar .drop{animation:none!important}.mocard{transition:opacity .3s}.mostar.glow .mosp{opacity:1}}
 .ownf{display:flex;gap:8px;margin-top:12px}.ownf[hidden]{display:none}.ownf input[type=text]{flex:1;min-width:0;border:1px dashed var(--line);border-radius:999px;padding:9px 14px;background:transparent;font:inherit;color:inherit}.ownf input[type=time]{border:1px solid var(--line);border-radius:999px;padding:8px 10px;background:transparent;font:inherit;color:inherit}
 .tdgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:stretch}@media(max-width:960px){.tdgrid{grid-template-columns:1fr}}#agenda.agx{padding:20px 20px 18px}#today .today h2{font-size:clamp(30px,3vw,38px)}#agenda.agx h2{font-size:30px}#agenda.agx .top{margin-bottom:8px}#agenda.agx .mute{margin-top:2px;font-size:13px}.agx .act{grid-template-columns:30px 50px minmax(0,1fr) auto;padding:7px 0;gap:8px}.agx .act .ck{transform:scale(.8)}.agx .act .t{font-size:14px}.agx .ownf{margin-top:8px;flex-wrap:wrap}.agx .ownf input[type=text]{flex:1 1 100%;order:-1}.agx .ownf input[type=time]{flex:1}.agx .ownf input{padding:7px 12px;font-size:13px}.agx .empty{font-size:13px}.agx .agh{font-weight:600;font-size:13px;opacity:.8}.agxst{color:#f7c948;text-shadow:0 0 10px rgba(247,201,72,.8);font-size:.8em}
 .act .t,.agt,.act .meta,#today .note{text-wrap:balance}@media(max-width:600px){#today .act{grid-template-columns:34px minmax(0,1fr) auto;gap:8px}#today .act .ops{gap:0}#today .act .ops .ib{min-width:32px;height:32px;padding:0 4px}}
@@ -1121,6 +1208,8 @@ body.night #mnxModes button{background:rgba(255,255,255,.12)}
 </section>
 </div>
 </main>
+<button type="button" class="mostar" id="moStar" aria-label="A moment for you"><span class="mohalo"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5C12.9 8 14.6 10.4 22.5 12 14.6 13.6 12.9 16 12 22.5 11.1 16 9.4 13.6 1.5 12 9.4 10.4 11.1 8 12 1.5Z"/></svg><i class="mosp s1">✦</i><i class="mosp s2">✦</i><i class="mosp s3">✦</i><span class="motip">A moment for you</span></button>
+<div class="moov" id="moOv" hidden><div class="mocard" id="moCard" role="dialog" aria-modal="true" aria-labelledby="moH"><button type="button" class="mox" id="moX" aria-label="Close">×</button><div class="mosky" aria-hidden="true"></div><div class="mobody" id="moBody"></div></div></div>
 <nav class="tabbar" aria-label="Sections"><a href="#home" data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c2 4 6 6 6 10a6 6 0 0 1-12 0c0-4 4-6 6-10z"/></svg><span>Home</span></a><a href="#vision" data-v="vision"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="9" rx="2"/><rect x="13" y="4" width="7" height="6" rx="2"/><rect x="4" y="15" width="7" height="5" rx="2"/><rect x="13" y="12" width="7" height="8" rx="2"/></svg><span>My vision</span></a><a href="#manifest" data-v="manifest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5c.8 5.2 2.3 7.3 8.5 9.5-6.2 2.2-7.7 4.3-8.5 9.5-.8-5.2-2.3-7.3-8.5-9.5 6.2-2.2 7.7-4.3 8.5-9.5z"/></svg><span>Manifest</span></a><a href="#habits" data-v="habits"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M8.5 12.2l2.4 2.4 4.6-5"/></svg><span>Habits</span></a><a href="#year" data-v="year"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span>My year</span></a></nav>
 
 
@@ -1179,7 +1268,7 @@ const prog=d=>d.ms.length?Math.round(d.ms.filter(m=>m.done).length/d.ms.length*1
 const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return(h>>>0)/4294967295};
 let toastT;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),1800)};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));$('#saved').textContent='Saved'}catch(e){$('#saved').textContent='Not saved: browser storage is full';toast('Browser storage is full. Try a smaller photo.')}};
-S.moon=S.moon||{items:[],rel:0};S.agenda=S.agenda||{};S.feel=S.feel||{};S.her=S.her||{a:{},photo:'',mood:[],words:[],day:'',use:false};window.tyFeel={get:()=>S.feel,save:()=>save()};window.tyMoon={get:()=>S.moon,save:()=>save()};
+S.moon=S.moon||{items:[],rel:0};S.agenda=S.agenda||{};S.feel=S.feel||{};S.moment=Object.assign({auto:true,hide:false,mS:'05:00',mE:'12:00',nS:'19:00',nE:'04:59',seen:{},done:{},aid:{},jar:{}},S.moment||{});S.her=S.her||{a:{},photo:'',mood:[],words:[],day:'',use:false};window.tyFeel={get:()=>S.feel,save:()=>save()};window.tyMoon={get:()=>S.moon,save:()=>save()};
 const commit=()=>{save();render()};
 const ask=msg=>new Promise(r=>{$('#askMsg').textContent=msg;$('#ask').classList.add('open');const done=v=>{$('#ask').classList.remove('open');$('#askYes').onclick=$('#askNo').onclick=null;r(v)};$('#askYes').onclick=()=>done(true);$('#askNo').onclick=()=>done(false)});
 const ICON={edit:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>',swap:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12a8 8 0 0114-5l2 2M20 12a8 8 0 01-14 5l-2-2M20 4v5h-5M4 20v-5h5"/></svg>',heart:f=>`<svg viewBox="0 0 24 24" fill="${f?'currentColor':'none'}" stroke="currentColor" stroke-width="1.6" style="width:16px;height:16px"><path d="M12 20s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.5-7 10-7 10z"/></svg>`,up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 15l6-6 6 6"/></svg>',down:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 9l6 6 6-6"/></svg>',del:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg>'};
@@ -1352,6 +1441,75 @@ function mhPhoto(){const u=S.her.photo;$('#mhPhImg').style.backgroundImage=u?`ur
 function mhMood(){const H=S.her,b=$('#mhMood');if(!b)return;b.innerHTML=(H.mood||[]).map((u,i)=>`<div class="mhm" style="background-image:url('${u}')"><div class="mhmo"><button type="button" data-mh="left" data-i="${i}" aria-label="Move left">‹</button><button type="button" data-mh="del" data-i="${i}" aria-label="Remove photo">×</button><button type="button" data-mh="right" data-i="${i}" aria-label="Move right">›</button></div></div>`).join('')+((H.mood||[]).length<9?'<button type="button" class="mhadd" data-mh="add"><i>+</i>Add inspiration</button>':'');
  $('#mhWords').innerHTML=(H.words||[]).map((w,i)=>`<span class="mhw">${esc(w)}<button type="button" data-mh="wdel" data-i="${i}" aria-label="Remove word">×</button></span>`).join('')+'<input class="mhwin" id="mhWin" maxlength="24" placeholder="+ add a word" aria-label="Add a word">'}
 function mhShrink(f,max,cb){const r=new FileReader();r.onload=()=>{const img=new Image();img.onload=()=>{const k=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.78))};img.onerror=()=>toast('That image could not be read');img.src=r.result};r.readAsDataURL(f)}
+
+/* ---------- A moment for you: morning and night rituals ---------- */
+const MO=S.moment;let moKind='m',moStep=0,moKey='',moSel={},moLastKey='';
+const toMin=t=>{const[a,b]=(t||'0:0').split(':').map(Number);return a*60+(b||0)};
+const ymdL=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function inWin(m,a,b){return a<=b?m>=a&&m<=b:m>=a||m<=b}
+function moPeriod(now=new Date()){const m=now.getHours()*60+now.getMinutes();
+ if(inWin(m,toMin(MO.mS),toMin(MO.mE)))return'm:'+ymdL(now);
+ const nS=toMin(MO.nS),nE=toMin(MO.nE);if(inWin(m,nS,nE)){const d=new Date(now);if(nS>nE&&m<=nE)d.setDate(d.getDate()-1);return'n:'+ymdL(d)}return''}
+const moDate=k=>k.slice(2);
+function moPrune(){['seen','done','aid','jar'].forEach(f=>{const ks=Object.keys(MO[f]).sort();ks.slice(0,Math.max(0,ks.length-14)).forEach(k=>delete MO[f][k])})}
+const FEEL=[['Happy','☀︎','So glad. Let it carry you.'],['Inspired','✦','Hold on to that spark.'],['Peaceful','❀','Stay here for a breath.'],['Tired','☾','Be gentle with yourself today.'],['Overwhelmed','≋','One thing at a time. You are doing enough.'],['A little low','☂︎','That is okay. You don\'t have to fix it right now.']];
+const WANT=['Inspired','Confident','Peaceful','Creative','Magnetic','Focused','Joyful','Grateful'];
+function moStarUpd(){$('#moStar').hidden=!!MO.hide}
+function moOpen(kind,key){moKind=kind;moKey=key||((kind==='m'?'m:':'n:')+ymdL(new Date()));moStep=0;moSel={};const st=$('#moStar').getBoundingClientRect(),c=$('#moCard');
+ const ov=$('#moOv');ov.hidden=false;const r=c.getBoundingClientRect();c.style.setProperty('--dx',(st.left+st.width/2-(r.left+r.width/2))+'px');c.style.setProperty('--dy',(st.top+st.height/2-(r.top+r.height/2))+'px');
+ moRender();requestAnimationFrame(()=>requestAnimationFrame(()=>ov.classList.add('on')));if(window.uiSound)uiSound('chime')}
+function moClose(done){const ov=$('#moOv');if(ov.hidden)return;if(moKey){MO.seen[moKey]=1;if(done)MO.done[moKey]=1;moPrune();save()}ov.classList.remove('on');setTimeout(()=>{ov.hidden=true;const s=$('#moStar');s.classList.remove('glow');s.classList.add('flash');setTimeout(()=>s.classList.remove('flash'),1300)},650)}
+const nm=()=>(S.cover.name||'').trim();
+function dots(){return`<div class="modots">${[1,2,3].map(i=>`<i class="${i===moStep?'on':i<moStep?'past':''}"></i>`).join('')}</div>`}
+function nav(cont='Continue'){return`<p class="mosoft">No need to answer this right now ✦ only what feels good.</p><div class="monav"><button type="button" class="molater" data-mo="back">${moStep>1?'‹ Back':''}</button><div><button type="button" class="molater" data-mo="skip" title="You can come back to this anytime">Not right now</button><button type="button" class="mobig" data-mo="next">${cont}</button></div></div>`}
+function feelStep(q){return`${dots()}<h4>${q}</h4><div class="mochips">${FEEL.map(([w,i])=>`<button type="button" class="mochip${moSel.f===w?' on':''}" data-mo="f" data-v="${w}"><em>${i}</em>${w}</button>`).join('')}</div><p class="moecho" id="moEcho">${moSel.f?FEEL.find(x=>x[0]===moSel.f)[2]:''}</p>${nav()}`}
+function moRender(){const B=$('#moBody'),M=moKind==='m',d=moDate(moKey);let h='';
+ if(moStep===0)h=`<p class="moeye">A moment for you</p><h3 id="moH">${M?'Good morning':'Good night'}${nm()?', '+esc(nm()):''}.</h3><p class="molead">${M?'Before the world needs you, take a little moment for yourself.':'Before you let go of today, take a moment to honor it.'}</p><p class="mometa">3 little moments · 1 minute</p><button type="button" class="mobig" data-mo="begin">Begin my ritual</button><button type="button" class="molater" data-mo="later">Maybe later</button>`;
+ else if(moStep===1)h=feelStep(M?'How are you feeling this morning?':'How are you feeling tonight?');
+ else if(moStep===2&&M){const cur=moSel.w!==undefined?moSel.w:(S.feel.d===d?S.feel.w:'');moSel.w=cur;const custom=cur&&!WANT.some(w=>w.toLowerCase()===cur.toLowerCase())?cur:'';
+  h=`${dots()}<h4>How do you want to feel today?</h4><div class="mochips">${WANT.map(w=>`<button type="button" class="mochip${cur.toLowerCase()===w.toLowerCase()?' on':''}" data-mo="w" data-v="${w}">${w}</button>`).join('')}</div><input type="text" id="moW" maxlength="18" placeholder="or write your own word" value="${esc(custom)}"><p class="mosub">It will glow in your orb on Home.</p>${nav()}`}
+ else if(moStep===2){const g=S.grat[d]||{};h=`${dots()}<h4>What are you grateful for today?</h4><div class="mogr"><label for="moG1">I'm grateful for</label><textarea id="moG1" data-q="g" placeholder="Something small counts too…">${esc(g.g||'')}</textarea></div><div class="mogr"><label for="moG2">Things that made me happy</label><textarea id="moG2" data-q="h">${esc(g.h||'')}</textarea></div><div class="mogr"><label for="moG3">Things that inspired me</label><textarea id="moG3" data-q="i">${esc(g.i||'')}</textarea></div><p class="mosub">Saved in your Gratitude journal.</p>${nav()}`}
+ else if(moStep===3&&M){const it=S.today.items.find(x=>x.id===MO.aid[moKey]);const v=moSel.a!==undefined?moSel.a:(it?it.t:'');
+  h=`${dots()}<h4>What is one thing you can do for your future self today?</h4><p class="mosub">It doesn't have to be something big.</p><input type="text" id="moA" maxlength="90" placeholder="One small thing…" value="${esc(v)}"><div id="moRep"></div><p class="mosub">It goes into Today's action plan.</p>${nav('Finish')}`}
+ else if(moStep===3){const already=!!MO.jar[moKey];h=`${dots()}<h4>What are you proud of today?</h4><p class="mosub">Even the smallest wins deserve to be celebrated.</p><svg class="mojar" viewBox="0 0 70 80" aria-hidden="true"><rect x="22" y="2" width="26" height="9" rx="3" fill="#f3d7a0"/><path d="M18 14 Q10 22 10 36 L10 66 Q10 76 22 76 L48 76 Q60 76 60 66 L60 36 Q60 22 52 14Z" fill="rgba(255,255,255,.35)" stroke="rgba(200,140,175,.6)" stroke-width="1.5"/><g id="moJarDrop"></g></svg><textarea id="moP" maxlength="240" placeholder="${already?"Tonight's note is already sealed ✦ add another?":'Today I am proud that…'}"></textarea><p class="mosub">It stays sealed in your Proud jar until December 31.</p>${nav('Finish')}`}
+ else{const sp=[...Array(12)].map((_,i)=>{const a=i/12*6.28,r=70+(i%3)*24;return`<i style="--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r}px;animation-delay:${(i%4)*.08}s">✦</i>`}).join('');
+  h=`<div class="mofin"><div class="mosparks">${sp}</div><span class="mobigstar">${M?'✦':'☾'}</span><h3 id="moH">${M?'Go make today beautiful.':'Let today be enough.'}</h3><p class="molead">${M?"Every little choice is shaping the woman you're becoming.":"Rest knowing that you're growing, even on the quiet days."}</p><button type="button" class="mobig" data-mo="close">${M?'Thank you ✦':'Good night ☾'}</button></div>`}
+ B.innerHTML=`<div class="mostep">${h}</div>`;const f=B.querySelector('input,textarea');if(f&&moStep>1&&matchMedia('(hover:hover)').matches)f.focus()}
+function moCommit(){const M=moKind==='m',d=moDate(moKey);
+ if(moStep===2&&M){const own=($('#moW').value||'').trim(),w=own||moSel.w||'';moSel.w=w;if(w){S.feel.d=d;S.feel.w=w.toLowerCase()}else if(S.feel.d===d){delete S.feel.d;delete S.feel.w}save();dispatchEvent(new Event('tyfeel'));return true}
+ if(moStep===2){const o=S.grat[d]||{};document.querySelectorAll('#moBody [data-q]').forEach(t=>{const v=t.value.trim();if(v)o[t.dataset.q]=v;else delete o[t.dataset.q]});if(Object.keys(o).length)S.grat[d]=o;else delete S.grat[d];save();renderGrat();renderWeek();return true}
+ if(moStep===3&&M){const v=($('#moA').value||'').trim();moSel.a=v;if(!v)return true;const L=S.today.items,ex=L.find(x=>x.id===MO.aid[moKey]);
+  if(ex){ex.t=v;save();renderToday();return true}
+  if(L.some(x=>x.t.trim().toLowerCase()===v.toLowerCase()))return true;
+  if(L.length<4){const it={id:uid(),k:'own|'+v,t:v,m:0,dream:'',area:'',own:true,done:false};L.push(it);MO.aid[moKey]=it.id;save();renderToday();return true}
+  const pick=document.querySelector('#moRep input:checked');if(pick){if(pick.value==='none')return true;const it=L.find(x=>x.id===pick.value);if(it){S.hist=S.hist.filter(h=>h.id!==it.id);Object.assign(it,{id:uid(),k:'own|'+v,t:v,m:0,dream:'',area:'',own:true,done:false});MO.aid[moKey]=it.id;save();renderToday()}return true}
+  $('#moRep').innerHTML=`<p class="monote">Your plan already has 4 actions. Choose one to replace, or keep your plan as it is.</p><div class="moreplace">${L.map(x=>`<label><input type="radio" name="moR" value="${x.id}">${esc(x.t)}</label>`).join('')}<label><input type="radio" name="moR" value="none" checked>Don't add it</label></div>`;return false}
+ if(moStep===3){const v=($('#moP').value||'').trim();if(v&&!S.jar.some(n=>n.d===d&&n.t===v)){const n={id:uid(),d,t:v};S.jar.push(n);MO.jar[moKey]=n.id;save();renderJar();const g=$('#moJarDrop');if(g){g.innerHTML='<text class="drop" x="35" y="62" text-anchor="middle" font-size="16" fill="#f7c948">✦</text>';if(window.uiSound)uiSound('chime')}return'wait'}return true}
+ return true}
+function moNext(skip){if(!skip){const r=moCommit();if(r===false)return;if(r==='wait'){setTimeout(()=>{moStep++;moFinish()},1100);return}}moStep++;moFinish()}
+function moFinish(){if(moStep>3){MO.done[moKey]=1;MO.seen[moKey]=1;save();if(window.uiSound)uiSound('done')}moRender()}
+$('#moStar').addEventListener('click',()=>{const k=moPeriod();let kind=k?k[0]:(new Date().getHours()<15?'m':'n');moOpen(kind,k||null)});
+$('#moX').addEventListener('click',()=>moClose(moStep>3));
+$('#moOv').addEventListener('click',e=>{if(e.target.id==='moOv')moClose(moStep>3)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#moOv').hidden)moClose(moStep>3)});
+$('#moBody').addEventListener('click',e=>{const b=e.target.closest('[data-mo]');if(!b)return;const a=b.dataset.mo;
+ if(a==='begin'){moStep=1;moRender()}else if(a==='later'){moClose(false)}else if(a==='close'){moClose(true)}
+ else if(a==='back'){if(moStep>1){moStep--;moRender()}}else if(a==='skip'){moNext(true)}else if(a==='next'){moNext(false)}
+ else if(a==='f'){moSel.f=moSel.f===b.dataset.v?'':b.dataset.v;b.parentElement.querySelectorAll('.mochip').forEach(x=>x.classList.toggle('on',x.dataset.v===moSel.f));const it=FEEL.find(x=>x[0]===moSel.f);$('#moEcho').textContent=it?it[2]:''}
+ else if(a==='w'){moSel.w=(moSel.w||'').toLowerCase()===b.dataset.v.toLowerCase()?'':b.dataset.v;$('#moW').value='';b.parentElement.querySelectorAll('.mochip').forEach(x=>x.classList.toggle('on',x.dataset.v===moSel.w))}});
+$('#moBody').addEventListener('input',e=>{if(e.target.id==='moW'&&e.target.value.trim()){moSel.w='';document.querySelectorAll('#moBody .mochip').forEach(x=>x.classList.remove('on'))}});
+$('#moBody').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();moNext(false)}});
+function momSettings(){return`<p class="sm mute">A tiny star in the corner opens a 1 minute morning or night ritual. Times use this device's clock.</p>
+ <label class="f" style="display:flex;gap:10px;align-items:center;color:inherit"><input type="checkbox" data-mom="auto" ${MO.auto?'checked':''}> Open it automatically, once per morning and once per night</label>
+ <label class="f" style="display:flex;gap:10px;align-items:center;color:inherit"><input type="checkbox" data-mom="hide" ${MO.hide?'checked':''}> Hide the floating star</label>
+ <div class="row" style="gap:10px"><label class="f" style="flex:1">Morning starts<input type="time" data-mom="mS" value="${MO.mS}"></label><label class="f" style="flex:1">Morning ends<input type="time" data-mom="mE" value="${MO.mE}"></label></div>
+ <div class="row" style="gap:10px"><label class="f" style="flex:1">Night starts<input type="time" data-mom="nS" value="${MO.nS}"></label><label class="f" style="flex:1">Night ends<input type="time" data-mom="nE" value="${MO.nE}"></label></div>
+ <button class="btn sm" type="button" data-mom="try" style="justify-self:start">Open my ritual now</button>`}
+$('#pane').addEventListener('change',e=>{const t=e.target,k=t.dataset.mom;if(!k)return;if(k==='auto'||k==='hide')MO[k]=t.checked;else if(t.value)MO[k]=t.value;save();moStarUpd();moLastKey=moPeriod()});
+$('#pane').addEventListener('click',e=>{const t=e.target.closest('[data-mom="try"]');if(!t)return;closeAll();setTimeout(()=>$('#moStar').click(),350)});
+function moAuto(){moStarUpd();moLastKey=moPeriod();const k=moLastKey;if(MO.auto&&k&&!MO.seen[k]&&!MO.done[k])setTimeout(()=>{if($('#moOv').hidden&&!document.querySelector('.drawer.open,#modal.open'))moOpen(k[0],k)},1400);
+ setInterval(()=>{const k2=moPeriod();if(k2!==moLastKey){moLastKey=k2;if(k2&&!MO.seen[k2]&&!MO.done[k2]){const s=$('#moStar');s.classList.add('glow');setTimeout(()=>s.classList.remove('glow'),9000)}}},60000)}
+
 function initMeet(){const H=S.her;H.a=H.a||{};H.mood=H.mood||[];H.words=H.words||[];
  const chev='<svg class="mhchev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 9l6 6 6-6"/></svg>';
  $('#mhCats').innerHTML=MH.map((c,i)=>{let body;
@@ -1422,7 +1580,7 @@ function openDream(id){const d=S.dreams.find(x=>x.id===id);if(!d)return;const a=
  $('#modal').classList.add('open');$('#scrim').classList.add('open');$('#modal').dataset.id=id}
 /* ---------- editor drawer ---------- */
 let tab='cover',edDream=null;
-const TABS=[['cover','Cover'],['dreams','Dreams'],['areas','Areas'],['habits','Habits'],['aff','Affirmations'],['stories','Stories & audio'],['backup','Backup']];
+const TABS=[['cover','Cover'],['dreams','Dreams'],['areas','Areas'],['habits','Habits'],['aff','Affirmations'],['stories','Stories & audio'],['moment','A moment for you'],['backup','Backup']];
 function openEdit(t){tab=t||tab;edDream=null;$('#drawer').classList.add('open');$('#scrim').classList.add('open');$('#modal').classList.remove('open');$('#saved').textContent='Changes save automatically';renderEdit()}
 const field=(lab,key,val,area)=>`<label class="f">${lab}${area?`<textarea data-bind="${key}">${esc(val)}</textarea>`:`<input type="text" data-bind="${key}" value="${esc(val)}">`}</label>`;
 function renderEdit(){
@@ -1438,6 +1596,7 @@ function renderEdit(){
  if(tab==='habits')h=S.habits.map((x,i)=>`<div class="ed" style="grid-template-columns:minmax(0,1fr) auto auto"><input type="text" data-hab="${i}" value="${esc(x.name)}" aria-label="Habit name"><select data-habf="${i}" aria-label="Frequency" style="width:auto">${[7,6,5,4,3,2,1].map(n=>`<option value="${n}" ${n===x.f?'selected':''}>${n===7?'Daily':n+'×/wk'}</option>`).join('')}</select><div class="row" style="gap:0"><button class="ib" data-act="mvHab" data-i="${i}" data-d="-1" aria-label="Move up">${ICON.up}</button><button class="ib" data-act="delHab" data-i="${i}" aria-label="Delete">${ICON.del}</button></div></div>`).join('')+'<p class="sm mute">Add new habits from the Habits section.</p>';
  if(tab==='aff')h=field('Main mantra','cover.mantra',c.mantra)+`<label class="f">Affirmations (one per line; one shows each morning)<textarea data-bind="aff" style="min-height:220px">${esc(S.aff.join('\n'))}</textarea></label>`+`<h3 style="font-size:20px">Favourites</h3>`+(S.favAff.map((q,i)=>`<div class="ed" style="grid-template-columns:minmax(0,1fr) auto"><span>${esc(q)}</span><button class="ib" data-act="unfav" data-i="${i}" aria-label="Remove favourite">${ICON.del}</button></div>`).join('')||'<p class="sm mute">Tap the heart under the daily mindset to save one.</p>');
  if(tab==='stories')h=(S.stories.map((s,i)=>`<label class="f">${esc(s.title)}<textarea data-story="${i}" style="min-height:160px">${esc(s.text)}</textarea></label><div class="row"><button class="btn sm" data-act="delStory" data-id="${s.id}">Delete story</button></div>`).join('')||'<p class="sm mute">No saved stories yet. Write one in the Manifestation studio.</p>')+'<p class="note">Your voice recordings and audio files are kept in your private cloud and synced across your devices.</p>';
+ if(tab==='moment')h=momSettings();
  if(tab==='backup')h=`<p>Your backup holds every dream, habit, affirmation, story and win, including photos.</p><button class="btn dark" data-act="copyBk" style="justify-self:start">Copy backup to clipboard</button><label class="f">Restore from a backup<textarea id="bkIn" placeholder="Paste a backup here"></textarea></label><button class="btn sm" data-act="restore" style="justify-self:start">Restore</button><button class="btn sm" data-act="reset" style="justify-self:start">Reset to my starting vision</button>`;
  $('#pane').innerHTML=h;
 }
@@ -1815,7 +1974,7 @@ function renderWeek(){const el=document.getElementById('weekCard');if(!el)return
 document.addEventListener('input',e=>{const t=e.target;if(t.dataset.wk){const v=t.value.trim();if(v)S.weeks[t.dataset.wk]=v;else delete S.weeks[t.dataset.wk];save();return}if(t.dataset.mr){const[mk,q]=t.dataset.mr.split('|');S.mref[mk]=S.mref[mk]||{};S.mref[mk][q]=t.value;save()}});
 function render(){syncSide();renderWeek();renderThoughts();renderJar();renderBoard2();renderDoor();renderCards();renderGrat();renderRitual();renderYear();renderCover();renderBoard();renderToday();renderCons();renderProof();renderHabits();renderMind();renderStudio()}
 document.querySelectorAll('.head').forEach((h,i)=>h.insertAdjacentHTML('afterbegin',LOTUS.replaceAll('id="lp','id="lp'+i+'_').replaceAll('url(#lp','url(#lp'+i+'_')));
-render();initMeet();setAudio($('#stDream').value);showView(location.hash.slice(1),false);
+render();initMeet();moAuto();setAudio($('#stDream').value);showView(location.hash.slice(1),false);
 
 function logMatcha(){const h=S.habits.find(x=>/matcha/i.test(x.name));if(!h){toast('Add a matcha habit first');return}const l=S.hlog[h.id]=S.hlog[h.id]||{};if(l[TODAY]){toast('Matcha already logged today');return}l[TODAY]=true;toast('Matcha logged. A new star is lit');commit()}
 {const btn=$('.bowlbtn'),svg=$('#bowl'),wk=svg.querySelector('.whisk'),fill=$('#wfill'),msg=$('#wmsg');let dist=0,lx=null,lt=0,idle,done=false,cx=0,vx=0;
@@ -2340,7 +2499,7 @@ function frame(ms){requestAnimationFrame(frame);if(!vis)return;if(cv.width<4)siz
  cx.fillStyle=g;cx.fill();cx.restore();
  cx.save();blob(R*1.035,t-.35);cx.strokeStyle=night?'rgba(255,255,255,.5)':'rgba(232,140,185,.75)';cx.lineWidth=1.3;cx.stroke();cx.restore();
  if(has||b>0){for(let i=0;i<7;i++){const a=i*0.9+t*.05,r=Z*(.3+.06*Math.sin(t*.7+i)+b*.12),x=Z/2+Math.cos(a)*r,y=Z/2+Math.sin(a)*r,al=(.5+.4*Math.sin(t*1.1+i))*(has?1:b);const gg=cx.createRadialGradient(x,y,0,x,y,5);gg.addColorStop(0,`rgba(255,240,180,${al})`);gg.addColorStop(1,'rgba(255,240,180,0)');cx.fillStyle=gg;cx.beginPath();cx.arc(x,y,5,0,6.283);cx.fill()}}}
-show();requestAnimationFrame(frame);setInterval(()=>{if(fm.hidden)show()},60000)})();
+show();addEventListener('tyfeel',()=>{if(fm.hidden)show()});requestAnimationFrame(frame);setInterval(()=>{if(fm.hidden)show()},60000)})();
 </script>
 </body>
 </html>
