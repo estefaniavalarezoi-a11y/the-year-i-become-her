@@ -611,6 +611,8 @@ body.night .dbwrap{background:radial-gradient(ellipse at 82% 6%,rgba(255,255,255
 #door{display:grid;grid-template-columns:1.35fr 1fr;gap:18px}
 #door .doorcard{grid-template-columns:150px minmax(0,1fr);gap:20px;padding:22px 26px}
 #door .doorbtn{height:170px;transform:scale(.72);transform-origin:center}
+.dstar.s4,.dstar.s5,.dstar.s6{display:none}
+#door .dstar{z-index:2}#door .dstar.s1{left:-6%;top:4%;font-size:36px}#door .dstar.s2{right:-6%;top:14%;font-size:28px}#door .dstar.s3{left:-2%;bottom:16%;font-size:24px}#door .dstar.s4,#door .dstar.s5,#door .dstar.s6{display:block}#door .dstar.s4{right:-2%;bottom:10%;font-size:22px;animation-delay:.6s}#door .dstar.s5{left:-14%;top:44%;font-size:18px;animation-delay:2.3s}#door .dstar.s6{right:-12%;top:-6%;font-size:20px;animation-delay:1.4s}
 #door .dtext .dinv,#door .dtext .dinv2{font-size:clamp(24px,2.6vw,32px)}
 #door .dmsg{font-size:clamp(24px,2.8vw,32px);margin:6px 0 16px}
 #door .dfoc{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:0 0 14px;font-size:15px;line-height:1.35}#door .dfoc span{margin:0}
@@ -621,8 +623,8 @@ body.night .brxcard{background:radial-gradient(circle at 50% 38%,rgba(255,200,23
 @keyframes brxmp{50%{box-shadow:0 0 34px 13px rgba(255,205,228,.95),inset -6px -9px 18px rgba(200,110,160,.35);transform:scale(1.05)}}
 .brxcard h3{font-family:var(--serif);font-weight:400;font-size:26px;color:var(--head);margin-top:16px;line-height:1.1}
 .brxcard .brxp{margin-top:10px;font:600 12.5px var(--sans);padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.6);color:var(--ink)}
-body.night .brxcard .brxp{background:rgba(255,255,255,.15);color:#f6e9f4}
-@media(max-width:640px){#door{grid-template-columns:1fr 1fr;gap:12px}#door .doorcard{grid-template-columns:1fr;padding:16px 10px;text-align:center}#door .doorbtn{height:120px;transform:scale(.5)}#door .dtext .dinv,#door .dtext .dinv2{font-size:21px;margin-left:0}#door .dtext .sm{font-size:11px}.brxmini{width:70px;height:70px}.brxcard h3{font-size:21px}
+body.night .brxcard h3{color:var(--dinvN,#fff)}body.night .brxcard .brxp{background:rgba(255,255,255,.15);color:#f6e9f4}
+@media(max-width:640px){#door{grid-template-columns:1fr 1fr;gap:12px}#door .doorcard{grid-template-columns:1fr;padding:16px 10px;text-align:center}#door .doorbtn{height:120px;transform:scale(.5)}#door .dstar.s1{font-size:48px}#door .dstar.s2{font-size:38px}#door .dstar.s3{font-size:32px}#door .dstar.s4{font-size:30px}#door .dstar.s5{font-size:26px}#door .dstar.s6{font-size:28px}#door .dtext .dinv,#door .dtext .dinv2{font-size:21px;margin-left:0}#door .dtext .sm{font-size:11px}.brxmini{width:70px;height:70px}.brxcard h3{font-size:21px}
  #door:has(.doorcard.open){grid-template-columns:1fr}#door .doorcard.open .dmsg{font-size:24px;line-height:1.15;margin:6px 4px 16px}#door .doorcard.open .dfoc{align-items:center;text-align:center}#door .doorcard.open .dtext .sm{font-size:12.5px}
  #door:has(.doorcard.open) .brxcard{flex-direction:row;gap:14px;padding:14px 18px;justify-content:flex-start;text-align:left}#door:has(.doorcard.open) .brxmini{width:54px;height:54px;flex:none}#door:has(.doorcard.open) .brxcard h3{margin:0;font-size:20px}#door:has(.doorcard.open) .brxcard h3 br{display:none}#door:has(.doorcard.open) .brxcard .brxp{margin:0 0 0 auto;white-space:nowrap}}
 /* breathe overlay */
@@ -685,7 +687,7 @@ body.night .brxbox{background:linear-gradient(180deg,rgba(90,60,130,.95),rgba(60
 <div class="wrap"><div class="greet glass" id="greet"></div></div>
 <section class="band wrap" id="door"><div class="doorcard glass" id="doorCard">
   <button class="doorbtn" data-act="door" aria-label="Open the door of the day" aria-expanded="false">
-   <span class="dstar s1">✦</span><span class="dstar s2">✧</span><span class="dstar s3">✦</span>
+   <span class="dstar s1">✦</span><span class="dstar s2">✧</span><span class="dstar s3">✦</span><span class="dstar s4">✧</span><span class="dstar s5">✦</span><span class="dstar s6">✧</span>
    <span class="dframe"><span class="dlight"><i>✦</i><i>✦</i><i>✧</i></span><span class="dleaf"><b></b><b></b><em></em></span></span><span class="dfloor"></span>
   </button>
   <div class="dtext" id="doorText"></div>
