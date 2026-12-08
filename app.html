@@ -232,6 +232,7 @@ body.night .mhuse{background:rgba(255,255,255,.06)}
 .mhuse input:checked+.mhsw::after{transform:translateX(16px)}
 .mhuse input:focus-visible+.mhsw{box-shadow:0 0 0 3px rgba(240,182,207,.6)}
 /* ---------- A moment for you (floating ritual) ---------- */
+html:not([data-view="home"]) .mostar{display:none!important}
 .mostar{position:fixed;right:22px;bottom:22px;z-index:60;width:46px;height:46px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center;-webkit-tap-highlight-color:transparent}
 @media(max-width:700px){.mostar{right:14px;bottom:calc(92px + env(safe-area-inset-bottom));width:40px;height:40px}}
 .mostar[hidden]{display:none}
@@ -1508,7 +1509,9 @@ function momSettings(){return`<p class="sm mute">A tiny star in the corner opens
  <button class="btn sm" type="button" data-mom="try" style="justify-self:start">Open my ritual now</button>`}
 $('#pane').addEventListener('change',e=>{const t=e.target,k=t.dataset.mom;if(!k)return;if(k==='auto'||k==='hide')MO[k]=t.checked;else if(t.value)MO[k]=t.value;save();moStarUpd();moLastKey=moPeriod()});
 $('#pane').addEventListener('click',e=>{const t=e.target.closest('[data-mom="try"]');if(!t)return;closeAll();setTimeout(()=>$('#moStar').click(),350)});
-function moAuto(){moStarUpd();moLastKey=moPeriod();const k=moLastKey;if(MO.auto&&k&&!MO.seen[k]&&!MO.done[k])setTimeout(()=>{if($('#moOv').hidden&&!document.querySelector('.drawer.open,#modal.open'))moOpen(k[0],k)},1400);
+function moTry(ms){const k=moPeriod();if(MO.auto&&k&&!MO.seen[k]&&!MO.done[k])setTimeout(()=>{if(document.documentElement.dataset.view==='home'&&$('#moOv').hidden&&!document.querySelector('.drawer.open,#modal.open'))moOpen(k[0],k)},ms)}
+window.moTry=moTry;
+function moAuto(){moStarUpd();moLastKey=moPeriod();const k=moLastKey;if(MO.auto&&k&&!MO.seen[k]&&!MO.done[k])moTry(1400);
  setInterval(()=>{const k2=moPeriod();if(k2!==moLastKey){moLastKey=k2;if(k2&&!MO.seen[k2]&&!MO.done[k2]){const s=$('#moStar');s.classList.add('glow');setTimeout(()=>s.classList.remove('glow'),9000)}}},60000)}
 
 function initMeet(){const H=S.her;H.a=H.a||{};H.mood=H.mood||[];H.words=H.words||[];
@@ -1773,7 +1776,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act="rFill
 
 /* ---- dashboard views ---- */
 const VIEWS=['home','vision','manifest','habits','year'];let curView='';
-function showView(v,top=true){if(!VIEWS.includes(v))v='home';const ch=v!==curView;curView=v;document.querySelectorAll('.view').forEach(x=>x.hidden=x.dataset.view!==v);document.querySelectorAll('[data-v]').forEach(a=>{a.classList.toggle('on',a.dataset.v===v);a.setAttribute('aria-current',a.dataset.v===v?'page':'false')});try{if(location.hash.slice(1)!==v)history.replaceState(null,'','#'+v)}catch(_){}if(ch){dispatchEvent(new Event('resize'));if(top)scrollTo({top:0})}}
+function showView(v,top=true){if(!VIEWS.includes(v))v='home';const ch=v!==curView;curView=v;document.documentElement.dataset.view=v;if(ch&&v==='home'&&window.moTry)moTry(900);document.querySelectorAll('.view').forEach(x=>x.hidden=x.dataset.view!==v);document.querySelectorAll('[data-v]').forEach(a=>{a.classList.toggle('on',a.dataset.v===v);a.setAttribute('aria-current',a.dataset.v===v?'page':'false')});try{if(location.hash.slice(1)!==v)history.replaceState(null,'','#'+v)}catch(_){}if(ch){dispatchEvent(new Event('resize'));if(top)scrollTo({top:0})}}
 {const _siv=Element.prototype.scrollIntoView;Element.prototype.scrollIntoView=function(o){const w=this.closest&&this.closest('.view');if(w&&w.hidden)showView(w.dataset.view,false);return _siv.call(this,o)}}
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);if(VIEWS.includes(id)){e.preventDefault();showView(id);return}const el=document.getElementById(id);if(el&&el.closest('.view')){e.preventDefault();el.scrollIntoView({behavior:'smooth',block:'start'})}},true);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act="nightT"]');if(b)dispatchEvent(new Event('tyibh-night'))});
