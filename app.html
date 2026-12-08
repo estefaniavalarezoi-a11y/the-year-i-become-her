@@ -156,6 +156,8 @@ body.night .greet{background:linear-gradient(100deg,rgba(60,90,150,.6),rgba(120,
 .act.done .ck span{background:var(--rose);box-shadow:0 0 0 6px color-mix(in srgb,var(--rose) 22%,transparent)}
 .act.done .ck span::after{content:"";width:9px;height:5px;border:2px solid #fff;border-top:0;border-right:0;rotate:-45deg;translate:0 -1px}
 .act.done .t{text-decoration:line-through;text-decoration-color:var(--rose);opacity:.65}
+.ownf{display:flex;gap:8px;margin-top:12px}.ownf[hidden]{display:none}.ownf input[type=text]{flex:1;min-width:0;border:1px dashed var(--line);border-radius:999px;padding:9px 14px;background:transparent;font:inherit;color:inherit}.ownf input[type=time]{border:1px solid var(--line);border-radius:999px;padding:8px 10px;background:transparent;font:inherit;color:inherit}
+.agx .act{grid-template-columns:44px 64px minmax(0,1fr) auto}.agx .agh{font-weight:600;font-size:13px;opacity:.8}.agxst{color:#f7c948;text-shadow:0 0 10px rgba(247,201,72,.8);font-size:.8em}
 .act .meta{font-size:12px;color:var(--mute);margin-top:2px;display:flex;gap:10px;flex-wrap:wrap}
 .act .ops{display:flex;gap:4px}
 .ib{min-width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:12px;color:var(--mute);padding:0 8px}
@@ -703,7 +705,19 @@ body.night .brxbox{background:linear-gradient(180deg,rgba(90,60,130,.95),rgba(60
       <div class="row"><span class="sm mute" id="todayDate"></span><button class="btn sm" data-act="history">History</button></div>
     </div>
     <div id="acts"></div>
-    <p class="note" style="margin-top:14px">Today's three actions come from the actions you wrote in each dream, favouring the dreams with the least progress.</p>
+    <form data-form="ownAct" id="ownForm" class="ownf"><input type="text" id="ownTx" placeholder="+ Add my own" maxlength="90" aria-label="Add my own action"><button class="btn sm">Add</button></form>
+    <p class="note" style="margin-top:14px">Three actions come from your dreams, favouring the ones with the least progress. Add one of your own, up to 4 a day.</p>
+  </div>
+</section>
+<section class="band wrap" id="agenda">
+  <div class="today glass agx">
+    <div class="top">
+      <div><h2>Today's agenda <span class="agxst" aria-hidden="true">☾</span></h2><p class="mute" style="margin-top:6px">Where I need to be today.</p></div>
+      <div class="row"><button class="btn sm" data-act="arc" data-id="agenda">See past days</button></div>
+    </div>
+    <div id="agList"></div>
+    <form data-form="agAdd" id="agForm" class="ownf agf"><input type="time" id="agH" aria-label="Time"><input type="text" id="agT" placeholder="Add a plan" maxlength="80" aria-label="Plan"><button class="btn sm">Add</button></form>
+    <p class="sm mute" id="agFull" hidden>4 is the max. Leave room to breathe ✦</p>
   </div>
 </section>
 <section class="band wrap" id="week"><div class="wk glass" id="weekCard"></div><div class="glist wlist" id="wList" hidden></div></section>
@@ -1071,7 +1085,7 @@ const prog=d=>d.ms.length?Math.round(d.ms.filter(m=>m.done).length/d.ms.length*1
 const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return(h>>>0)/4294967295};
 let toastT;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),1800)};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));$('#saved').textContent='Saved'}catch(e){$('#saved').textContent='Not saved: browser storage is full';toast('Browser storage is full. Try a smaller photo.')}};
-S.moon=S.moon||{items:[],rel:0};window.tyMoon={get:()=>S.moon,save:()=>save()};
+S.moon=S.moon||{items:[],rel:0};S.agenda=S.agenda||{};window.tyMoon={get:()=>S.moon,save:()=>save()};
 const commit=()=>{save();render()};
 const ask=msg=>new Promise(r=>{$('#askMsg').textContent=msg;$('#ask').classList.add('open');const done=v=>{$('#ask').classList.remove('open');$('#askYes').onclick=$('#askNo').onclick=null;r(v)};$('#askYes').onclick=()=>done(true);$('#askNo').onclick=()=>done(false)});
 const ICON={edit:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>',swap:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12a8 8 0 0114-5l2 2M20 12a8 8 0 01-14 5l-2-2M20 4v5h-5M4 20v-5h5"/></svg>',heart:f=>`<svg viewBox="0 0 24 24" fill="${f?'currentColor':'none'}" stroke="currentColor" stroke-width="1.6" style="width:16px;height:16px"><path d="M12 20s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.5-7 10-7 10z"/></svg>`,up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 15l6-6 6 6"/></svg>',down:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 9l6 6 6-6"/></svg>',del:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg>'};
@@ -1094,7 +1108,7 @@ function renderCover(){renderGreet();
  else line='2027 lived. Look at her now.';
  $('#cTitle').textContent=c.title;$('#cSub').textContent=c.sub;$('#cMantra').textContent=c.mantra;
  const done=S.today.items.filter(i=>i.done).length;
- $('#cPill').innerHTML=`<span><b>${esc(line)}</b></span><span>${Object.keys(dayMap()).length} stars lit</span><span>${done}/3 today</span>`;
+ $('#cPill').innerHTML=`<span><b>${esc(line)}</b></span><span>${Object.keys(dayMap()).length} stars lit</span><span>${done}/${S.today.items.length||3} today</span>`;
 }
 /* ---------- board ---------- */
 function chipRow(sel,cur,act){const list=[{id:'all',name:'All'}].concat(S.areas.filter(a=>!a.hidden&&S.dreams.some(d=>d.area===a.id)));$(sel).innerHTML=list.map(a=>`<button class="chip" data-act="${act}" data-id="${a.id}" aria-pressed="${cur===a.id}">${a.id!=='all'?`<span class="dot" style="--c:${a.a}"></span>`:''}${esc(a.name)}</button>`).join('')}
@@ -1115,8 +1129,12 @@ let editingAct='';
 function renderToday(){
  if(S.today.date!==TODAY)pickToday();
  $('#todayDate').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
- $('#acts').innerHTML=S.today.items.map(i=>{const a=area(i.area),d=S.dreams.find(x=>x.id===i.dream);return `<div class="act ${i.done?'done':''}"><button class="ck" data-act="tick" data-id="${i.id}" aria-label="Mark done" aria-pressed="${i.done}"><span></span></button><div>${editingAct===i.id?`<form data-form="act" data-id="${i.id}" class="row"><input type="text" value="${esc(i.t)}" aria-label="Edit action"><button class="btn sm dark">Save</button></form>`:`<div class="t">${esc(i.t)}</div>`}<div class="meta"><span style="color:${a.a}">●</span><span>${esc(a.name)}</span><span>${esc(d?d.title:'')}</span><span>${i.m} min</span></div></div><div class="ops"><button class="ib" data-act="editAct" data-id="${i.id}" aria-label="Edit">${ICON.edit}</button><button class="ib" data-act="swap" data-id="${i.id}" aria-label="Replace">${ICON.swap}</button></div></div>`}).join('')||'<p class="empty">Add actions to your dreams and they will appear here.</p>';
+ $('#acts').innerHTML=S.today.items.map(i=>{const a=area(i.area),d=S.dreams.find(x=>x.id===i.dream);return `<div class="act ${i.done?'done':''}"><button class="ck" data-act="tick" data-id="${i.id}" aria-label="Mark done" aria-pressed="${i.done}"><span></span></button><div>${editingAct===i.id?`<form data-form="act" data-id="${i.id}" class="row"><input type="text" value="${esc(i.t)}" aria-label="Edit action"><button class="btn sm dark">Save</button></form>`:`<div class="t">${esc(i.t)}</div>`}${i.own?'<div class="meta"><span style="color:#f2c14e">✦</span><span>My own</span></div>':`<div class="meta"><span style="color:${a.a}">●</span><span>${esc(a.name)}</span><span>${esc(d?d.title:'')}</span><span>${i.m} min</span></div>`}</div><div class="ops"><button class="ib" data-act="editAct" data-id="${i.id}" aria-label="Edit">${ICON.edit}</button>${i.own?`<button class="ib" data-act="delOwn" data-id="${i.id}" aria-label="Remove">×</button>`:`<button class="ib" data-act="swap" data-id="${i.id}" aria-label="Replace">${ICON.swap}</button>`}</div></div>`}).join('')||'<p class="empty">Add actions to your dreams and they will appear here.</p>';
+ $('#ownForm').hidden=S.today.items.length>=4;renderAgenda();
 }
+function renderAgenda(){const L=S.agenda[TODAY]||[];
+ $('#agList').innerHTML=L.map(i=>`<div class="act ${i.done?'done':''}"><button class="ck" data-act="agTick" data-id="${i.id}" aria-label="Mark done" aria-pressed="${i.done}"><span></span></button><span class="agh">${esc(i.h||'')}</span><div class="t">${esc(i.t)}</div><div class="ops"><button class="ib" data-act="agDel" data-id="${i.id}" aria-label="Remove">×</button></div></div>`).join('')||'<p class="empty" style="padding:10px 0">Nothing planned yet. Add up to 4.</p>';
+ $('#agForm').hidden=L.length>=4;$('#agFull').hidden=L.length<4}
 /* ---------- constellation ---------- */
 let consMonth=null,consSel='';
 function dayMap(){const m={};const add=(d,kind,t,ar)=>{(m[d]=m[d]||[]).push({kind,t,ar})};S.hist.forEach(h=>add(h.date,'action',h.t,h.area));habitChecks().forEach(c=>add(c.d,'habit',c.h,''));S.wins.forEach(w=>add(w.date,w.big?'big win':'win',w.t,''));return m}
@@ -1282,7 +1300,10 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  if(act==='close'){if(e.target.closest('.modal,.drawer')||b.id==='scrim')closeAll();return}
  if(act==='edit')return openEdit(b.dataset.tab);
  if(act==='tab'){tab=id;edDream=null;renderEdit();return}
- if(act==='tick'){const i=S.today.items.find(x=>x.id===id);i.done=!i.done;if(i.done){S.hist.push({id:i.id,t:i.t,area:i.area,dream:i.dream,date:TODAY});if(S.today.items.every(x=>x.done)){starfall();toast('All 3 done. Look at you ✦')}else toast('A new star is lit')}else S.hist=S.hist.filter(h=>h.id!==i.id);return commit()}
+ if(act==='delOwn'){S.today.items=S.today.items.filter(x=>x.id!==id);S.hist=S.hist.filter(h=>h.id!==id);return commit()}
+ if(act==='agTick'){const i=(S.agenda[TODAY]||[]).find(x=>x.id===id);if(i){i.done=!i.done;if(i.done&&window.uiSound)uiSound('chime')}return commit()}
+ if(act==='agDel'){S.agenda[TODAY]=(S.agenda[TODAY]||[]).filter(x=>x.id!==id);if(!S.agenda[TODAY].length)delete S.agenda[TODAY];return commit()}
+ if(act==='tick'){const i=S.today.items.find(x=>x.id===id);i.done=!i.done;if(i.done){S.hist.push({id:i.id,t:i.t,area:i.area,dream:i.dream,date:TODAY});if(S.today.items.every(x=>x.done)){starfall();toast('All done. Look at you ✦')}else toast('A new star is lit')}else S.hist=S.hist.filter(h=>h.id!==i.id);return commit()}
  if(act==='editAct'){editingAct=editingAct===id?'':id;renderToday();const inp=$('#acts input');inp&&inp.focus();return}
  if(act==='swap'){const it=S.today.items.find(x=>x.id===id);if(it.done){toast('Already done. Keep it.');return}const ex=new Set(S.today.items.map(x=>x.k));const c=pool(ex);const nx=c.find(p=>p.d.area!==it.area)||c[0];if(!nx){toast('Add more actions to your dreams to get new ideas');return}Object.assign(it,{k:nx.k,t:nx.a.t,m:nx.a.m,dream:nx.d.id,area:nx.d.area});return commit()}
  if(act==='history'){const by={};S.hist.forEach(h=>(by[h.date]=by[h.date]||[]).push(h));$('#modal').innerHTML=`<button class="x" data-act="close" aria-label="Close"><svg viewBox="0 0 24 24" width="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div style="padding:28px"><h2>Action history</h2>${Object.keys(by).sort().reverse().map(k=>`<h4 style="margin:18px 0 6px;font-size:13px;color:var(--mute)">${esc(parse(k).toDateString())}</h4>${by[k].map(h=>`<div class="win"><span class="bul" style="--c:${area(h.area).a}"></span><span>${esc(h.t)} <span class="sm mute">· ${esc(area(h.area).name)}</span></span></div>`).join('')}`).join('')||'<p class="mute" style="margin-top:12px">Nothing yet. Your first completed action will appear here.</p>'}</div>`;$('#modal').classList.add('open');$('#scrim').classList.add('open');return}
@@ -1337,6 +1358,8 @@ document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
  if(f.id==='keyForm'){const d=$('#keyDate').value,t=$('#keyName').value.trim();if(!d||!t)return;S.keys.push({id:'k'+uid(),date:d,t});$('#keyName').value='';toast('Key date added');return commit()}
  if(f.id==='numForm'){const t=$('#numName').value.trim(),g=+$('#numTarget').value;if(!t||!(g>0))return;S.nums.push({id:'n'+uid(),t,cur:0,target:g,unit:'',step:1});$('#numName').value='';$('#numTarget').value='';return commit()}
  if(f.id==='habForm'){const v=$('#habName').value.trim();if(!v)return;S.habits.push({id:'h'+uid(),name:v,f:+$('#habFreq').value});$('#habName').value='';return commit()}
+ if(f.dataset.form==='ownAct'){const v=$('#ownTx').value.trim();if(!v||S.today.items.length>=4)return;S.today.items.push({id:uid(),k:'own|'+v,t:v,m:0,dream:'',area:'',own:true,done:false});$('#ownTx').value='';return commit()}
+ if(f.dataset.form==='agAdd'){const v=$('#agT').value.trim(),h=$('#agH').value;const L=S.agenda[TODAY]=S.agenda[TODAY]||[];if(!v||L.length>=4)return;L.push({id:uid(),h,t:v,done:false});L.sort((a,b)=>(a.h||'99')<(b.h||'99')?-1:1);$('#agT').value='';$('#agH').value='';return commit()}
  if(f.dataset.form==='act'){const it=S.today.items.find(x=>x.id===f.dataset.id),v=f.querySelector('input').value.trim();if(v)it.t=v;editingAct='';return commit()}
 });
 document.addEventListener('input',e=>{const t=e.target;
@@ -1499,13 +1522,14 @@ document.addEventListener('input',e=>{const t=e.target;if(t.matches&&t.matches('
 
 /* ---------- archive: every entry, by year and month ---------- */
 let arcK='',arcY=0,arcM=-1,arcDay='';
-const ARC={grat:{t:'My gratitude',e:'Your gratitude entries will live here.'},thoughts:{t:'My brain dump',e:'Your thoughts will live here.'},ritual:{t:'My 3·6·9 rituals',e:'Your rituals will live here.'},weeks:{t:'My weeks',e:'Your weeks will gather here.'},wins:{t:'My wins',e:'Your wins will live here.'},jar:{t:'My proud jar',e:'No notes in this jar.'},stories:{t:'My stories',e:'Your saved stories will live here.'}};
+const ARC={grat:{t:'My gratitude',e:'Your gratitude entries will live here.'},thoughts:{t:'My brain dump',e:'Your thoughts will live here.'},ritual:{t:'My 3·6·9 rituals',e:'Your rituals will live here.'},weeks:{t:'My weeks',e:'Your weeks will gather here.'},wins:{t:'My wins',e:'Your wins will live here.'},jar:{t:'My proud jar',e:'No notes in this jar.'},stories:{t:'My stories',e:'Your saved stories will live here.'},agenda:{t:'My agenda',e:'Your past days will live here.'}};
 function arcItems(k){const L=(d,html,extra)=>({d,html,extra});const day=x=>parse(x).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
  if(k==='grat')return Object.keys(S.grat).sort().map(d=>L(d,`<b>${day(d)}</b>${[['g','Grateful for'],['h','Made me happy'],['i','Inspired me']].filter(([q])=>(S.grat[d][q]||'').trim()).map(([q,l])=>`<p><span>${l} ·</span> ${esc(S.grat[d][q])}</p>`).join('')}`,'gd'));
  if(k==='thoughts')return Object.keys(S.thoughts).sort().map(d=>L(d,`<b>${day(d)}</b><p>${esc(S.thoughts[d])}</p>`,'tday'));
  if(k==='ritual')return Object.keys(S.r369.days).filter(d=>RP.some(([p])=>(S.r369.days[d][p]||[]).some(x=>x&&x.trim()))).sort().map(d=>{const v=S.r369.days[d],n=RP.reduce((a,[p])=>a+(v[p]||[]).filter(x=>x&&x.trim()).length,0),f=RP.map(([p])=>(v[p]||[]).find(x=>x&&x.trim())).find(Boolean)||'';return L(d,`<b>${day(d)}</b><p><span>${n} of 18 ·</span> ${esc(f)}</p>`,'rd')});
  if(k==='wins')return S.wins.slice().sort((a,b)=>a.date<b.date?-1:1).map(w=>L(w.date,`<b>${day(w.date)}</b><p>${w.big?'<span>Big win ·</span> ':''}${esc(w.t)}</p>`));
  if(k==='stories')return S.stories.slice().sort((a,b)=>a.date<b.date?-1:1).map(x=>L(x.date,`<b>${day(x.date)} · ${esc(x.title)}</b><p>${esc(x.text.length>240?x.text.slice(0,240)+'…':x.text)}</p>`,'st:'+x.id));
+ if(k==='agenda')return Object.keys(S.agenda).filter(d=>(S.agenda[d]||[]).length).sort().map(d=>L(d,`<b>${day(d)}</b>${S.agenda[d].map(i=>`<p>${i.h?`<span>${esc(i.h)} ·</span> `:''}${i.done?'✦ ':''}${esc(i.t)}</p>`).join('')}`));
  if(k==='jar')return S.jar.slice().sort((a,b)=>a.d<b.d?-1:1).map(n=>L(n.d,`<b>${day(n.d)}</b><p>${esc(n.t)}</p>`));
  if(k==='weeks'){const m=dayMap(),set=new Set([...Object.keys(m),...Object.keys(S.weeks),...Object.keys(S.grat),...Object.keys(S.thoughts),...Object.keys(S.r369.days)].filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x)&&x<=TODAY)),wk=new Set([...set].map(x=>ymd(weekStart(parse(x)))));wk.add(ymd(weekStart(parse(TODAY))));const cur=weekStart(parse(TODAY)),f=x=>x.toLocaleDateString('en-US',{month:'short',day:'numeric'});
   return [...wk].sort().map(w=>{const ws=parse(w),o=wkStats(ws,m),off=Math.round((ws-cur)/(7*864e5));return L(w,`<b>${f(ws)} – ${f(addDays(ws,6))}${off===0?' · this week':''}</b>${S.weeks[w]?`<p><span>My word ·</span> ${esc(S.weeks[w])}</p>`:''}<p><span>${o.lit} stars · ${o.wins} wins · ${o.hab} habits · ${o.gr} gratitude · ${o.th} thoughts · ${o.rr} 3·6·9</span></p>`,'wk:'+off)})}
@@ -2066,7 +2090,8 @@ const SND={
  card(t){nz(t,.45,.18,600,2600,.8,.3);tn(1760,t+.38,{a:.01,d:.5,pk:.04,lp:5000})},
  candle(t){nz(t,.12,.3,3000,1500,.6,.3);nz(t+.08,.6,.09,500,300,.5,.3);tn(880,t+.15,{a:.01,d:.8,pk:.025,lp:4000})},
  night(t){[3136,2794,2349,2093,1760,1568].forEach((f,i)=>tn(f,t+i*.11,{a:.01,d:1.1,pk:.045,lp:7000}))},
- day(t){[1568,1760,2093,2349,2794,3136].forEach((f,i)=>tn(f,t+i*.11,{a:.01,d:1.1,pk:.04,lp:7000}))}};
+ day(t){[1568,1760,2093,2349,2794,3136].forEach((f,i)=>tn(f,t+i*.11,{a:.01,d:1.1,pk:.04,lp:7000}))},
+ chime(t){const N=[1318.5,1568,1760,2093];for(let i=0;i<3;i++)tn(N[Math.floor(Math.random()*4)],t+i*.09+Math.random()*.04,{a:.003,d:1.6,pk:.025,lp:7000})}};
 window.uiSound=k=>{if(muted()||!SND[k])return;try{SND[k](C().currentTime)}catch(_){}};
 document.addEventListener('click',e=>{const d=e.target.closest&&e.target.closest('[data-act="door"]');if(d&&d.getAttribute('aria-expanded')!=='true')uiSound('door');
  const c=e.target.closest&&e.target.closest('[data-act="tcPick"]');if(c&&!c.dataset.busy&&/^Choose one card/.test((document.getElementById('tcInfo')||{}).textContent||''))uiSound('card')},true);
