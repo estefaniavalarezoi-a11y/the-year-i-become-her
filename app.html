@@ -157,7 +157,7 @@ body.night .greet{background:linear-gradient(100deg,rgba(60,90,150,.6),rgba(120,
 .act.done .ck span::after{content:"";width:9px;height:5px;border:2px solid #fff;border-top:0;border-right:0;rotate:-45deg;translate:0 -1px}
 .act.done .t{text-decoration:line-through;text-decoration-color:var(--rose);opacity:.65}
 .ownf{display:flex;gap:8px;margin-top:12px}.ownf[hidden]{display:none}.ownf input[type=text]{flex:1;min-width:0;border:1px dashed var(--line);border-radius:999px;padding:9px 14px;background:transparent;font:inherit;color:inherit}.ownf input[type=time]{border:1px solid var(--line);border-radius:999px;padding:8px 10px;background:transparent;font:inherit;color:inherit}
-#agenda .agx{max-width:560px;margin-inline:auto;padding:20px 22px 18px}#agenda .agx h2{font-size:30px}#agenda .agx .top{margin-bottom:4px}#agenda .agx .mute{margin-top:2px;font-size:13px}.agx .act{grid-template-columns:30px 50px minmax(0,1fr) auto;padding:7px 0;gap:8px}.agx .act .ck{transform:scale(.8)}.agx .act .t{font-size:14px}.agx .ownf{margin-top:8px}.agx .ownf input{padding:7px 12px;font-size:13px}.agx .empty{font-size:13px}.agx .agh{font-weight:600;font-size:13px;opacity:.8}.agxst{color:#f7c948;text-shadow:0 0 10px rgba(247,201,72,.8);font-size:.8em}
+.tdgrid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:18px;align-items:start}@media(max-width:960px){.tdgrid{grid-template-columns:1fr}}#agenda.agx{padding:20px 20px 18px}#agenda.agx h2{font-size:30px}#agenda.agx .top{margin-bottom:4px}#agenda.agx .mute{margin-top:2px;font-size:13px}.agx .act{grid-template-columns:30px 50px minmax(0,1fr) auto;padding:7px 0;gap:8px}.agx .act .ck{transform:scale(.8)}.agx .act .t{font-size:14px}.agx .ownf{margin-top:8px;flex-wrap:wrap}.agx .ownf input[type=text]{flex:1 1 100%;order:-1}.agx .ownf input[type=time]{flex:1}.agx .ownf input{padding:7px 12px;font-size:13px}.agx .empty{font-size:13px}.agx .agh{font-weight:600;font-size:13px;opacity:.8}.agxst{color:#f7c948;text-shadow:0 0 10px rgba(247,201,72,.8);font-size:.8em}
 .act .meta{font-size:12px;color:var(--mute);margin-top:2px;display:flex;gap:10px;flex-wrap:wrap}
 .act .ops{display:flex;gap:4px}
 .ib{min-width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:12px;color:var(--mute);padding:0 8px}
@@ -698,7 +698,7 @@ body.night .brxbox{background:linear-gradient(180deg,rgba(90,60,130,.95),rgba(60
 </div>
   <button class="brxcard glass" data-act="breath" aria-label="Breathe with the orb"><span class="brxmini"></span><h3>Breathe with <br>the orb</h3><span class="brxp">✦ 3 slow breaths</span></button>
 </section>
-<section class="band wrap" id="today">
+<section class="band wrap tdgrid" id="today">
   <div class="today glass">
     <div class="top">
       <div><h2>Today's action plan</h2><p class="mute" style="margin-top:6px">Small actions. Real change.</p></div>
@@ -708,9 +708,7 @@ body.night .brxbox{background:linear-gradient(180deg,rgba(90,60,130,.95),rgba(60
     <form data-form="ownAct" id="ownForm" class="ownf"><input type="text" id="ownTx" placeholder="+ Add my own" maxlength="90" aria-label="Add my own action"><button class="btn sm">Add</button></form>
     <p class="note" style="margin-top:14px">Three actions come from your dreams, favouring the ones with the least progress. Add one of your own, up to 4 a day.</p>
   </div>
-</section>
-<section class="band wrap" id="agenda">
-  <div class="today glass agx">
+  <div class="today glass agx" id="agenda">
     <div class="top">
       <div><h2>Today's agenda <span class="agxst" aria-hidden="true">☾</span></h2><p class="mute">Where I need to be today.</p></div>
     </div>
