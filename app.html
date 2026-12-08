@@ -1058,7 +1058,7 @@ body.night .yhc.yh-done[data-l="4"]{box-shadow:0 0 6px rgba(243,171,198,.55)}
   <div class="today glass">
     <div class="top">
       <div><h2>Today's action plan</h2><p class="mute" style="margin-top:6px">Small actions. Real change.</p></div>
-      <div class="row"><span class="sm mute" id="todayDate"></span><button class="btn sm" data-act="history">History</button></div>
+      <div class="row"><span class="sm mute" id="todayDate"></span><button class="btn sm" data-act="arc" data-id="actions">History</button></div>
     </div>
     <div id="acts"></div>
     <form data-form="ownAct" id="ownForm" class="ownf"><input type="text" id="ownTx" placeholder="+ Add my own" maxlength="90" aria-label="Add my own action"><button class="btn sm">Add</button></form>
@@ -2173,11 +2173,12 @@ document.addEventListener('input',e=>{const t=e.target;if(t.matches&&t.matches('
 
 /* ---------- archive: every entry, by year and month ---------- */
 let arcK='',arcY=0,arcM=-1,arcDay='';
-const ARC={grat:{t:'My gratitude',e:'Your gratitude entries will live here.'},thoughts:{t:'My brain dump',e:'Your thoughts will live here.'},ritual:{t:'My 3·6·9 rituals',e:'Your rituals will live here.'},weeks:{t:'My weeks',e:'Your weeks will gather here.'},wins:{t:'My wins',e:'Your wins will live here.'},jar:{t:'My proud jar',e:'No notes in this jar.'},stories:{t:'My stories',e:'Your saved stories will live here.'}};
+const ARC={actions:{t:'My action plan',e:'Your done actions will live here.'},grat:{t:'My gratitude',e:'Your gratitude entries will live here.'},thoughts:{t:'My brain dump',e:'Your thoughts will live here.'},ritual:{t:'My 3·6·9 rituals',e:'Your rituals will live here.'},weeks:{t:'My weeks',e:'Your weeks will gather here.'},wins:{t:'My wins',e:'Your wins will live here.'},jar:{t:'My proud jar',e:'No notes in this jar.'},stories:{t:'My stories',e:'Your saved stories will live here.'}};
 function arcItems(k){const L=(d,html,extra)=>({d,html,extra});const day=x=>parse(x).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
  if(k==='grat')return Object.keys(S.grat).sort().map(d=>L(d,`<b>${day(d)}</b>${[['g','Grateful for'],['h','Made me happy'],['i','Inspired me']].filter(([q])=>(S.grat[d][q]||'').trim()).map(([q,l])=>`<p><span>${l} ·</span> ${esc(S.grat[d][q])}</p>`).join('')}`,'gd'));
  if(k==='thoughts')return Object.keys(S.thoughts).sort().map(d=>L(d,`<b>${day(d)}</b><p>${esc(S.thoughts[d])}</p>`,'tday'));
  if(k==='ritual')return Object.keys(S.r369.days).filter(d=>RP.some(([p])=>(S.r369.days[d][p]||[]).some(x=>x&&x.trim()))).sort().map(d=>{const v=S.r369.days[d],n=RP.reduce((a,[p])=>a+(v[p]||[]).filter(x=>x&&x.trim()).length,0),f=RP.map(([p])=>(v[p]||[]).find(x=>x&&x.trim())).find(Boolean)||'';return L(d,`<b>${day(d)}</b><p><span>${n} of 18 ·</span> ${esc(f)}</p>`,'rd')});
+ if(k==='actions'){const by={};S.hist.forEach(h=>(by[h.date]=by[h.date]||[]).push(h));return Object.keys(by).sort().map(d=>L(d,`<b>${day(d)} · ${by[d].length} done</b>${by[d].map(h=>`<p><span>✦</span> ${esc(h.t)}</p>`).join('')}`))}
  if(k==='wins')return S.wins.slice().sort((a,b)=>a.date<b.date?-1:1).map(w=>L(w.date,`<b>${day(w.date)}</b><p>${w.big?'<span>Big win ·</span> ':''}${esc(w.t)}</p>`));
  if(k==='stories')return S.stories.slice().sort((a,b)=>a.date<b.date?-1:1).map(x=>L(x.date,`<b>${day(x.date)} · ${esc(x.title)}</b><p>${esc(x.text.length>240?x.text.slice(0,240)+'…':x.text)}</p>`,'st:'+x.id));
  if(k==='jar')return S.jar.slice().sort((a,b)=>a.d<b.d?-1:1).map(n=>L(n.d,`<b>${day(n.d)}</b><p>${esc(n.t)}</p>`));
@@ -2189,7 +2190,7 @@ function renderArchive(){const k=arcK,it=arcItems(k),inY=it.filter(x=>+x.d.slice
  const first=new Date(arcY,arcM,1),len=new Date(arcY,arcM+1,0).getDate(),off=(first.getDay()+6)%7;let cal='<span></span>'.repeat(off);for(let d=1;d<=len;d++){const key=`${mk}-${pad(d)}`;cal+=`<button class="${days.has(key)?'on':''}${key===TODAY?' td':''}${key===arcDay?' sel':''}" data-act="arcDay" data-id="${key}" ${days.has(key)?'':'disabled'}>${days.has(key)?'<i>✦</i>':''}${d}</button>`}
  const shown=arcDay?inM.filter(x=>x.d===arcDay):inM.slice().reverse();
  $('#modal').innerHTML=`<button class="x" data-act="close" aria-label="Close"><svg viewBox="0 0 24 24" width="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="arc">
- <p class="sm mute">Archive</p><h3>${ARC[k].t}</h3><p class="sm mute">${it.length} ${it.length===1?'entry':'entries'} in total</p>
+ <p class="sm mute">Archive</p><h3>${ARC[k].t}</h3><p class="sm mute">${it.length} ${k==='actions'?(it.length===1?'day':'days'):(it.length===1?'entry':'entries')} in total</p>
  <div class="arcy"><button class="ib" data-act="arcY" data-id="-1" aria-label="Previous year" ${arcY<=2026?'disabled':''}>‹</button><b>${arcY}</b><button class="ib" data-act="arcY" data-id="1" aria-label="Next year" ${arcY>=2028?'disabled':''}>›</button></div>
  <div class="arcm">${MN.map((n,i)=>`<button class="${i===arcM?'on':''}${cnt[i]?' has':''}" data-act="arcM" data-id="${i}" ${arcY===2026&&i<11?'disabled':''}>${n.slice(0,3)}${cnt[i]?`<small>${cnt[i]}</small>`:''}</button>`).join('')}</div>
  <div class="arccal">${['M','T','W','T','F','S','S'].map(x=>`<b>${x}</b>`).join('')}${cal}</div>
