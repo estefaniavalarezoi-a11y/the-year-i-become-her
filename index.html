@@ -25,8 +25,6 @@ button:disabled{opacity:.6;cursor:default}
 .msg.err{color:#b2385f}
 .fine{margin-top:18px;font-size:12px;color:#a088a0}
 .loading .form{display:none}
-.code{margin-top:18px;padding-top:18px;border-top:1px solid rgba(160,120,160,.18)}
-#code{text-align:center;letter-spacing:.3em;font-size:20px}
 </style>
 </head>
 <body class="loading">
@@ -38,13 +36,7 @@ button:disabled{opacity:.6;cursor:default}
     <label for="email">Your email</label>
     <input id="email" type="email" autocomplete="email" inputmode="email" required placeholder="you@email.com">
     <button id="go" type="submit">✦ Send my magic link</button>
-    <p class="fine">No password. We email you a link and a code.</p>
-  </form>
-  <form class="form code" id="codeForm" hidden>
-    <label for="code">The code from your email</label>
-    <input id="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="123456" required>
-    <button id="goCode" type="submit">✦ Open my page</button>
-    <p class="fine">From your Dock or Home Screen? Use the code.</p>
+    <p class="fine">No password. We email you a link that opens your page.</p>
   </form>
   <p class="msg" id="msg" role="status">Opening your universe…</p>
 </main>

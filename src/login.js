@@ -41,21 +41,7 @@ $('#form').addEventListener('submit', async (e) => {
     const busy = /rate limit|too many|seconds/i.test(error.message);
     return msg(busy ? 'Too many links for now ✦ Use the last email you got, or try again in about an hour.' : error.message, true);
   }
-  msg('✦ Check your email. Tap the link, or type the code below.');
-  $('#codeForm').hidden = false;
-  $('#code').focus();
-});
-
-$('#codeForm').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const email = $('#email').value.trim(), token = $('#code').value.replace(/\s/g, '');
-  if (!email || !token) return;
-  $('#goCode').disabled = true;
-  msg('Checking your code…');
-  const { data, error } = await sb.auth.verifyOtp({ email, token, type: 'email' });
-  $('#goCode').disabled = false;
-  if (error) return msg('That code did not work ✦ Check it, or ask for a new one above.', true);
-  if (data && data.user) openApp(data.user);
+  msg('✦ Check your email and tap the link to open your page. You can close this tab.');
 });
 
 start();
