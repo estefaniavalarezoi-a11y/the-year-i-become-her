@@ -3576,11 +3576,12 @@ function render(){const h=$('wrInv'),w=WR(),y=homeYear();
  const r=$('wrRow');if(!r)return;let peek=false;
  r.innerHTML=YEARS.map(y=>{const o=w[y]||{};if(o.opened)return `<div class="wrtile glass"><div class="wrcov"><b>${y}</b><i>The year I<br>became her</i></div><div class="wrti"><b>${y} Wrapped</b><small>Opened ${MON[parse(o.opened).getMonth()]} ${parse(o.opened).getDate()}, ${parse(o.opened).getFullYear()}</small><button type="button" class="wrbtn" data-wro="${y}">Relive it ✦</button></div></div>`;
   if(ready(y))return `<div class="wrtile glass"><div class="wrcov"><b>${y}</b><i>Ready for you</i></div><div class="wrti"><b>${y} Wrapped</b><small>Your year is ready to relive.</small><button type="button" class="wrbtn" data-wro="${y}">Open it ✦</button></div></div>`;
-  const p=!peek;peek=true;return `<div class="wrtile glass wrsoon"><div class="wrcov"><b>${y}</b></div><div class="wrti"><b>${y} Wrapped</b><small>It arrives on December 28, ${y}.<br>Once you open it, it’s saved here.</small>${p?`<button type="button" class="wrlnk" data-wrp="${y}">Peek at a preview</button>`:''}</div></div>`}).join('')}
+  const p=!peek;peek=true;return `<div class="wrtile glass wrsoon"><div class="wrcov"><b>${y}</b></div><div class="wrti"><b>${y} Wrapped</b><small>It arrives on December 28, ${y}.<br>Once you open it, it’s saved here.</small></div></div>`}).join('')}
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-wro],[data-wrl],[data-wrp],[data-wry]');if(!t)return;
  if(t.dataset.wro)open(+t.dataset.wro,false);else if(t.dataset.wrp)open(+t.dataset.wrp,true);else if(t.dataset.wrl){const w=WR(),o=w[t.dataset.wrl]=w[t.dataset.wrl]||{};o.later=TODAY;W.save();render()}
  else if(t.dataset.wry){const n=document.querySelector('[data-v="year"]');n&&n.click();setTimeout(()=>{const s=$('wrapd');s&&s.scrollIntoView({behavior:'smooth',block:'start'})},80)}});
 render();window.tyWrapOpen=open;
+const peek=()=>{if(location.hash==='#wrapped-preview'){history.replaceState(null,'',location.pathname+location.search);setTimeout(()=>open(YEARS[0],true),400)}};peek();addEventListener('hashchange',peek);
 })();
 </script>
 </body>
