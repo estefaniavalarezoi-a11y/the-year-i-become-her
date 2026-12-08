@@ -1073,8 +1073,8 @@ body.night .yhc.yh-done[data-l="4"]{box-shadow:0 0 6px rgba(243,171,198,.55)}
 .abgold svg{animation:abglow 3s ease-in-out infinite}
 @keyframes abglow{0%,100%{filter:drop-shadow(0 0 6px rgba(247,201,72,.45))}50%{filter:drop-shadow(0 0 14px rgba(247,201,72,.85))}}
 .abgold .ablid{fill:url(#abGoldLid)}
-.abfund{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#c8961f;margin-top:2px}
-body.night .abfund{color:#f7d77a}
+.abfund{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--rose);margin-top:2px}
+body.night .abfund{color:var(--rose)}
 .abempty{font-family:var(--serif);font-style:italic;color:var(--mute);text-align:center;font-size:16px;padding:4px 0 2px}
 /* pop-up */
 .abov{position:fixed;inset:0;z-index:85;display:grid;place-items:center;padding:14px;background:rgba(70,40,80,.2);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;transition:opacity .4s}
@@ -1100,8 +1100,8 @@ body.night .abx{background:rgba(255,255,255,.1)}
 @keyframes abdrop{0%{opacity:0;transform:translate(calc(-50% + var(--x)),0) scale(1)}15%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--x2)),var(--y)) scale(.4)}}
 .abburst{position:absolute;left:50%;top:45%;color:#f7c948;font-size:13px;text-shadow:0 0 10px rgba(247,201,72,.95);pointer-events:none;z-index:2;animation:abburst 1.6s cubic-bezier(.2,.8,.2,1) forwards}
 @keyframes abburst{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}20%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--tx)),calc(-50% + var(--ty))) scale(1) rotate(160deg)}}
-.abyay{text-align:center;font-family:var(--serif);font-size:22px;color:#c8961f;margin:2px 0 4px;animation:abin .8s}
-body.night .abyay{color:#f7d77a}
+.abyay{text-align:center;font-family:var(--serif);font-style:italic;font-size:22px;color:var(--head);margin:2px 0 4px;animation:abin .8s}
+body.night .abyay{color:var(--head)}
 .abst{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 4px;text-align:center}
 .abst div{padding:9px 4px;border-radius:16px;background:light-dark(rgba(255,255,255,.5),rgba(255,255,255,.07))}
 .abst small{display:block;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
@@ -3087,7 +3087,7 @@ function toggleAcc(btn){const acc=btn.closest('.abacc'),open=!acc.classList.cont
  if(open)setTimeout(()=>{const r=acc.getBoundingClientRect();if(r.top<70||r.top>innerHeight*.6)acc.scrollIntoView({behavior:'smooth',block:'start'})},420)}
 /* ---------- jars shelf ---------- */
 function renderShelf(){const d=D();q('#abShelf').innerHTML=d.jars.map(j=>{const p=pctOf(j),full=p>=100;
- return `<button type="button" class="abj" data-ab="jar" data-id="${j.id}" aria-label="${esc(j.n)}, ${esc(money(bal(j)))} saved, ${pctTxt(p)}"><span class="abjar${full?' abgold':''}">${jarSvg(j,'s'+j.id,p)}</span><span class="abn">${esc(j.n)}</span><span class="abm">${esc(money(bal(j)))} <span>· ${pctTxt(p)}</span></span>${full?'<span class="abfund">✦ fully funded</span>':''}</button>`}).join('')
+ return `<button type="button" class="abj" data-ab="jar" data-id="${j.id}" aria-label="${esc(j.n)}, ${esc(money(bal(j)))} saved, ${pctTxt(p)}"><span class="abjar${full?' abgold':''}">${jarSvg(j,'s'+j.id,p)}</span><span class="abn">${esc(j.n)}</span><span class="abm">${esc(money(bal(j)))} <span>· ${pctTxt(p)}</span></span>${full?'<span class="abfund">fully funded</span>':''}</button>`}).join('')
  +`<button type="button" class="abj abnew" data-ab="newjar"><span class="abjar">${NEWJ}</span><span class="abn">New jar</span><span class="abm"><span>for any dream</span></span></button>`}
 /* ---------- pop-up ---------- */
 let ov,body,popKind='',popId='';
@@ -3107,7 +3107,7 @@ function jarView(id,anim){const j=D().jars.find(x=>x.id===id);if(!j)return close
  const mv=(j.mv||[]).slice().sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:0);
  openPop('jar',id,`<p class="abeye">My abundance jar</p>
  <div class="abpj" id="abPJ"><span class="abjar${sp>=100?' abgold':''}">${jarSvg(j,'p'+j.id,sp)}</span></div>
- <div id="abYay">${sp>=100?'<p class="abyay">This dream is fully funded ✦</p>':''}</div>
+ <div id="abYay">${sp>=100?'<p class="abyay">This dream is fully funded</p>':''}</div>
  <h3>${esc(j.n)}</h3>${j.why?`<p class="abwhy">${esc(j.why)}</p>`:''}
  <div class="abst"><div><small>Saved</small><b>${esc(money(b))}</b></div><div><small>Goal</small><b>${esc(money(j.goal))}</b></div><div><small>To go</small><b>${esc(money(left))}</b></div></div>
  <div class="abbar wide"><i style="width:${anim?Math.min(100,anim.from):p}%"></i></div><p class="abmeta">${pctTxt(p)} funded${esc(when)}</p>
@@ -3122,7 +3122,7 @@ function animJar(j,{from,to,add,celebrate}){const box=q('#abPJ');if(!box)return;
  if(add&&!reduce)for(let i=0;i<7;i++){const s=document.createElement('span');s.className='abdrop';s.textContent='✦';s.style.setProperty('--x',(Math.random()*40-20).toFixed(0)+'px');s.style.setProperty('--x2',(Math.random()*30-15).toFixed(0)+'px');s.style.setProperty('--y',(150-104*Math.min(1,to/100)+10).toFixed(0)+'px');s.style.animationDelay=(i*.09)+'s';s.style.fontSize=(10+Math.random()*7).toFixed(0)+'px';box.appendChild(s);setTimeout(()=>s.remove(),1900)}
  setTimeout(()=>{setLevel(box,to);const bar=q('.abbar.wide i',ov);if(bar)bar.style.width=Math.min(100,to)+'%'},add&&!reduce?520:60);
  if(celebrate)setTimeout(()=>{const jr=q('.abjar',box);jr.classList.add('abgold');snd('done');if(!reduce)for(let i=0;i<16;i++){const s=document.createElement('span');s.className='abburst';s.textContent=i%3?'✦':'✧';const a=i/16*Math.PI*2,r=70+Math.random()*40;s.style.setProperty('--tx',(Math.cos(a)*r).toFixed(0)+'px');s.style.setProperty('--ty',(Math.sin(a)*r).toFixed(0)+'px');s.style.animationDelay=(Math.random()*.25).toFixed(2)+'s';box.appendChild(s);setTimeout(()=>s.remove(),2200)}
-  q('#abYay').innerHTML='<p class="abyay">This dream is fully funded ✦</p>'},add&&!reduce?2000:600)}
+  q('#abYay').innerHTML='<p class="abyay">This dream is fully funded</p>'},add&&!reduce?2000:600)}
 function jarForm(id){const j=id?D().jars.find(x=>x.id===id):null,c=j?j.c||0:D().jars.length%COL.length;
  openPop('jform',id||'',`<p class="abeye">${j?'Edit my jar':'A new abundance jar'}</p><h3>${j?esc(j.n):'What am I saving for?'}</h3>
  <form class="abform" id="abJF" style="margin-top:14px" data-c="${c}">
