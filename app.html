@@ -308,6 +308,9 @@ body.night .mobody input[type=text],body.night .mobody textarea{background:rgba(
 .moreplace label{display:flex;gap:10px;align-items:center;padding:9px 12px;border-radius:14px;background:rgba(255,255,255,.5);font-size:14px;cursor:pointer}
 body.night .moreplace label{background:rgba(255,255,255,.08)}
 .monote{font-size:12.5px;opacity:.7;margin-top:10px}
+.mosunday{display:block;margin:6px auto 0;border:0;background:rgba(255,255,255,.45);color:inherit;cursor:pointer;font:italic 400 15px var(--serif);padding:7px 16px;border-radius:999px;box-shadow:0 0 0 1px rgba(242,207,114,.5)}
+.mosunday i{font-style:normal;color:#e9b93c}
+body.night .mosunday{background:rgba(255,255,255,.08);box-shadow:0 0 0 1px rgba(220,226,255,.3)}body.night .mosunday i{color:#eef0ff}
 .mofin{padding:10px 0 4px}
 .mofin h3{white-space:nowrap}
 .mofin .mobigstar{font-size:56px;color:#f7c948;text-shadow:0 0 18px rgba(247,201,72,.9);animation:mofin 2.6s ease-in-out infinite;display:inline-block}
@@ -321,6 +324,90 @@ body.night .mosparks i{color:#fff}
 .mojar .drop{animation:modrop 1.2s cubic-bezier(.5,0,.6,1) forwards}
 @keyframes modrop{from{transform:translateY(-40px);opacity:0}30%{opacity:1}to{transform:none;opacity:1}}
 @media(prefers-reduced-motion:reduce){.mostar svg,.mohalo,.mosp,.mostep,.mofin .mobigstar,.mosparks i,.mojar .drop{animation:none!important}.mocard{transition:opacity .3s}.mostar.glow .mosp{opacity:1}}
+/* ---------- The Sunday Reset (weekly ritual in Habits) ---------- */
+.srcard{position:relative;display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:clamp(16px,3vw,30px);align-items:center;padding:clamp(18px,2.6vw,26px) clamp(20px,3vw,32px);overflow:hidden;transition:box-shadow .6s,border-color .6s}
+.srcard::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(1.4px 1.4px at 8% 20%,#f2cf72,transparent),radial-gradient(1px 1px at 46% 12%,#fff,transparent),radial-gradient(1.2px 1.2px at 94% 84%,#f2cf72,transparent),radial-gradient(1px 1px at 70% 90%,#fff,transparent);opacity:.8}
+.srart{width:92px;height:92px;display:block;overflow:visible}
+.srart .srm{animation:srfl 6s ease-in-out infinite;transform-origin:46px 44px}
+.srart .srs{animation:srtw 3.2s ease-in-out infinite}.srart .srs:nth-of-type(2){animation-delay:1.1s}.srart .srs:nth-of-type(3){animation-delay:2.2s}
+@keyframes srfl{50%{transform:translateY(-3px) rotate(-4deg)}}
+@keyframes srtw{50%{opacity:.25;transform:scale(.7)}}
+.srart .srs{transform-box:fill-box;transform-origin:center}
+.srtxt{min-width:0}
+.sreye{font:600 10.5px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
+.srcard h2{font-family:var(--serif);font-weight:400;font-size:clamp(28px,3vw,34px);line-height:1.05;color:var(--head);margin-top:4px}
+.srtag{font:italic 400 16px var(--serif);color:var(--rose);margin-top:4px;letter-spacing:.02em}
+.srlead{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.45;text-wrap:balance}
+@media(min-width:1100px){.srlead{white-space:nowrap}}
+.sract{display:grid;gap:6px;justify-items:center;min-width:200px}
+.srgo{border:0;cursor:pointer;font:600 14px var(--sans);padding:12px 24px;border-radius:999px;color:#fff;background:linear-gradient(110deg,#e79bbf,#c9a6f2);box-shadow:0 8px 24px -8px rgba(200,110,170,.6);white-space:nowrap;transition:transform .3s,box-shadow .3s}
+.srgo:hover{transform:translateY(-2px);box-shadow:0 12px 26px -8px rgba(200,110,170,.7)}
+.srmeta{font-size:12px;letter-spacing:.04em;color:var(--mute);white-space:nowrap}
+.srhist{border:0;background:none;cursor:pointer;font:500 12.5px var(--sans);color:var(--ink);opacity:.7;padding:4px 10px;border-radius:999px;display:inline-flex;align-items:center;gap:6px}
+.srhist:hover{opacity:1;background:rgba(255,255,255,.35)}
+.srhist svg{width:12px;height:12px;fill:#f2cf72}
+.sreye{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.srsun{display:none;text-transform:none;letter-spacing:0;font:italic 400 13.5px var(--serif);color:var(--head);padding:3px 12px;border-radius:999px;background:rgba(255,255,255,.55);box-shadow:0 0 0 1px rgba(242,207,114,.45)}
+.srsun i{font-style:normal;color:#e9b93c;margin-right:5px;display:inline-block;animation:srtw 2.6s ease-in-out infinite}
+.srcard.sunday{border-color:rgba(242,207,114,.75);box-shadow:var(--shadow),0 0 0 1px rgba(242,207,114,.35),0 0 38px -6px rgba(247,201,72,.45)}
+.srcard.sunday .srsun{display:inline-block}
+.srcard.sunday .srart{filter:drop-shadow(0 0 10px rgba(247,201,72,.55))}
+body.night .srtag{color:#f3c9e0}
+body.night .srsun{background:rgba(255,255,255,.1);color:#f6e9f4;box-shadow:0 0 0 1px rgba(220,226,255,.3)}
+body.night .srsun i{color:#eef0ff}
+body.night .srhist:hover{background:rgba(255,255,255,.08)}
+body.night .srcard.sunday{border-color:rgba(220,226,255,.45);box-shadow:var(--shadow),0 0 38px -6px rgba(200,210,255,.4)}
+body.night .srcard.sunday .srart{filter:drop-shadow(0 0 10px rgba(220,226,255,.6))}
+@media(max-width:860px){.srcard{grid-template-columns:76px minmax(0,1fr)}.srart{width:76px;height:76px}.sract{grid-column:1/-1;grid-template-columns:auto auto;justify-content:center;align-items:center;column-gap:8px}.sract .srmeta{grid-column:1/-1}}
+@media(max-width:700px){.srcard{grid-template-columns:1fr;text-align:center;padding:24px 18px 18px;gap:10px}.srart{width:70px;height:70px;margin:0 auto}.srcard h2{font-size:30px}.srlead{font-size:13.5px}.sract{min-width:0}.sreye{justify-content:center;flex-direction:column;gap:8px}.srsun{order:-1;font-size:12.5px}}
+/* pop-up (reuses the moment-for-you card) */
+.srov .mocard{padding-bottom:20px}
+.srov .moeye b{font-weight:600;color:var(--head);opacity:1}
+body.night .srov .moeye b{color:#f3c9e0}
+.srov .mobody h4{margin-bottom:6px}
+.srwk{font:italic 400 14px var(--serif);opacity:.7;margin:0 0 4px}
+.srov .mobody textarea.srta{min-height:118px;margin-top:16px;font-size:15.5px}
+.srsaved{font-size:11.5px;letter-spacing:.06em;opacity:0;transition:opacity .4s;margin-top:6px;height:14px}
+.srsaved.on{opacity:.55}
+.srov .monav .molater:empty{visibility:hidden}
+.srfin{position:relative;padding:14px 0 4px;overflow:visible}
+.srfin .srglow{position:relative;width:120px;height:120px;margin:0 auto 4px;display:grid;place-items:center}
+.srfin .srglow::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,rgba(255,232,170,.85),rgba(255,214,232,.35) 45%,rgba(255,255,255,0) 70%);animation:srbl 3.4s ease-in-out infinite}
+body.night .srfin .srglow::before{background:radial-gradient(circle,rgba(235,238,255,.75),rgba(190,170,255,.3) 45%,rgba(255,255,255,0) 70%)}
+.srfin .srglow span{position:relative;font-size:54px;color:#f7c948;text-shadow:0 0 18px rgba(247,201,72,.9);animation:mofin 2.6s ease-in-out infinite}
+body.night .srfin .srglow span{color:#f3f0ff;text-shadow:0 0 18px rgba(230,230,255,.9)}
+@keyframes srbl{50%{transform:scale(1.18);opacity:.8}}
+.srdust{position:absolute;inset:-30px -10px;pointer-events:none;overflow:hidden}
+.srdust i{position:absolute;bottom:-10px;width:var(--z);height:var(--z);border-radius:50%;background:#f7c948;box-shadow:0 0 8px 2px rgba(247,201,72,.6);opacity:0;animation:srup var(--t) ease-in var(--d) infinite}
+.srdust i:nth-child(3n){background:#fff;box-shadow:0 0 8px 2px rgba(255,255,255,.8)}
+.srdust i:nth-child(4n){background:#f6b8d2;box-shadow:0 0 8px 2px rgba(246,184,210,.7)}
+body.night .srdust i{background:#fff;box-shadow:0 0 8px 2px rgba(220,226,255,.9)}
+@keyframes srup{0%{opacity:0;transform:translate(0,0)}15%{opacity:.95}100%{opacity:0;transform:translate(var(--x),-420px)}}
+.srfin h3{white-space:nowrap}
+.srfin .molead{white-space:normal;text-wrap:balance;max-width:300px}
+.srov .mofin h3,.srfin h3{font-size:clamp(25px,7.4vw,32px)}
+/* history */
+.srh{text-align:left}
+.srh .srhh{text-align:center}
+.srpg{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px 0 6px}
+.srpg button{width:30px;height:30px;border-radius:50%;border:1px solid rgba(200,140,175,.35);background:rgba(255,255,255,.5);color:inherit;cursor:pointer;font-size:16px;line-height:1}
+.srpg button:disabled{opacity:.25;cursor:default}
+body.night .srpg button{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18)}
+.srpg span{font:italic 400 17px var(--serif);min-width:150px;text-align:center}
+.srent{border-radius:20px;padding:14px 16px;margin-top:10px;background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.7)}
+body.night .srent{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.12)}
+.srent header{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.srent header b{font:400 18px var(--serif);color:var(--head)}
+body.night .srent header b{color:#f3c9e0}
+.srent header small{font-size:11.5px;opacity:.6;white-space:nowrap}
+.srent dl{margin:8px 0 0;display:grid;gap:6px}
+.srent dt{font:600 10px var(--sans);letter-spacing:.2em;text-transform:uppercase;opacity:.55}
+.srent dd{margin:0;font-size:14px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+.srent dd.e{opacity:.4;font-style:italic}
+.srent .sred{margin-top:8px;border:0;background:none;color:inherit;cursor:pointer;font:500 12.5px var(--sans);opacity:.7;padding:4px 0}
+.srent .sred:hover{opacity:1}
+.srempty{text-align:center;font:italic 400 16px var(--serif);opacity:.7;padding:22px 0 10px}
+@media(prefers-reduced-motion:reduce){.srart .srm,.srart .srs,.srsun i,.srfin .srglow::before,.srfin .srglow span,.srdust{animation:none!important;display:revert}.srdust{display:none}}
 .ownf{display:flex;gap:8px;margin-top:12px}.ownf[hidden]{display:none}.ownf input[type=text]{flex:1;min-width:0;border:1px dashed var(--line);border-radius:999px;padding:9px 14px;background:transparent;font:inherit;color:inherit}.ownf input[type=time]{border:1px solid var(--line);border-radius:999px;padding:8px 10px;background:transparent;font:inherit;color:inherit}
 .tdgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:stretch}@media(max-width:960px){.tdgrid{grid-template-columns:1fr}}#agenda.agx{padding:20px 20px 18px}#today .today h2{font-size:clamp(30px,3vw,38px)}#agenda.agx h2{font-size:30px}#agenda.agx .top{margin-bottom:8px}#agenda.agx .mute{margin-top:2px;font-size:13px}.agx .act{grid-template-columns:30px 50px minmax(0,1fr) auto;padding:7px 0;gap:8px}.agx .act .ck{transform:scale(.8)}.agx .act .t{font-size:14px}.agx .ownf{margin-top:8px;flex-wrap:wrap}.agx .ownf input[type=text]{flex:1 1 100%;order:-1}.agx .ownf input[type=time]{flex:1}.agx .ownf input{padding:7px 12px;font-size:13px}.agx .empty{font-size:13px}.agx .agh{font-weight:600;font-size:13px;opacity:.8}.agxst{color:#f7c948;text-shadow:0 0 10px rgba(247,201,72,.8);font-size:.8em}
 .act .t,.agt,.act .meta,#today .note{text-wrap:balance}@media(max-width:600px){#today .act{grid-template-columns:34px minmax(0,1fr) auto;gap:8px}#today .act .ops{gap:0}#today .act .ops .ib{min-width:32px;height:32px;padding:0 4px}}
@@ -1219,6 +1306,16 @@ body.night #mnxModes button{background:rgba(255,255,255,.12)}
   </div>
 </section>
 
+<section class="band wrap" id="sunday"><div class="srcard glass" id="srCard">
+<svg class="srart" viewBox="0 0 92 92" aria-hidden="true"><defs><radialGradient id="srgl"><stop offset="0" stop-color="#fff3c4" stop-opacity=".95"/><stop offset=".55" stop-color="#fbd3e4" stop-opacity=".45"/><stop offset="1" stop-color="#e3d4fb" stop-opacity="0"/></radialGradient><linearGradient id="srmn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe9a8"/><stop offset="1" stop-color="#f2c45c"/></linearGradient></defs>
+<circle cx="46" cy="46" r="44" fill="url(#srgl)"/><path d="M8 66 Q46 54 84 66" fill="none" stroke="#c9a6f2" stroke-opacity=".55" stroke-width="1.4" stroke-linecap="round"/><path d="M16 74 Q46 65 76 74" fill="none" stroke="#e79bbf" stroke-opacity=".45" stroke-width="1.2" stroke-linecap="round"/>
+<g class="srm"><path d="M52 20a22 22 0 1 0 14 38A18 18 0 1 1 52 20Z" fill="url(#srmn)"/></g>
+<path class="srs" d="M12 1.5C12.9 8 14.6 10.4 22.5 12 14.6 13.6 12.9 16 12 22.5 11.1 16 9.4 13.6 1.5 12 9.4 10.4 11.1 8 12 1.5Z" fill="#f2cf72" transform="translate(64 14) scale(.55)"/><path class="srs" d="M12 1.5C12.9 8 14.6 10.4 22.5 12 14.6 13.6 12.9 16 12 22.5 11.1 16 9.4 13.6 1.5 12 9.4 10.4 11.1 8 12 1.5Z" fill="#fff" transform="translate(18 18) scale(.38)"/><path class="srs" d="M12 1.5C12.9 8 14.6 10.4 22.5 12 14.6 13.6 12.9 16 12 22.5 11.1 16 9.4 13.6 1.5 12 9.4 10.4 11.1 8 12 1.5Z" fill="#f6b8d2" transform="translate(72 40) scale(.32)"/></svg>
+<div class="srtxt"><p class="sreye"><span>A little weekly ritual</span><span class="srsun" aria-hidden="true"><i>✦</i>It’s Sunday</span></p><h2>The Sunday Reset</h2><p class="srtag">Reflect. Release. Realign.</p><p class="srlead">Take a moment to honor the week that was and welcome the one that’s coming.</p></div>
+<div class="sract"><button type="button" class="srgo" data-sr="open" id="srGo">Begin my reset</button><button type="button" class="srhist" data-sr="hist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5C12.9 8 14.6 10.4 22.5 12 14.6 13.6 12.9 16 12 22.5 11.1 16 9.4 13.6 1.5 12 9.4 10.4 11.1 8 12 1.5Z"/></svg>History</button><p class="srmeta" id="srMeta">Three little reflections · No pressure.</p></div>
+</div></section>
+<div class="moov srov" id="srOv" hidden><div class="mocard" id="srBox" role="dialog" aria-modal="true" aria-labelledby="srH"><button type="button" class="mox" id="srX" aria-label="Close">×</button><div class="mosky" aria-hidden="true"></div><div class="mobody" id="srBody"></div></div></div>
+
 <section class="band wrap" id="gratitude">
   <div class="grat glass">
     <p class="sm mute" style="text-align:center">Gratitude</p>
@@ -1529,7 +1626,7 @@ function dots(){return`<div class="modots">${[1,2,3].map(i=>`<i class="${i===moS
 function nav(cont='Continue'){return`<div class="monav"><button type="button" class="molater" data-mo="back">${moStep>1?'‹ Back':''}</button><div><button type="button" class="molater" data-mo="skip" title="You can come back to this anytime">Not right now</button><button type="button" class="mobig" data-mo="next">${cont}</button></div></div>`}
 function feelStep(q){return`${dots()}<h4>${q}</h4><div class="mochips">${FEEL.map(([w,i])=>`<button type="button" class="mochip${moSel.f===w?' on':''}" data-mo="f" data-v="${w}"><em>${i}</em>${w}</button>`).join('')}</div><p class="moecho" id="moEcho">${moSel.f?FEEL.find(x=>x[0]===moSel.f)[2]:''}</p>${nav()}`}
 function moRender(){const B=$('#moBody'),M=moKind==='m',d=moDate(moKey);let h='';
- if(moStep===0)h=`<p class="moeye">A moment for you</p><h3 id="moH">${M?'Good morning':'Good night'}${', '+(nm()?esc(nm()):'beautiful')}.</h3><p class="molead">${M?'Take a moment for yourself.':'Take a moment to honor today.'}</p><p class="mometa">3 little moments · 1 minute</p><button type="button" class="mobig" data-mo="begin">Begin my ritual</button><button type="button" class="molater" data-mo="later">Maybe later</button>`;
+ if(moStep===0)h=`<p class="moeye">A moment for you</p><h3 id="moH">${M?'Good morning':'Good night'}${', '+(nm()?esc(nm()):'beautiful')}.</h3><p class="molead">${M?'Take a moment for yourself.':'Take a moment to honor today.'}</p><p class="mometa">3 little moments · 1 minute</p><button type="button" class="mobig" data-mo="begin">Begin my ritual</button><button type="button" class="molater" data-mo="later">Maybe later</button>${new Date().getDay()===0?'<button type="button" class="mosunday" data-mo="sunday"><i>✦</i> It’s Sunday · Open my Sunday reset</button>':''}`;
  else if(moStep===1)h=feelStep(M?'How are you feeling this morning?':'How are you feeling tonight?');
  else if(moStep===2&&M){const cur=moSel.w!==undefined?moSel.w:(S.feel.d===d?S.feel.w:'');moSel.w=cur;const custom=cur&&!WANT.some(w=>w.toLowerCase()===cur.toLowerCase())?cur:'';
   h=`${dots()}<h4>How do you want to feel today?</h4><div class="mochips">${WANT.map(w=>`<button type="button" class="mochip${cur.toLowerCase()===w.toLowerCase()?' on':''}" data-mo="w" data-v="${w}">${w}</button>`).join('')}</div><input type="text" id="moW" maxlength="18" placeholder="or write your own word" value="${esc(custom)}"><p class="mosub">It will glow in your orb on Home.</p>${nav()}`}
@@ -1558,7 +1655,7 @@ $('#moX').addEventListener('click',()=>moClose(moStep>3));
 $('#moOv').addEventListener('click',e=>{if(e.target.id==='moOv')moClose(moStep>3)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#moOv').hidden)moClose(moStep>3)});
 $('#moBody').addEventListener('click',e=>{const b=e.target.closest('[data-mo]');if(!b)return;const a=b.dataset.mo;
- if(a==='begin'){moStep=1;moRender()}else if(a==='later'){moClose(false)}else if(a==='close'){moClose(true)}
+ if(a==='begin'){moStep=1;moRender()}else if(a==='later'){moClose(false)}else if(a==='sunday'){moClose(false);setTimeout(()=>window.srOpen&&srOpen('flow'),700)}else if(a==='close'){moClose(true)}
  else if(a==='back'){if(moStep>1){moStep--;moRender()}}else if(a==='skip'){moNext(true)}else if(a==='next'){moNext(false)}
  else if(a==='f'){moSel.f=moSel.f===b.dataset.v?'':b.dataset.v;b.parentElement.querySelectorAll('.mochip').forEach(x=>x.classList.toggle('on',x.dataset.v===moSel.f));const it=FEEL.find(x=>x[0]===moSel.f);$('#moEcho').textContent=it?it[2]:''}
  else if(a==='w'){moSel.w=(moSel.w||'').toLowerCase()===b.dataset.v.toLowerCase()?'':b.dataset.v;$('#moW').value='';b.parentElement.querySelectorAll('.mochip').forEach(x=>x.classList.toggle('on',x.dataset.v===moSel.w))}});
@@ -1577,6 +1674,57 @@ window.moTry=moTry;
 function moAuto(){moStarUpd();moLastKey=moPeriod();const k=moLastKey;if(MO.auto&&k&&!MO.seen[k]&&!MO.done[k])moTry(1400);
  setInterval(()=>{const k2=moPeriod();if(k2!==moLastKey){moLastKey=k2;if(k2&&!MO.seen[k2]&&!MO.done[k2]){const s=$('#moStar');s.classList.add('glow');setTimeout(()=>s.classList.remove('glow'),9000)}}},60000)}
 
+
+/* ---------- The Sunday Reset: one gentle record per week ---------- */
+const SRQ=[['Reflect','What was beautiful about this week?','This week, I loved…','r'],['Release','What am I leaving behind?','I no longer need to carry…','l'],['Realign','What do I want to make space for next week?','Next week, I want to…','a']];
+const SRM=['January','February','March','April','May','June','July','August','September','October','November','December'],SRm=SRM.map(m=>m.slice(0,3));
+function SRS(){if(!S.sunday||typeof S.sunday!=='object')S.sunday={};const o=S.sunday;o.w=o.w||{};o.cur=o.cur||{};return o}
+const srD=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
+/* The week a reset belongs to is named by its Sunday (weeks run Monday to Sunday).
+   On Sunday it is today; on Monday or Tuesday it still honors the week that just ended; later in the week it looks ahead to the coming Sunday. */
+function srWeekKey(now=new Date()){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()),g=d.getDay();if(g===1||g===2)d.setDate(d.getDate()-g);else if(g!==0)d.setDate(d.getDate()+7-g);return ymdL(d)}
+function srRange(k){const e=srD(k),b=new Date(e);b.setDate(b.getDate()-6);return b.getMonth()===e.getMonth()?`${SRm[b.getMonth()]} ${b.getDate()} – ${e.getDate()}`:`${SRm[b.getMonth()]} ${b.getDate()} – ${SRm[e.getMonth()]} ${e.getDate()}`}
+const srHas=e=>!!(e&&(e.r||e.l||e.a));
+let srK='',srStep=0,srFrom='',srHY=0,srHM=0,srT=0;
+function srRender(){const c=$('#srCard');if(!c)return;const o=SRS(),k=srWeekKey(),e=o.w[k],cur=o.cur[k]||0;c.classList.toggle('sunday',new Date().getDay()===0);
+ $('#srGo').textContent=e&&e.done?'Revisit my reset':cur>0||srHas(e)?'Continue my reset':'Begin my reset';
+ $('#srMeta').textContent=e&&e.done?'This week’s reset is saved ✦':'Three little reflections · No pressure.'}
+function srOpen(mode,key){const o=SRS();srFrom='';const ov=$('#srOv'),c=$('#srBox'),src=document.activeElement&&document.activeElement.closest&&document.activeElement.closest('[data-sr],[data-mo]');
+ if(mode==='hist'){srStep='h';const ks=Object.keys(o.w).filter(x=>srHas(o.w[x])).sort(),last=ks.length?ks[ks.length-1]:srWeekKey();srHY=+last.slice(0,4);srHM=+last.slice(5,7)-1}
+ else{srK=key||srWeekKey();const e=o.w[srK];srStep=e&&e.done?1:Math.min(3,Math.max(1,o.cur[srK]||1))}
+ ov.hidden=false;const r=c.getBoundingClientRect(),st=src?src.getBoundingClientRect():null;c.style.setProperty('--dx',st?(st.left+st.width/2-(r.left+r.width/2))+'px':'0px');c.style.setProperty('--dy',st?(st.top+st.height/2-(r.top+r.height/2))+'px':'40px');
+ srPaint();requestAnimationFrame(()=>requestAnimationFrame(()=>ov.classList.add('on')));if(window.uiSound)uiSound('chime')}
+function srClose(){const ov=$('#srOv');if(ov.hidden)return;srFlush();ov.classList.remove('on');setTimeout(()=>{ov.hidden=true},650);srRender()}
+function srEntry(){const o=SRS();return o.w[srK]||(o.w[srK]={r:'',l:'',a:''})}
+function srClean(k){const o=SRS(),e=o.w[k];if(e&&!srHas(e)&&!e.done)delete o.w[k]}
+function srFlush(){clearTimeout(srT);const t=$('#srBody .srta');if(!t||typeof srStep!=='number'||srStep<1||srStep>3)return;const f=SRQ[srStep-1][3],v=t.value.replace(/\s+$/,'');const o=SRS();if(!o.w[srK]&&!v.trim())return;const e=srEntry();if(e[f]!==v){e[f]=v;e.u=Date.now()}srClean(srK);save()}
+function srDots(){return`<div class="modots">${[1,2,3].map(i=>`<i class="${i===srStep?'on':i<srStep?'past':''}"></i>`).join('')}</div>`}
+function srPaint(){const B=$('#srBody'),o=SRS();let h='';
+ if(srStep==='h'){const ks=Object.keys(o.w).filter(x=>srHas(o.w[x])).sort().reverse(),mk=srHY+'-'+String(srHM+1).padStart(2,'0'),shown=ks.filter(x=>x.startsWith(mk)),months=[...new Set(ks.map(x=>x.slice(0,7)))].sort(),i=months.indexOf(mk);
+  const prev=i>0?months[i-1]:months.filter(m=>m<mk).pop(),next=i>=0?months[i+1]:months.find(m=>m>mk);
+  h=`<div class="srh"><div class="srhh"><p class="moeye">The Sunday Reset</p><h3 id="srH">My Sunday resets</h3></div>
+  ${ks.length?`<div class="srpg"><button type="button" data-sr="pm" data-v="${prev||''}" ${prev?'':'disabled'} aria-label="Earlier month">‹</button><span>${SRM[srHM]} ${srHY}</span><button type="button" data-sr="pm" data-v="${next||''}" ${next?'':'disabled'} aria-label="Later month">›</button></div>`:''}
+  ${shown.map(k=>{const e=o.w[k],d=srD(k);return`<article class="srent"><header><b>Week of ${srRange(k)}</b><small>Sunday, ${SRm[d.getMonth()]} ${d.getDate()}</small></header><dl>${SRQ.map(q=>`<dt>${q[0]}</dt><dd class="${e[q[3]]?'':'e'}">${e[q[3]]?esc(e[q[3]]):'Left open'}</dd>`).join('')}</dl><button type="button" class="sred" data-sr="edit" data-k="${k}">Edit this week ›</button></article>`}).join('')||`<p class="srempty">Your Sunday resets will gather here.</p>`}
+  <button type="button" class="mobig" data-sr="close">Close</button></div>`}
+ else if(srStep>=1&&srStep<=3){const q=SRQ[srStep-1],e=o.w[srK]||{};
+  h=`${srDots()}<p class="moeye">Step ${srStep} · <b>${q[0]}</b></p><h4 id="srH">${q[1]}</h4><p class="srwk">Week of ${srRange(srK)}</p><textarea class="srta" maxlength="1500" placeholder="${q[2]}" aria-label="${q[1]}">${esc(e[q[3]]||'')}</textarea><p class="srsaved" id="srSaved">Saved ✦</p>
+  <div class="monav"><button type="button" class="molater" data-sr="back">${srStep>1?'‹ Back':srFrom==='h'?'‹ History':''}</button><div><button type="button" class="molater" data-sr="later">Maybe later</button><button type="button" class="mobig" data-sr="next">Continue</button></div></div>`}
+ else{const dust=[...Array(22)].map((_,i)=>`<i style="left:${(i*37+11)%100}%;--z:${2+(i%3)}px;--x:${((i*13)%40)-20}px;--t:${3.2+(i%5)*.5}s;--d:${(i%7)*.35}s"></i>`).join('');const sp=[...Array(12)].map((_,i)=>{const a=i/12*6.28,r=70+(i%3)*24;return`<i style="--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r}px;animation-delay:${(i%4)*.08}s">✦</i>`}).join('');
+  h=`<div class="srfin"><div class="srdust" aria-hidden="true">${dust}</div><div class="mosparks" aria-hidden="true">${sp}</div><div class="srglow" aria-hidden="true"><span>✦</span></div><h3 id="srH">A fresh little beginning.</h3><p class="molead">You don’t need to have everything figured out to begin again.</p><button type="button" class="mobig" data-sr="close">${srFrom==='h'?'Back to my history':'Close my ritual ✦'}</button></div>`}
+ B.innerHTML=`<div class="mostep">${h}</div>`;$('#srBox').scrollTop=0;const t=B.querySelector('.srta');if(t&&matchMedia('(hover:hover)').matches){t.focus();t.setSelectionRange(t.value.length,t.value.length)}}
+function srGo(n){srFlush();const o=SRS();srStep=n;if(typeof n==='number'){if(n>3){const e=o.w[srK];if(e)e.done=1;else o.w[srK]={r:'',l:'',a:'',done:1};delete o.cur[srK];save();if(window.uiSound)uiSound('done')}else if(!(o.w[srK]&&o.w[srK].done)){o.cur[srK]=n;const ks=Object.keys(o.cur).sort();ks.slice(0,Math.max(0,ks.length-8)).forEach(x=>delete o.cur[x]);save()}}srPaint();srRender()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-sr]');if(!b)return;const a=b.dataset.sr;
+ if(a==='open')srOpen('flow');else if(a==='hist')srOpen('hist');else if(a==='later')srClose();
+ else if(a==='close'){if(srFrom==='h'&&srStep===4){srFrom='';srStep='h';srPaint()}else srClose()}
+ else if(a==='next')srGo(srStep+1);else if(a==='back'){if(srStep>1)srGo(srStep-1);else if(srFrom==='h'){srFlush();srFrom='';srStep='h';srPaint()}}
+ else if(a==='pm'&&b.dataset.v){srHY=+b.dataset.v.slice(0,4);srHM=+b.dataset.v.slice(5,7)-1;srPaint()}
+ else if(a==='edit'){srK=b.dataset.k;srFrom='h';srStep=1;srPaint()}});
+$('#srBody').addEventListener('input',e=>{if(!e.target.classList.contains('srta'))return;clearTimeout(srT);srT=setTimeout(()=>{srFlush();const s=$('#srSaved');if(s){s.classList.add('on');clearTimeout(s._t);s._t=setTimeout(()=>s.classList.remove('on'),1400)}},450)});
+$('#srX').addEventListener('click',srClose);
+$('#srOv').addEventListener('click',e=>{if(e.target.id==='srOv')srClose()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#srOv').hidden)srClose()});
+addEventListener('pagehide',srFlush);document.addEventListener('visibilitychange',()=>{if(document.hidden)srFlush();else srRender()});
+window.srOpen=srOpen;
 
 /* Full backup: state with photos inlined + voice recordings, in one file. */
 const bkData=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.onerror=()=>r('');f.readAsDataURL(b)});
@@ -2047,7 +2195,7 @@ function renderWeek(){const el=document.getElementById('weekCard');if(!el)return
 document.addEventListener('input',e=>{const t=e.target;if(t.dataset.wk){const v=t.value.trim();if(v)S.weeks[t.dataset.wk]=v;else delete S.weeks[t.dataset.wk];save();return}if(t.dataset.mr){const[mk,q]=t.dataset.mr.split('|');S.mref[mk]=S.mref[mk]||{};S.mref[mk][q]=t.value;save()}});
 function render(){syncSide();renderWeek();renderThoughts();renderJar();renderBoard2();renderDoor();renderCards();renderGrat();renderRitual();renderYear();renderCover();renderBoard();renderToday();renderCons();renderProof();renderHabits();renderMind();renderStudio()}
 document.querySelectorAll('.head').forEach((h,i)=>h.insertAdjacentHTML('afterbegin',LOTUS.replaceAll('id="lp','id="lp'+i+'_').replaceAll('url(#lp','url(#lp'+i+'_')));
-render();initMeet();moAuto();setAudio($('#stDream').value);showView(location.hash.slice(1),false);
+render();initMeet();moAuto();srRender();setAudio($('#stDream').value);showView(location.hash.slice(1),false);
 
 function logMatcha(){const h=S.habits.find(x=>/matcha/i.test(x.name));if(!h){toast('Add a matcha habit first');return}const l=S.hlog[h.id]=S.hlog[h.id]||{};if(l[TODAY]){toast('Matcha already logged today');return}l[TODAY]=true;toast('Matcha logged. A new star is lit');commit()}
 {const btn=$('.bowlbtn'),svg=$('#bowl'),wk=svg.querySelector('.whisk'),fill=$('#wfill'),msg=$('#wmsg');let dist=0,lx=null,lt=0,idle,done=false,cx=0,vx=0;
