@@ -969,6 +969,49 @@ body.night .hxd{border-color:rgba(246,169,200,.55)}body.night .hxd.today:not(.on
  .hxcell{border-top:0;min-height:44px;padding-bottom:12px}
  .hxnm{font-size:15px}
 }
+/* ---- 365 Days of Becoming (yh) ---- */
+.yhm{padding:26px 28px 24px}
+.yhseg{display:flex;gap:4px;margin:0 auto 16px;padding:4px;border-radius:999px;background:light-dark(rgba(255,255,255,.6),rgba(255,255,255,.07));border:1px solid var(--line);width:max-content;max-width:100%}
+.yhseg button{border:0;background:transparent;border-radius:999px;padding:7px 15px;font:500 13px var(--sans);color:var(--mute);cursor:pointer;white-space:nowrap;min-height:0}
+.yhseg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.yhhd{text-align:center;margin-bottom:14px}.yhhd h2{font-size:38px;margin:0;line-height:1.1}.yhhd p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.yhyr{display:flex;align-items:center;justify-content:center;gap:6px;margin:4px 0 10px}.yhyr b{font:500 15px var(--sans);letter-spacing:.08em;min-width:44px;text-align:center}.yhyr .ib[disabled]{opacity:.25}
+.yhpick{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:0 0 16px}
+.yhpick button{border:1px solid var(--line);background:light-dark(rgba(255,255,255,.55),rgba(255,255,255,.06));border-radius:999px;padding:6px 13px;font:500 12.5px var(--sans);color:var(--ink);cursor:pointer;min-height:0;white-space:nowrap}
+.yhpick button small{color:var(--mute);font-weight:400}
+.yhpick button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:transparent}.yhpick button[aria-pressed=true] small{color:inherit;opacity:.7}
+.yhwrap{position:relative;--yh1:#fbe1ea;--yh2:#f6c6d7;--yh3:#eea8c1;--yh4:#e389aa;--yhq:rgba(150,120,165,.13);--yhn:rgba(150,120,165,.3);--yhf:rgba(150,120,165,.055)}
+body.night .yhwrap{--yh1:rgba(240,163,190,.28);--yh2:rgba(240,163,190,.48);--yh3:rgba(240,163,190,.72);--yh4:#f3abc6;--yhq:rgba(255,255,255,.09);--yhn:rgba(255,255,255,.2);--yhf:rgba(255,255,255,.035)}
+.yhscroll{overflow-x:auto;padding:2px 2px 8px;scrollbar-width:thin}
+.yhgrid{display:grid;grid-template-columns:18px repeat(var(--cols),minmax(11px,1fr));grid-template-rows:auto;gap:3px;min-width:calc(18px + var(--cols)*14px)}
+.yhmo{font:500 10.5px var(--sans);letter-spacing:.04em;color:var(--mute);white-space:nowrap;align-self:end;padding-bottom:2px;grid-row:1}
+.yhwd{font:500 9px var(--sans);color:var(--mute);grid-column:1;align-self:center;opacity:.8}
+.yhc{all:unset;box-sizing:border-box;aspect-ratio:1;width:100%;border-radius:3.5px;cursor:pointer;transition:transform .15s,box-shadow .2s}
+.yhc:hover,.yhc:focus-visible{transform:scale(1.35);z-index:1;position:relative}
+.yhc:focus-visible{box-shadow:0 0 0 2px var(--head)}
+.yhc.yh-done[data-l="1"]{background:var(--yh1)}.yhc.yh-done[data-l="2"]{background:var(--yh2)}.yhc.yh-done[data-l="3"]{background:var(--yh3)}.yhc.yh-done[data-l="4"]{background:var(--yh4)}
+body.night .yhc.yh-done[data-l="4"]{box-shadow:0 0 6px rgba(243,171,198,.55)}
+.yhc.yh-quiet{background:var(--yhq)}
+.yhc.yh-none{border:1px dashed var(--yhn);background:transparent}
+.yhc.yh-fut{background:var(--yhf)}
+.yhc.yhT{box-shadow:0 0 0 1.5px var(--head)}
+.yhc.yhS{box-shadow:0 0 0 2px var(--head)}
+.yhleg{display:flex;align-items:center;justify-content:flex-end;gap:4px;margin-top:10px;font-size:12px;color:var(--mute)}
+.yhleg i,.yhkey i{width:11px;height:11px;border-radius:3px;display:inline-block}
+.yhleg span{margin:0 4px}
+.yhfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px}
+.yhfoot .yhleg{margin:0}
+.yhkey{display:flex;gap:12px;font-size:12px;color:var(--mute);flex-wrap:wrap}.yhkey span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.yhkey .k-q{background:var(--yhq)}.yhkey .k-n{border:1px dashed var(--yhn);box-sizing:border-box}.yhkey .k-f{background:var(--yhf);box-shadow:inset 0 0 0 1px var(--yhq)}
+.yhq{font:italic 19px var(--serif);text-align:center;color:var(--head);margin:22px 0 0;white-space:nowrap}
+.yhpop{position:absolute;z-index:5;width:240px;padding:14px 16px 13px;border-radius:18px;background:light-dark(rgba(255,250,252,.97),rgba(44,36,78,.97));border:1px solid var(--line);box-shadow:0 14px 34px -14px rgba(90,50,100,.45);font-size:13.5px;color:var(--ink);animation:yhIn .18s ease-out}
+@keyframes yhIn{from{opacity:0;transform:translateY(4px)}}
+.yhpop .yhx{position:absolute;top:6px;right:6px;width:28px;height:28px;min-height:0;border:0;background:transparent;color:var(--mute);border-radius:50%;cursor:pointer;font-size:16px;line-height:1}
+.yhpop b{display:block;font:400 19px var(--serif);color:var(--head);margin:0 24px 6px 0;line-height:1.2}
+.yhpop ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}.yhpop li{display:flex;gap:7px;align-items:baseline}.yhpop li i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--yh4,#e389aa);translate:0 -1px}
+.yhpop p{margin:0;color:var(--mute)}.yhpop small{display:block;margin-top:8px;color:var(--mute);font-size:12px}
+.yhpop li em{font-style:normal;color:var(--mute);font-size:12px}
+@media(max-width:700px){.yhm{padding:22px 14px 20px}.yhhd h2{font-size:30px}.yhhd p{font-size:13.5px}.yhq{font-size:clamp(12.5px,3.9vw,17px)}.yhfoot{justify-content:center}.yhkey{justify-content:center;gap:10px;font-size:11.5px}.yhleg{font-size:11.5px}.yhseg button{padding:7px 12px;font-size:12px}}
 </style>
 <script>if(!localStorage.getItem("tyibh-uid"))location.replace("/");</script><script type="module" src="/src/sync.js"></script></head>
 <body>
@@ -1536,13 +1579,13 @@ function renderHabits(){
    cal=`<div class="hxcal"><div class="month" aria-label="${esc(h.name)} this month">${['M','T','W','T','F','S','S'].map(x=>`<b>${x}</b>`).join('')}${'<span></span>'.repeat(off)}${[...Array(len)].map((_,i)=>{const k=ymd(new Date(n.getFullYear(),n.getMonth(),i+1));return `<button class="${log[k]?'on':''}" data-act="hday" data-id="${h.id}" data-d="${k}" aria-pressed="${!!log[k]}">${i+1}</button>`}).join('')}</div></div>`}
   const pc=Math.min(100,Math.round(cnt/h.f*100));
   const info=`<div class="hxinfo${F}"><div class="hxnm">${esc(h.name)}${hs?`<span class="hstar" title="${hs} days in a row">★ ${hs}</span>`:''}${cnt>=h.f?'<span class="hxmet">Goal met</span>':''}</div><div class="hxmeta">${h.f===7?'Every day':h.f+'× a week'} · ${cnt}/${h.f}<span class="hxbar"><i style="width:${pc}%"></i></span><button class="hxcalbtn" data-act="cal" data-id="${h.id}">${openCal===h.id?'Hide':'Calendar'}</button><button class="hxcalbtn" data-act="habEd" data-id="${h.id}">${openHabEd===h.id?'Close':'Edit'}</button></div></div>`;
-  const ed=openHabEd===h.id?`<div class="hxed"><input type="text" id="hxEdN" value="${esc(h.name)}" aria-label="Habit name" maxlength="60"><select id="hxEdF" aria-label="How often">${[7,6,5,4,3,2,1].map(n=>`<option value="${n}" ${n===h.f?'selected':''}>${n===7?'Every day':n+'× a week'}</option>`).join('')}</select><button class="btn sm dark" data-act="habEdSave" data-id="${h.id}">Save</button><button class="hxdel" data-act="habEdDel" data-id="${h.id}">Delete habit</button></div>`:'';
+  const ed=openHabEd===h.id?`<div class="hxed"><input type="text" id="hxEdN" value="${esc(h.name)}" aria-label="Habit name" maxlength="60"><select id="hxEdF" aria-label="How often">${[7,6,5,4,3,2,1].map(n=>`<option value="${n}" ${n===h.f?'selected':''}>${n===7?'Every day':n+'× a week'}</option>`).join('')}</select><button class="btn sm dark" data-act="habEdSave" data-id="${h.id}">Save</button><button class="hxdel" data-act="habEdPause" data-id="${h.id}">Pause</button><button class="hxdel" data-act="habEdDel" data-id="${h.id}">Delete habit</button></div>`:'';
   const cells=ks.map((k,i)=>`<div class="hxcell${F}"><button class="hxd ${log[k]?'on':''} ${k===TODAY?'today':''} ${k>TODAY?'fut':''}" data-act="hday" data-id="${h.id}" data-d="${k}" aria-pressed="${!!log[k]}" aria-label="${esc(h.name)} ${days[i].toDateString()}"></button></div>`).join('');
   return info+cells+ed+cal});
  const head='<div class="hxcorner"></div>'+days.map((d,i)=>`<div class="hxdh ${i===ti?'t':''}">${'MTWTFSS'[i]}<small>${d.getDate()}</small></div>`).join('');
  const R=2*Math.PI*18,pr=goal?tot/goal:0;
  $('#hxTop').innerHTML=`<div class="hxweek"><button class="ib" data-act="habWk" data-d="-1" aria-label="Previous week" ${ws<=MIN?'disabled':''}>‹</button><b>${range}</b><button class="ib" data-act="habWk" data-d="1" aria-label="Next week" ${ws>=MAX?'disabled':''}>›</button>${habWeek?'<button class="hxnow" data-act="habWk" data-d="0">This week</button>':''}</div>${S.habits.length?`<div class="hxsum"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" class="hxr0"/><circle cx="22" cy="22" r="18" class="hxr1" stroke-dasharray="${R.toFixed(1)}" stroke-dashoffset="${(R*(1-pr)).toFixed(1)}" transform="rotate(-90 22 22)"/></svg><span><b>${tot} of ${goal}</b> check-ins ${habWeek?'that week':'this week'}<small>Every star counts ✦</small></span></div>`:''}<button class="btn sm" data-act="habHist">History</button>`;
- $('#habList').innerHTML=S.habits.length?`<div class="hxgrid">${ti>=0?`<div class="hxtcol" style="--t:${ti}"></div>`:''}${head}${rows.join('')}</div>`:'<p class="mute">No habits yet.</p>';
+ setTimeout(()=>{if(typeof yhRefresh==='function')yhRefresh()},0);$('#habList').innerHTML=S.habits.length?`<div class="hxgrid">${ti>=0?`<div class="hxtcol" style="--t:${ti}"></div>`:''}${head}${rows.join('')}</div>`:'<p class="mute">No habits yet.</p>';
 }
 /* ---------- mindset ---------- */
 let affShift=0,winBig=false;
@@ -1821,7 +1864,7 @@ function renderEdit(){
  <label class="f">Goals (one per line)<textarea data-dd="goals">${esc(d.goals.join('\n'))}</textarea></label><label class="f">Milestones (one per line)<textarea data-dd="ms">${esc(d.ms.map(m=>m.t).join('\n'))}</textarea></label><label class="f">Actions (one per line, minutes after a |)<textarea data-dd="acts">${esc(d.acts.map(a=>a.t+' | '+a.m).join('\n'))}</textarea></label>`}
  else if(tab==='dreams')h=`<div class="row"><select id="newArea" aria-label="Area for new dream" style="flex:1">${S.areas.map(a=>`<option value="${a.id}">${esc(a.name)}</option>`).join('')}</select><button class="btn dark sm" data-act="newDream" data-from="ed">+ New dream</button></div>`+S.areas.map(a=>{const ds=S.dreams.filter(d=>d.area===a.id);return `<h3 style="font-size:20px;margin-top:6px">${esc(a.name)}</h3>`+(ds.map(d=>`<div class="ed"><div class="th">${art(d)}</div><button style="text-align:left;min-height:44px" data-act="editDream" data-id="${d.id}"><div style="font-weight:500">${esc(d.title)}</div><div class="sm mute">${prog(d)}% · ${d.ms.length} milestones</div></button><div class="row" style="gap:0"><button class="ib" data-act="mvDream" data-id="${d.id}" data-d="-1" aria-label="Move up">${ICON.up}</button><button class="ib" data-act="mvDream" data-id="${d.id}" data-d="1" aria-label="Move down">${ICON.down}</button><button class="ib" data-act="delDream" data-id="${d.id}" aria-label="Delete">${ICON.del}</button></div></div>`).join('')||'<p class="sm mute">No dreams yet.</p>')}).join('');
  if(tab==='areas')h='<p class="sm mute">Rename, reorder or hide areas. Hidden areas keep their dreams.</p>'+S.areas.map((a,i)=>`<div class="ed" style="grid-template-columns:20px minmax(0,1fr) auto"><span class="dot" style="width:14px;height:14px;border-radius:50%;background:${a.a}"></span><input type="text" data-area="${i}" value="${esc(a.name)}" aria-label="Area name"><div class="row" style="gap:0"><button class="ib" data-act="mvArea" data-i="${i}" data-d="-1" aria-label="Move up">${ICON.up}</button><button class="ib" data-act="mvArea" data-i="${i}" data-d="1" aria-label="Move down">${ICON.down}</button><button class="ib" data-act="hideArea" data-i="${i}">${a.hidden?'Show':'Hide'}</button></div></div>`).join('');
- if(tab==='habits')h=S.habits.map((x,i)=>`<div class="ed" style="grid-template-columns:minmax(0,1fr) auto auto"><input type="text" data-hab="${i}" value="${esc(x.name)}" aria-label="Habit name"><select data-habf="${i}" aria-label="Frequency" style="width:auto">${[7,6,5,4,3,2,1].map(n=>`<option value="${n}" ${n===x.f?'selected':''}>${n===7?'Daily':n+'×/wk'}</option>`).join('')}</select><div class="row" style="gap:0"><button class="ib" data-act="mvHab" data-i="${i}" data-d="-1" aria-label="Move up">${ICON.up}</button><button class="ib" data-act="delHab" data-i="${i}" aria-label="Delete">${ICON.del}</button></div></div>`).join('')+'<p class="sm mute">Add new habits from the Habits section.</p>';
+ if(tab==='habits')h=S.habits.map((x,i)=>`<div class="ed" style="grid-template-columns:minmax(0,1fr) auto auto"><input type="text" data-hab="${i}" value="${esc(x.name)}" aria-label="Habit name"><select data-habf="${i}" aria-label="Frequency" style="width:auto">${[7,6,5,4,3,2,1].map(n=>`<option value="${n}" ${n===x.f?'selected':''}>${n===7?'Daily':n+'×/wk'}</option>`).join('')}</select><div class="row" style="gap:0"><button class="ib" data-act="mvHab" data-i="${i}" data-d="-1" aria-label="Move up">${ICON.up}</button><button class="ib" data-act="pauseHab" data-i="${i}" aria-label="Pause" title="Pause"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 6v12M15 6v12"/></svg></button><button class="ib" data-act="delHab" data-i="${i}" aria-label="Delete">${ICON.del}</button></div></div>`).join('')+'<p class="sm mute">Add new habits from the Habits section. Paused or deleted habits keep their past days in History.</p>'+((S.hold||[]).filter(x=>x.st==='paused').map(x=>`<div class="ed" style="grid-template-columns:minmax(0,1fr) auto"><span>${esc(x.name)} <span class="sm mute">· paused</span></span><div class="row" style="gap:0"><button class="btn sm" data-act="resumeHab" data-id="${x.id}">Resume</button><button class="ib" data-act="delHold" data-id="${x.id}" aria-label="Delete">${ICON.del}</button></div></div>`).join('').replace(/^(.)/,'<h3 style="font-size:20px;margin-top:6px">Paused</h3>$1'));
  if(tab==='aff')h=field('Main mantra','cover.mantra',c.mantra)+`<label class="f">Affirmations (one per line; one shows each morning)<textarea data-bind="aff" style="min-height:220px">${esc(S.aff.join('\n'))}</textarea></label>`+`<h3 style="font-size:20px">Favourites</h3>`+(S.favAff.map((q,i)=>`<div class="ed" style="grid-template-columns:minmax(0,1fr) auto"><span>${esc(q)}</span><button class="ib" data-act="unfav" data-i="${i}" aria-label="Remove favourite">${ICON.del}</button></div>`).join('')||'<p class="sm mute">Tap the heart under the daily mindset to save one.</p>');
  if(tab==='stories')h=(S.stories.map((s,i)=>`<label class="f">${esc(s.title)}<textarea data-story="${i}" style="min-height:160px">${esc(s.text)}</textarea></label><div class="row"><button class="btn sm" data-act="delStory" data-id="${s.id}">Delete story</button></div>`).join('')||'<p class="sm mute">No saved stories yet. Write one in the Manifestation studio.</p>')+'<p class="note">Your voice recordings and audio files are kept in your private cloud and synced across your devices.</p>';
  if(tab==='moment')h=momSettings();
@@ -1873,7 +1916,10 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  if(act==='hday'){const l=S.hlog[id]=S.hlog[id]||{},k=b.dataset.d;if(l[k])delete l[k];else l[k]=true;return commit()}
  if(act==='cal'){openCal=openCal===id?'':id;renderHabits();return}
  if(act==='habEd'){openHabEd=openHabEd===id?'':id;renderHabits();if(openHabEd){const i=$('#hxEdN');i&&i.focus()}return}
- if(act==='habEdSave'){const h=S.habits.find(x=>x.id===id);if(!h)return;const n=($('#hxEdN').value||'').trim();if(!n){toast('Give your habit a name');return}h.name=n;h.f=+$('#hxEdF').value||7;openHabEd='';toast('Habit updated');return commit()}
+ if(act==='habEdSave'){const h=S.habits.find(x=>x.id===id);if(!h)return;const n=($('#hxEdN').value||'').trim();if(!n){toast('Give your habit a name');return}h.name=n;{const v=+$('#hxEdF').value||7;if(v!==h.f){h.fh=h.fh||[[yhSince(h),h.f]];const L=h.fh[h.fh.length-1];if(L[0]===TODAY)L[1]=v;else h.fh.push([TODAY,v])}h.f=v}openHabEd='';toast('Habit updated');return commit()}
+ if(act==='pauseHab'||act==='habEdPause'){const i=act==='pauseHab'?+b.dataset.i:S.habits.findIndex(x=>x.id===id);if(i<0)return;const h=S.habits.splice(i,1)[0];h.st='paused';h.off=(h.off||[]).concat([[TODAY,null]]);(S.hold=S.hold||[]).push(h);if(act==='habEdPause'){openHabEd='';if(openCal===h.id)openCal='';toast('Habit paused. Resume it anytime in Edit my universe');commit()}else{save();renderEdit()}return}
+ if(act==='resumeHab'){const i=(S.hold||[]).findIndex(x=>x.id===b.dataset.id);if(i<0)return;const h=S.hold.splice(i,1)[0];delete h.st;const o=h.off||[],L=o[o.length-1];if(L&&!L[1]){if(L[0]===TODAY)o.pop();else L[1]=TODAY}S.habits.push(h);save();renderEdit();return}
+ if(act==='delHold'){const i=(S.hold||[]).findIndex(x=>x.id===b.dataset.id);if(i<0)return;const h=S.hold[i];if(await ask(`Delete "${h.name}"? Your past check-ins stay safe in your history.`)){S.hold.splice(i,1);delete h.st;(S.habArch=S.habArch||[]).push({...h,del:TODAY});save();renderEdit()}return}
  if(act==='habEdDel'){const i=S.habits.findIndex(x=>x.id===id);if(i<0)return;const h=S.habits[i];if(await ask(`Delete "${h.name}"? Your past check-ins stay safe in your history.`)){S.habits.splice(i,1);(S.habArch=S.habArch||[]).push({...h,del:TODAY});openHabEd='';if(openCal===id)openCal='';toast('Habit deleted');commit()}return}
  if(act==='habWk'){const d=+b.dataset.d;habWeek=d?habWeek+d:0;renderHabits();return}
  if(act==='favAff'){const q=b.dataset.q;S.favAff=S.favAff.includes(q)?S.favAff.filter(x=>x!==q):S.favAff.concat(q);return commit()}
@@ -1914,7 +1960,7 @@ document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
  if(f.id==='seasonForm'){const t=$('#seaName').value.trim()||S.cats[seaC]||'My season';let a=$('#seaFrom').value,z=$('#seaTo').value||$('#seaFrom').value;if(!a){toast('Choose the From date first ✦');return}if(z<a)[a,z]=[z,a];S.seasons.push({id:'s'+uid(),t,from:a,to:z,c:seaC});$('#seaName').value='';toast('Season colored');yrView=Math.min(2028,Math.max(2027,+a.slice(0,4)));return commit()}
  if(f.id==='keyForm'){const d=$('#keyDate').value,t=$('#keyName').value.trim();if(!d||!t)return;S.keys.push({id:'k'+uid(),date:d,t});$('#keyName').value='';toast('Key date added');return commit()}
  if(f.id==='numForm'){const t=$('#numName').value.trim(),g=+$('#numTarget').value;if(!t||!(g>0))return;S.nums.push({id:'n'+uid(),t,cur:0,target:g,unit:'',step:1});$('#numName').value='';$('#numTarget').value='';return commit()}
- if(f.id==='habForm'){const v=$('#habName').value.trim();if(!v)return;S.habits.push({id:'h'+uid(),name:v,f:+$('#habFreq').value});$('#habName').value='';return commit()}
+ if(f.id==='habForm'){const v=$('#habName').value.trim();if(!v)return;{const f=+$('#habFreq').value;S.habits.push({id:'h'+uid(),name:v,f,since:TODAY,fh:[[TODAY,f]]})}$('#habName').value='';return commit()}
  if(f.dataset.form==='ownAct'){const v=$('#ownTx').value.trim();if(!v||S.today.items.length>=4)return;S.today.items.push({id:uid(),k:'own|'+v,t:v,m:0,dream:'',area:'',own:true,done:false});$('#ownTx').value='';return commit()}
  if(f.dataset.form==='agAdd'){const v=$('#agT').value.trim(),h=$('#agH').value;const L=S.agenda[TODAY]=S.agenda[TODAY]||[];if(!v||L.length>=4)return;L.push({id:uid(),h,t:v,done:false});L.sort((a,b)=>(a.h||'99')<(b.h||'99')?-1:1);$('#agT').value='';$('#agH').value='';return commit()}
  if(f.dataset.form==='act'){const it=S.today.items.find(x=>x.id===f.dataset.id),v=f.querySelector('input').value.trim();if(v)it.t=v;editingAct='';return commit()}
@@ -1930,7 +1976,7 @@ document.addEventListener('input',e=>{const t=e.target;
  if(t.dataset.hab!==undefined){S.habits[+t.dataset.hab].name=t.value;save();return}
  if(t.dataset.story!==undefined){S.stories[+t.dataset.story].text=t.value;save();return}
 });
-document.addEventListener('change',e=>{const t=e.target;if(t.dataset.habf!==undefined){S.habits[+t.dataset.habf].f=+t.value;save()}if(t.dataset.dd==='area'&&edDream){save()}});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.habf!==undefined){const h=S.habits[+t.dataset.habf],v=+t.value;h.fh=h.fh||[[yhSince(h),h.f]];const L=h.fh[h.fh.length-1];if(L[0]===TODAY)L[1]=v;else h.fh.push([TODAY,v]);h.f=v;save()}if(t.dataset.dd==='area'&&edDream){save()}});
 $('#stLang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lang=b.dataset.l;syncLang()});
 function syncLang(){[...$('#stLang').children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.l===lang))}
 $('#rail').addEventListener('scroll',()=>requestAnimationFrame(onRail),{passive:true});
@@ -2018,13 +2064,61 @@ function renderDoor(){const open=doorOpen,c=$('#doorCard');if(!c)return;c.classL
  $('#doorText').innerHTML=open?`<p class="sm mute">The door of the day · ${parse(TODAY).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})}</p><p class="dmsg">${esc(MAGIC[dayIdx()%MAGIC.length].replace(/[.]\s*$/,''))}</p>${d?`<p class="dfoc"><span>✦ Today's dream</span> ${esc(d.title)}</p>`:''}${a?`<p class="dfoc"><span>✦ One magic step</span> ${esc(a.t||a)}</p>`:''}<p class="sm mute" style="margin-top:10px">${n} ${n===1?'door':'doors'} opened this month · a new one opens tomorrow</p>`
  :`<p class="dinv">invite magic</p><p class="dinv2">into your life</p><p class="sm mute" style="margin-top:12px">Tap the door to see what today brings ✦</p>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act="door"]');if(!b)return;doorOpen=!doorOpen;if(doorOpen&&!S.doors[TODAY]){S.doors[TODAY]=1;save()}renderDoor();if(doorOpen&&typeof starfall==='function')setTimeout(starfall,500)});
-/* ---- habit history ---- */
-document.addEventListener('click',e=>{const b=e.target.closest('[data-act="habHist"]');if(!b)return;const now=parse(TODAY);let h='';
+/* ---- habit history + 365 Days of Becoming (yh) ---- */
+S.hold=S.hold||[];
+{let ch=false;S.habits.forEach(h=>{if(!h.since){const ks=Object.keys(S.hlog[h.id]||{}).sort();h.since=ks[0]&&ks[0]<TODAY?ks[0]:TODAY;ch=true}if(!h.fh){h.fh=[[h.since,h.f]];ch=true}});if(ch)save()}
+let yhView='months',yhYear=0,yhSel='all',yhPick='';
+function yhSince(h){return h.since||'2026-12-01'}
+function yhAll(){return [...S.habits,...(S.hold||[]),...(S.habArch||[])]}
+function yhF(h,k){const fh=h.fh||[];if(!fh.length)return h.f;let f=fh[0][1];for(const [d,v] of fh){if(d<=k)f=v;else break}return f}
+function yhActive(h,k){if(S.hlog[h.id]&&S.hlog[h.id][k])return true;if(k<yhSince(h))return false;const g=h.del||h.gone;if(g&&k>=g)return false;return !(h.off||[]).some(([a,b])=>k>=a&&(!b||k<b))}
+function yhDay(k){const list=yhAll().filter(h=>yhSel==='all'||h.id===yhSel),act=list.filter(h=>yhActive(h,k)),done=act.filter(h=>S.hlog[h.id]&&S.hlog[h.id][k]);
+ let st,l=0;if(k>TODAY)st='fut';else if(!act.length)st='none';else if(!done.length)st='quiet';else{st='done';if(yhSel!=='all')l=4;else{const exp=Math.max(1,act.reduce((s,h)=>s+yhF(h,k)/7,0));l=Math.max(1,Math.min(4,Math.ceil(done.length/exp*4)))}}
+ return {st,l,act,done}}
+function yhYears(){return [2027,2028]}
+function yhRender(){const box=$('#yhBox');if(!box)return;const Y=yhYear,s0=weekStart(new Date(Y,0,1)),z=new Date(Y,11,31),cols=Math.round((weekStart(z)-s0)/(7*864e5))+1;
+ const all=yhAll(),ys=Y+'-',shown=all.filter(h=>Object.keys(S.hlog[h.id]||{}).some(k=>k.startsWith(ys))||(yhSince(h)<=Y+'-12-31'&&!((h.del||h.gone)&&(h.del||h.gone)<=ys+'01-01')));
+ if(yhSel!=='all'&&!all.some(h=>h.id===yhSel))yhSel='all';
+ const pick=`<div class="yhpick" role="group" aria-label="Show habits"><button data-act="yhSel" data-id="all" aria-pressed="${yhSel==='all'}">All habits</button>${shown.map(h=>`<button data-act="yhSel" data-id="${h.id}" aria-pressed="${yhSel===h.id}">${esc(h.name)}${h.st==='paused'?' <small>· paused</small>':h.del?' <small>· past</small>':''}</button>`).join('')}</div>`;
+ let g='';for(let m=0;m<12;m++){const c=Math.round((weekStart(new Date(Y,m,1))-s0)/(7*864e5));g+=`<span class="yhmo" style="grid-column:${c+2}/span 4">${MN[m].slice(0,3)}</span>`}
+ ['Mon','','Wed','','Fri','',''].forEach((w,r)=>{if(w)g+=`<span class="yhwd" style="grid-row:${r+2}">${w[0]}</span>`});
+ for(let c=0;c<cols;c++)for(let r=0;r<7;r++){const d=new Date(s0.getFullYear(),s0.getMonth(),s0.getDate()+c*7+r);if(d.getFullYear()!==Y)continue;const k=ymd(d),o=yhDay(k);
+  const lab=d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})+': '+(o.st==='fut'?'still to come':o.st==='none'?'nothing planned':o.st==='quiet'?'a quiet day':o.done.length+(o.done.length===1?' habit':' habits'));
+  g+=`<button class="yhc yh-${o.st}${k===TODAY?' yhT':''}${k===yhPick?' yhS':''}" data-l="${o.l}" data-yh="${k}" style="grid-column:${c+2};grid-row:${r+2}" aria-label="${lab}"></button>`}
+ const yrs=yhYears();
+ box.innerHTML=`<div class="yhyr"><button class="ib" data-act="yhYr" data-d="-1" aria-label="Previous year" ${Y<=yrs[0]?'disabled':''}>‹</button><b>${Y}</b><button class="ib" data-act="yhYr" data-d="1" aria-label="Next year" ${Y>=yrs[yrs.length-1]?'disabled':''}>›</button></div>${all.length?pick:''}<div class="yhwrap"><div class="yhscroll"><div class="yhgrid" style="--cols:${cols}">${g}</div></div><div class="yhfoot"><div class="yhkey"><span><i class="k-q"></i>Quiet day</span><span><i class="k-n"></i>Nothing planned</span><span><i class="k-f"></i>Still to come</span></div><div class="yhleg"><span>Little steps</span><i style="background:var(--yh1)"></i><i style="background:var(--yh2)"></i><i style="background:var(--yh3)"></i><i style="background:var(--yh4)"></i><span>More steps</span></div></div><div class="yhpop" id="yhPop" hidden></div></div><p class="yhq">Not every day has to look the same to be meaningful.</p>`;
+ if(yhPick)yhShow(yhPick)}
+function yhScrollToday(){const sc=document.querySelector('.yhscroll'),t=sc&&(sc.querySelector('.yhT')||(TODAY>yhYear+'-12-31'?sc.querySelector('.yhc:last-of-type'):null));if(t)sc.scrollLeft=Math.max(0,t.offsetLeft-sc.clientWidth*.6)}
+function yhShow(k){const pop=$('#yhPop'),btn=document.querySelector(`.yhc[data-yh="${k}"]`);if(!pop||!btn){yhPick='';return}
+ document.querySelectorAll('.yhc.yhS').forEach(x=>x.classList.remove('yhS'));btn.classList.add('yhS');
+ const o=yhDay(k),d=parse(k),one=yhSel!=='all'?yhAll().find(h=>h.id===yhSel):null;let body;
+ if(o.st==='fut')body='<p>This day is still unwritten ✦</p>';
+ else if(o.st==='none')body=one?'<p>This habit was not part of this day.</p>':'<p>No habits were planned for this day.</p>';
+ else if(o.st==='quiet')body='<p>A quiet day. Rest is part of becoming too.</p>';
+ else body=`<ul>${o.done.map(h=>`<li><i></i><span>${esc(h.name)}${h.del?' <em>· past habit</em>':''}</span></li>`).join('')}</ul>${one?'':`<small>${o.done.length} little ${o.done.length===1?'step':'steps'} ✦</small>`}`;
+ pop.innerHTML=`<button class="yhx" data-act="yhX" aria-label="Close">×</button><b>${d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})}</b>${body}`;pop.hidden=false;
+ const w=pop.parentElement.getBoundingClientRect(),r=btn.getBoundingClientRect(),pw=pop.offsetWidth,ph=pop.offsetHeight;
+ let x=r.left-w.left+r.width/2-pw/2;x=Math.max(0,Math.min(x,w.width-pw));const mr=$('#modal').getBoundingClientRect();let y=r.top-w.top-ph-8;if(r.top-ph-8<Math.max(mr.top,0)+8)y=r.bottom-w.top+8;
+ pop.style.left=x+'px';pop.style.top=y+'px'}
+function yhPaint(){const b=$('#yhBody');if(!b)return;document.querySelectorAll('.yhseg button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===yhView));
+ if(yhView==='year'){b.innerHTML='<div class="yhhd"><h2>365 Days of Becoming</h2><p>Every little step is part of your story.</p></div><div id="yhBox"></div>';yhRender();yhScrollToday();return}
+ const now=parse(TODAY);let h='';
  for(let m=0;m<6;m++){const f=new Date(now.getFullYear(),now.getMonth()-m,1),len=new Date(f.getFullYear(),f.getMonth()+1,0).getDate();
   const rows=S.habits.map(x=>{const log=S.hlog[x.id]||{};let dots='',c=0;for(let d=1;d<=len;d++){const k=ymd(new Date(f.getFullYear(),f.getMonth(),d));if(log[k])c++;dots+=`<i class="${log[k]?'on':''}"></i>`}return {x,c,dots}});
   if(m>0&&!rows.some(r=>r.c))continue;
   h+=`<h4 style="margin:18px 0 8px">${MN[f.getMonth()]} ${f.getFullYear()}</h4>`+rows.map(r=>`<div class="hh"><span>${esc(r.x.name)} <span class="sm mute">· ${r.c} ${r.c===1?'day':'days'}</span></span><div class="hdots">${r.dots}</div></div>`).join('')}
- $('#modal').innerHTML=`<button class="x" data-act="close" aria-label="Close"><svg viewBox="0 0 24 24" width="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="dmod"><p class="sm mute">Every day you showed up</p><h2 style="font-size:34px">Habit history</h2>${h}</div>`;$('#modal').dataset.id='';$('#modal').classList.add('open');$('#scrim').classList.add('open')});
+ b.innerHTML=`<p class="sm mute">Every day you showed up</p><h2 style="font-size:34px">Habit history</h2>${h}`}
+function yhRefresh(){if($('#modal').classList.contains('open')&&$('#yhBox')){const sc=document.querySelector('.yhscroll'),sl=sc?sc.scrollLeft:0;yhRender();const s2=document.querySelector('.yhscroll');if(s2)s2.scrollLeft=sl}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act="habHist"],[data-act="yhV"],[data-act="yhSel"],[data-act="yhYr"],[data-act="yhX"],[data-yh]');
+ if(!b){const p=$('#yhPop');if(p&&!p.hidden&&!e.target.closest('#yhPop')){p.hidden=true;yhPick='';document.querySelectorAll('.yhc.yhS').forEach(x=>x.classList.remove('yhS'))}return}
+ const a=b.dataset.act;
+ if(a==='habHist'){if(!yhYear){const y=parse(TODAY).getFullYear(),yr=yhYears();yhYear=Math.min(yr[yr.length-1],Math.max(yr[0],y))}yhPick='';
+  $('#modal').innerHTML=`<button class="x" data-act="close" aria-label="Close"><svg viewBox="0 0 24 24" width="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="dmod yhm"><div class="yhseg" role="group" aria-label="History view"><button data-act="yhV" data-v="months">Month by month</button><button data-act="yhV" data-v="year">365 Days of Becoming</button></div><div id="yhBody"></div></div>`;$('#modal').dataset.id='';$('#modal').classList.add('open');$('#scrim').classList.add('open');yhPaint();return}
+ if(a==='yhV'){yhView=b.dataset.v;yhPick='';yhPaint();return}
+ if(a==='yhSel'){yhSel=b.dataset.id;yhRefresh();return}
+ if(a==='yhYr'){const yr=yhYears();yhYear=Math.min(yr[yr.length-1],Math.max(yr[0],yhYear+ +b.dataset.d));yhPick='';yhRender();yhScrollToday();return}
+ if(a==='yhX'){$('#yhPop').hidden=true;yhPick='';document.querySelectorAll('.yhc.yhS').forEach(x=>x.classList.remove('yhS'));return}
+ if(b.dataset.yh){const k=b.dataset.yh;if(yhPick===k&&!$('#yhPop').hidden){$('#yhPop').hidden=true;yhPick='';b.classList.remove('yhS');return}yhPick=k;yhShow(k)}});
 /* ---- 3-6-9 history ---- */
 function renderRList(){const ks=Object.keys(S.r369.days).filter(k=>RP.some(([p])=>(S.r369.days[k][p]||[]).some(x=>x&&x.trim()))).sort().reverse();$('#rList').innerHTML=ks.map(k=>{const d=S.r369.days[k],n=RP.reduce((a,[p])=>a+(d[p]||[]).filter(x=>x&&x.trim()).length,0),first=RP.map(([p])=>(d[p]||[]).find(x=>x&&x.trim())).find(Boolean)||'';return `<button class="gent" data-rd="${k}"><b>${parse(k).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})}</b><p><span>${n} of 18 ·</span> ${esc(first)}</p></button>`}).join('')||'<p class="sm mute" style="text-align:center">Your rituals will live here, day by day.</p>'}
 document.addEventListener('click',e=>{const r=e.target.closest('[data-rd]');if(r){rDay=r.dataset.rd;renderRitual();document.getElementById('ritual').scrollIntoView({behavior:'smooth',block:'start'});return}const b=e.target.closest('[data-act="rAll"]');if(b){const l=$('#rList');l.hidden=!l.hidden;b.textContent=l.hidden?'See my past rituals':'Hide my past rituals';if(!l.hidden)renderRList()}});
