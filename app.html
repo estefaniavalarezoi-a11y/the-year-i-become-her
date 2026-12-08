@@ -1659,7 +1659,7 @@ const hero=document.getElementById('board'),disp=document.getElementById('pond')
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let W=0,H=0,dpr=1,night=false,t=0,run=true,ptr=null,followers=[],pickT=0;
 /* koi looks: [base, patch, fin] after watercolour koi references */
-const LOOK=[['#fbf1ee','#e8607a','#f4a9bd'],['#f8dbe6','#d9719b','#f3c1d3'],['#fdf4ec','#f08a6a','#f6b8a6'],['#eef4fb','#8fb6e3','#c9dcf3'],['#f6eefa','#b593dc','#dccbf1'],['#fff6ea','#f0b45c','#f7d6a8'],['#fbeff3','#e58ea6','#f5c6d4']];
+const LOOK=[['#fbf1ee','#e8607a','#f4a9bd'],['#f8dbe6','#d9719b','#f3c1d3'],['#fdf4ec','#f08a6a','#f6b8a6'],['#eef4fb','#8fb6e3','#c9dcf3'],['#f6eefa','#b593dc','#dccbf1'],['#fff6ea','#f0b45c','#f7d6a8'],['#fbeff3','#e58ea6','#f5c6d4'],['#f2f1fd','#8f9ce6','#cfd5f7']];
 const LINKS=[{l:'Vision board',to:'#dreams'},{l:"Today's plan",to:'#today'},{l:'My habits',to:'#habits'},{l:'Manifestation studio',to:'#studio'}];
 const koi=LOOK.map((c,i)=>({c,link:null,x:.15+Math.random()*.7,y:.15+Math.random()*.7,a:Math.random()*6.28,sp:.45+Math.random()*.2,size:42+Math.random()*12,ph:Math.random()*6,spots:[...Array(4)].map(()=>({i:1+Math.floor(Math.random()*8),o:(Math.random()-.5)*.9,r:.3+Math.random()*.4})),pts:[]}));
 const petals=[...Array(12)].map(()=>({x:Math.random(),y:Math.random(),r:Math.random()*6,v:Math.random()*.3+.1,s:5+Math.random()*5}));
