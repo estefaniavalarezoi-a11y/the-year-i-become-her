@@ -158,6 +158,79 @@ body.night .greet{background:linear-gradient(100deg,rgba(60,90,150,.6),rgba(120,
 .act.done .t{text-decoration:line-through;text-decoration-color:var(--rose);opacity:.65}
 .agit{display:flex;align-items:center;gap:12px;padding:10px 2px;border-bottom:1px dashed rgba(160,110,150,.25)}.agit:last-child{border-bottom:0}.agck{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid rgba(160,110,150,.45);background:rgba(255,255,255,.6);cursor:pointer;display:grid;place-items:center;font-size:14px;color:transparent;transition:.4s;padding:0}body.night .agck{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.35)}.agit.done .agck{background:radial-gradient(circle,#fff6c9,#f7c948);border-color:#f2c14e;color:#fff;box-shadow:0 0 10px 2px rgba(247,201,72,.55)}.agh{flex:none;border-radius:12px;padding:5px 9px;background:rgba(255,255,255,.65);font-weight:600;font-size:12px}body.night .agh{background:rgba(255,255,255,.12)}.agt{flex:1;min-width:0;font-size:14.5px}.agit.done .agt{text-decoration:line-through;opacity:.5}.agdel{border:0;background:none;color:inherit;opacity:.45;cursor:pointer;font-size:16px;padding:2px 6px}.agdel:hover{opacity:.8}
 #agenda.agx{display:flex;flex-direction:column}.fx{text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}#feel .fxwrap{width:min(260px,80%)}@media(max-width:960px){#feel .fxwrap{width:190px}}.fxwrap{position:relative;width:min(220px,70%);aspect-ratio:1;margin:0 auto}#fxC{position:absolute;inset:0;width:100%;height:100%}.fxin{position:absolute;inset:22%;border:0;background:none;border-radius:50%;cursor:pointer;display:grid;place-items:center;font-family:var(--serif);font-style:italic;font-size:clamp(22px,2.4vw,30px);color:#b04a80;text-shadow:0 0 10px rgba(255,255,255,.9),0 0 3px rgba(255,255,255,.9);line-height:1.05;padding:0}.fxin .fxe{display:block;font-family:var(--sans);font-style:normal;font-size:12px;line-height:1.4;opacity:.7}body.night .fxin{color:#b04a80}.fxf{position:absolute;inset:30% 8%;display:flex;gap:6px;align-items:center}.fxf[hidden]{display:none}.fxf input{flex:1;min-width:0;border:0;border-radius:999px;padding:8px 12px;text-align:center;font:italic 17px var(--serif);background:rgba(255,255,255,.85);color:#5a3150}.fxf .btn{padding:6px 10px}.fxl{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.6;margin-top:4px}
+/* ---------- Meet her (future self profile) ---------- */
+#meet .mh{padding:clamp(20px,3vw,34px);position:relative;overflow:hidden}
+#meet .mh::before{content:"";position:absolute;inset:-40% -10% auto auto;width:60%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(247,201,72,.16),transparent 65%);pointer-events:none}
+.mhhero{display:grid;grid-template-columns:180px minmax(0,1fr);gap:clamp(18px,3vw,34px);align-items:center;margin-bottom:22px}
+@media(max-width:640px){.mhhero{grid-template-columns:1fr;text-align:center;justify-items:center}}
+.mhphoto{position:relative;width:180px;aspect-ratio:3/4;border-radius:90px 90px 22px 22px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(248,211,228,.7),rgba(201,220,246,.7));overflow:hidden;cursor:pointer;padding:0;box-shadow:0 18px 40px -22px rgba(140,74,110,.5);transition:transform .4s}
+.mhphoto:hover{transform:translateY(-3px)}
+.mhph{position:absolute;inset:0;background-size:cover;background-position:center}
+.mhphl{position:absolute;left:0;right:0;bottom:14px;font-size:12px;font-weight:600;color:#8c4a6e;text-shadow:0 0 8px #fff}
+.mhphoto.has .mhphl{opacity:0;transition:opacity .3s}.mhphoto.has:hover .mhphl{opacity:1}
+body.night .mhphoto{background:linear-gradient(160deg,rgba(125,90,158,.6),rgba(62,90,147,.6))}
+.mheye{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+#meet .mhintro h2{font-size:clamp(40px,5vw,60px);line-height:1;margin-top:6px;text-transform:uppercase;letter-spacing:.04em}
+.mhsub{font-family:var(--serif);font-style:italic;font-size:clamp(19px,2vw,23px);margin-top:8px;color:var(--head)}
+.mhprog{display:flex;align-items:center;gap:12px;margin-top:16px;max-width:380px}
+@media(max-width:640px){.mhprog{margin-inline:auto}}
+.mhbar{flex:1;height:7px;border-radius:999px;background:rgba(160,110,150,.16);overflow:hidden}
+.mhbar i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#f6c3d8,#c9a6f2,#f7c948);transition:width .8s cubic-bezier(.3,.7,.2,1)}
+#mhPct{font-size:12.5px;color:var(--mute);white-space:nowrap}
+.mhphx{margin-top:8px;font-size:12px}
+.mhcats{display:grid;gap:10px}
+.mhc{border-radius:20px;border:1px solid var(--line);background:rgba(255,255,255,.35);transition:background .4s,box-shadow .4s}
+body.night .mhc{background:rgba(255,255,255,.05)}
+.mhc.open{background:rgba(255,255,255,.55);box-shadow:0 14px 34px -24px rgba(140,74,110,.45)}
+body.night .mhc.open{background:rgba(255,255,255,.09)}
+.mhch{width:100%;display:grid;grid-template-columns:44px minmax(0,1fr) auto 22px;align-items:center;gap:10px;padding:14px 18px;background:none;border:0;color:inherit;cursor:pointer;text-align:left}
+.mhn{font-family:var(--serif);font-style:italic;font-size:22px;color:#c98aa9}
+.mht{font-family:var(--serif);font-size:clamp(21px,2.2vw,26px);color:var(--head);line-height:1.1}
+.mht small{display:block;font-family:var(--sans);font-size:12px;color:var(--mute);margin-top:2px}
+.mhcnt{font-size:12px;color:var(--mute);display:flex;align-items:center;gap:6px}
+.mhcnt b{color:#f2c14e;font-size:14px;opacity:.25;transition:opacity .5s,text-shadow .5s}
+.mhc.full .mhcnt b{opacity:1;text-shadow:0 0 10px rgba(247,201,72,.9)}
+.mhchev{width:22px;height:22px;transition:transform .45s cubic-bezier(.3,.7,.2,1);opacity:.6}
+.mhc.open .mhchev{transform:rotate(180deg)}
+.mhcb{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s cubic-bezier(.3,.7,.2,1)}
+.mhc.open .mhcb{grid-template-rows:1fr}
+.mhin{overflow:hidden;min-height:0}
+.mhinner{padding:2px 18px 20px 72px;display:grid;gap:16px;opacity:0;transform:translateY(-6px);transition:opacity .45s .1s,transform .45s .1s}
+@media(max-width:640px){.mhinner{padding:2px 14px 18px}.mhch{grid-template-columns:34px minmax(0,1fr) auto 18px;padding:12px 14px}}
+.mhc.open .mhinner{opacity:1;transform:none}
+.mhq{display:grid;gap:6px}
+.mhq span{font-family:var(--serif);font-style:italic;font-size:18px;color:var(--ink)}
+body.night .mhq span{color:#f3e6f2}
+.mhq textarea,.mhday textarea{min-height:52px;resize:none;overflow:hidden;font-family:var(--sans);font-size:15px;line-height:1.55;padding:11px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.6);color:inherit;transition:box-shadow .3s,border-color .3s}
+body.night .mhq textarea,body.night .mhday textarea{background:rgba(255,255,255,.07)}
+.mhq textarea:focus,.mhday textarea:focus{outline:0;border-color:#f0b6cf;box-shadow:0 0 0 4px rgba(240,182,207,.25)}
+.mhday textarea{min-height:260px;font-family:var(--serif);font-size:19px;line-height:1.6}
+.mhhint{font-size:12.5px;color:var(--mute)}
+.mhsaved{font-size:11.5px;color:var(--mute);opacity:0;transition:opacity .4s;justify-self:end}
+.mhsaved.on{opacity:1}
+.mhmood{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+.mhm{position:relative;aspect-ratio:4/5;border-radius:14px;overflow:hidden;background-size:cover;background-position:center;box-shadow:0 10px 24px -16px rgba(120,60,120,.6);animation:mhpop .5s cubic-bezier(.3,.7,.2,1)}
+.mhm:nth-child(3n+1){transform:rotate(-1.2deg)}.mhm:nth-child(3n+2){transform:rotate(1deg)}
+@keyframes mhpop{from{opacity:0;scale:.85}}
+.mhmo{position:absolute;inset:auto 0 0 0;display:flex;justify-content:center;gap:4px;padding:6px;background:linear-gradient(transparent,rgba(60,30,60,.45));opacity:0;transition:opacity .3s}
+.mhm:hover .mhmo,.mhm:focus-within .mhmo{opacity:1}
+@media(hover:none){.mhmo{opacity:1}}
+.mhmo button{width:28px;height:28px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:#5a3150;cursor:pointer;font-size:13px;line-height:1}
+.mhadd{aspect-ratio:4/5;border-radius:14px;border:1.5px dashed rgba(200,138,169,.6);background:rgba(255,255,255,.35);color:#b0558a;font:600 12.5px var(--sans);cursor:pointer;display:grid;place-items:center;gap:4px;align-content:center}
+body.night .mhadd{background:rgba(255,255,255,.06);color:#f3c9e0}
+.mhadd i{font-style:normal;font-family:var(--serif);font-size:30px;line-height:1}
+.mhwords{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.mhw{display:inline-flex;align-items:center;gap:6px;padding:7px 8px 7px 14px;border-radius:999px;background:linear-gradient(110deg,rgba(246,195,216,.55),rgba(201,166,242,.45));font-family:var(--serif);font-style:italic;font-size:17px;animation:mhpop .4s ease}
+.mhw button{border:0;background:rgba(255,255,255,.7);width:20px;height:20px;border-radius:50%;cursor:pointer;font-size:11px;color:#5a3150;line-height:1}
+.mhwin{border:1px dashed var(--line);border-radius:999px;padding:8px 14px;background:transparent;color:inherit;font:15px var(--sans);min-width:200px}
+.mhuse{display:flex;align-items:center;gap:10px;font-size:13.5px;cursor:pointer;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.4)}
+body.night .mhuse{background:rgba(255,255,255,.06)}
+.mhuse input{position:absolute;opacity:0;pointer-events:none}
+.mhsw{flex:none;width:38px;height:22px;border-radius:999px;background:rgba(160,110,150,.25);position:relative;transition:background .3s}
+.mhsw::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.2);transition:transform .3s cubic-bezier(.3,.7,.2,1)}
+.mhuse input:checked+.mhsw{background:linear-gradient(110deg,#e79bbf,#c9a6f2)}
+.mhuse input:checked+.mhsw::after{transform:translateX(16px)}
+.mhuse input:focus-visible+.mhsw{box-shadow:0 0 0 3px rgba(240,182,207,.6)}
 .ownf{display:flex;gap:8px;margin-top:12px}.ownf[hidden]{display:none}.ownf input[type=text]{flex:1;min-width:0;border:1px dashed var(--line);border-radius:999px;padding:9px 14px;background:transparent;font:inherit;color:inherit}.ownf input[type=time]{border:1px solid var(--line);border-radius:999px;padding:8px 10px;background:transparent;font:inherit;color:inherit}
 .tdgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:stretch}@media(max-width:960px){.tdgrid{grid-template-columns:1fr}}#agenda.agx{padding:20px 20px 18px}#today .today h2{font-size:clamp(30px,3vw,38px)}#agenda.agx h2{font-size:30px}#agenda.agx .top{margin-bottom:8px}#agenda.agx .mute{margin-top:2px;font-size:13px}.agx .act{grid-template-columns:30px 50px minmax(0,1fr) auto;padding:7px 0;gap:8px}.agx .act .ck{transform:scale(.8)}.agx .act .t{font-size:14px}.agx .ownf{margin-top:8px;flex-wrap:wrap}.agx .ownf input[type=text]{flex:1 1 100%;order:-1}.agx .ownf input[type=time]{flex:1}.agx .ownf input{padding:7px 12px;font-size:13px}.agx .empty{font-size:13px}.agx .agh{font-weight:600;font-size:13px;opacity:.8}.agxst{color:#f7c948;text-shadow:0 0 10px rgba(247,201,72,.8);font-size:.8em}
 .act .t,.agt,.act .meta,#today .note{text-wrap:balance}@media(max-width:600px){#today .act{grid-template-columns:34px minmax(0,1fr) auto;gap:8px}#today .act .ops{gap:0}#today .act .ops .ib{min-width:32px;height:32px;padding:0 4px}}
@@ -812,12 +885,30 @@ body.night .brxbox{background:linear-gradient(180deg,rgba(90,60,130,.95),rgba(60
   </div>
 </section>
 
+<section class="band wrap" id="meet">
+  <div class="mh glass">
+    <div class="mhhero">
+      <button type="button" class="mhphoto" id="mhPhoto" aria-label="Add a photo of her"><span class="mhph" id="mhPhImg"></span><span class="mhphl" id="mhPhLbl">✦ Add her photo</span></button>
+      <input type="file" accept="image/*" id="mhPhotoIn" hidden>
+      <div class="mhintro">
+        <p class="mheye">Your future self</p>
+        <h2>Meet her</h2>
+        <p class="mhsub">She's not a stranger. She's you, becoming.</p>
+        <div class="mhprog"><div class="mhbar"><i id="mhBar"></i></div><span id="mhPct"></span></div>
+        <button type="button" class="mhphx lnk" id="mhPhDel" hidden>Remove photo</button>
+      </div>
+    </div>
+    <div class="mhcats" id="mhCats"></div>
+  </div>
+</section>
+
 <section class="band wrap" id="studio">
   <div class="head"><h2>Manifestation studio</h2><p>Write the dream. Hear yourself already living it.</p></div>
   <div class="studio">
     <div class="glass" style="display:grid;gap:14px;align-content:start">
       <label class="f">Dream<select id="stDream"></select></label>
       <div><p class="sm mute" style="margin-bottom:6px">Language</p><div class="seg" id="stLang"><button type="button" data-l="en" aria-pressed="true">English</button><button type="button" data-l="es" aria-pressed="false">Español</button></div></div>
+      <label class="mhuse"><input type="checkbox" id="mhUse"><span class="mhsw" aria-hidden="true"></span><span>Use <b>Meet her</b> as context for my story ✦</span></label>
       <label class="f">Extra details (optional)<textarea id="stExtra" placeholder="Who is with me, what I wear, the song playing, how it smells…" style="min-height:90px"></textarea></label>
       <button class="btn dark" data-act="gen">Write my story</button>
       <p class="note">Your story is written from your dream's details. Read it out loud, record it in your own voice, and listen to it every morning.</p>
@@ -1088,7 +1179,7 @@ const prog=d=>d.ms.length?Math.round(d.ms.filter(m=>m.done).length/d.ms.length*1
 const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return(h>>>0)/4294967295};
 let toastT;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),1800)};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));$('#saved').textContent='Saved'}catch(e){$('#saved').textContent='Not saved: browser storage is full';toast('Browser storage is full. Try a smaller photo.')}};
-S.moon=S.moon||{items:[],rel:0};S.agenda=S.agenda||{};S.feel=S.feel||{};window.tyFeel={get:()=>S.feel,save:()=>save()};window.tyMoon={get:()=>S.moon,save:()=>save()};
+S.moon=S.moon||{items:[],rel:0};S.agenda=S.agenda||{};S.feel=S.feel||{};S.her=S.her||{a:{},photo:'',mood:[],words:[],day:'',use:false};window.tyFeel={get:()=>S.feel,save:()=>save()};window.tyMoon={get:()=>S.moon,save:()=>save()};
 const commit=()=>{save();render()};
 const ask=msg=>new Promise(r=>{$('#askMsg').textContent=msg;$('#ask').classList.add('open');const done=v=>{$('#ask').classList.remove('open');$('#askYes').onclick=$('#askNo').onclick=null;r(v)};$('#askYes').onclick=()=>done(true);$('#askNo').onclick=()=>done(false)});
 const ICON={edit:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>',swap:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12a8 8 0 0114-5l2 2M20 12a8 8 0 01-14 5l-2-2M20 4v5h-5M4 20v-5h5"/></svg>',heart:f=>`<svg viewBox="0 0 24 24" fill="${f?'currentColor':'none'}" stroke="currentColor" stroke-width="1.6" style="width:16px;height:16px"><path d="M12 20s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.5-7 10-7 10z"/></svg>`,up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 15l6-6 6 6"/></svg>',down:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 9l6 6 6-6"/></svg>',del:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg>'};
@@ -1228,7 +1319,7 @@ function writeStory(d,l,extra){
   const work=goals.length?pick([`Pienso en todos esos días normales en los que elegí avanzar: ${list}. Nadie los vio, pero sumaron.`,`No pasó por arte de magia. Fue seguir apareciendo, un día a la vez, incluso cuando no tenía ganas: ${list}.`]):'No pasó de golpe. Fueron pasitos pequeños, uno detrás de otro.';
   const feel=pick(['Me doy cuenta de lo tranquila que estoy. No tengo que demostrarle nada a nadie. Se siente natural, como si siempre hubiera sido mío.','Siento algo calientito en el pecho, como cuando por fin puedes soltar el aire.','Me río un poco sola. Si la Estefi de antes me viera, no lo creería. O sí. Ella siempre supo.']);
   const end=pick(['Lo digo bajito: gracias. Y esto apenas empieza.','Gracias. Lo sabía.','Gracias, de verdad. Esto es mío.']);
-  return [open,set,dream,work,extra,feel,end,'Respira una vez más y, cuando estés lista, abre los ojos y llévate esta sensación a tu día.'].filter(Boolean).join('\n\n');
+  return [open,set,dream,work,herLines('es'),extra,feel,end,'Respira una vez más y, cuando estés lista, abre los ojos y llévate esta sensación a tu día.'].filter(Boolean).join('\n\n');
  }
  const open=pick(['Get comfortable. Breathe in through your nose, and let it out slowly.','Close your eyes for a moment. Just breathe.','Let your shoulders drop. Breathe in, slowly, and once more.']);
  const set=scene?`It's 2027. ${cap(scene)}.`:pick(["It's 2027, a completely ordinary morning, and that's what gets me: this is just my life now.","It's 2027 and I wake up before the alarm. I stay in bed a little longer, smiling."]);
@@ -1236,9 +1327,59 @@ function writeStory(d,l,extra){
  const work=goals.length?pick([`I think about all the ordinary days I chose to ${list}. Nobody saw them, but they added up.`,`It didn't happen by magic. It was showing up to ${list}, one day at a time, even on the days I didn't feel like it.`]):"It didn't happen all at once. It was small steps, one after the other.";
  const feel=pick(["I notice how calm I am. I'm not trying to prove anything to anyone. It just feels normal, like it was always mine.",'There is this warm, quiet feeling in my chest, like I can finally exhale.','I laugh a little to myself. The old me would not believe this. Or maybe she would. She always knew.']);
  const end=pick(['I say it quietly: thank you. And this is only the beginning.','Thank you. I knew it.','Thank you, really. This is mine.']);
- return [open,set,dream,work,extra,feel,end,"Take one more breath, and when you're ready, open your eyes and bring this feeling into your day."].filter(Boolean).join('\n\n');
+ return [open,set,dream,work,herLines('en'),extra,feel,end,"Take one more breath, and when you're ready, open your eyes and bring this feeling into your day."].filter(Boolean).join('\n\n');
 }
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+/* ---------- Meet her: future self profile (S.her) ---------- */
+const MH=[
+ {k:'identity',t:'Her identity',s:'Who she is, at her core',q:[['who','Who is she?'],['values','What are her core values?'],['describe','How would she describe herself?'],['confident','What makes her feel confident?']]},
+ {k:'life',t:'Her everyday life',s:'The texture of her days',q:[['morning','What does her morning look like?'],['routine','What does her everyday routine look like?'],['free','How does she spend her free time?'],['environment','What does her ideal environment look like?']]},
+ {k:'mindset',t:'Her mindset',s:'What she believes',q:[['believe','What does she believe about herself?'],['money','What is her relationship with money and abundance?'],['success','How does she define success?'],['challenge','How does she respond to challenges and uncertainty?']]},
+ {k:'non',t:'Her non-negotiables',s:'Her standards and promises',q:[['priority','What does she prioritize?'],['tolerate','What does she no longer tolerate?'],['promises','What promises does she keep to herself?']]},
+ {k:'career',t:'Her dream career',s:'Her work, her worth',q:[['work','What does she do professionally?'],['earn','How much does she earn?'],['workday','What does her ideal working day look like?'],['feelcareer','How does she feel about her career?']]},
+ {k:'rel',t:'Her relationships',s:'How she loves and is loved',q:[['love','How does she give and receive love?'],['people','What kind of people surround her?'],['nurture','How does she nurture her relationships?']]},
+ {k:'aesthetic',t:'Her aesthetic',s:'Her moodboard, her energy',q:[]},
+ {k:'day',t:'A day in her life',s:'Written by you, in the present',q:[]}];
+const ROM=['I','II','III','IV','V','VI','VII','VIII'];
+let mhOpen=new Set(),mhT=0;
+function mhFilled(c){const H=S.her;if(c.k==='aesthetic')return[(H.mood||[]).length>0,(H.words||[]).length>0];if(c.k==='day')return[!!(H.day||'').trim()];return c.q.map(([k])=>!!((H.a||{})[k]||'').trim())}
+function mhProgress(){let n=0,t=0;MH.forEach(c=>{const f=mhFilled(c);t+=f.length;n+=f.filter(Boolean).length});t++;if(S.her.photo)n++;const p=Math.round(n/t*100);
+ $('#mhBar').style.width=p+'%';$('#mhPct').textContent=p===100?'Her story is complete ✦':`${p}% of her story written`;
+ MH.forEach(c=>{const el=document.querySelector(`.mhc[data-k="${c.k}"]`);if(!el)return;const f=mhFilled(c),d=f.filter(Boolean).length,was=el.classList.contains('full');el.querySelector('.mhcnt span').textContent=`${d}/${f.length}`;el.classList.toggle('full',d===f.length);if(!was&&d===f.length&&el.dataset.ready&&window.uiSound)uiSound('chime');el.dataset.ready=1})}
+function mhSave(){clearTimeout(mhT);mhT=setTimeout(()=>{save();document.querySelectorAll('.mhsaved').forEach(x=>{x.classList.add('on');clearTimeout(x._t);x._t=setTimeout(()=>x.classList.remove('on'),1400)})},450);mhProgress()}
+const mhGrow=t=>{t.style.height='auto';t.style.height=Math.max(52,t.scrollHeight+2)+'px'};
+function mhPhoto(){const u=S.her.photo;$('#mhPhImg').style.backgroundImage=u?`url("${u}")`:'';$('#mhPhoto').classList.toggle('has',!!u);$('#mhPhLbl').textContent=u?'✦ Change photo':'✦ Add her photo';$('#mhPhDel').hidden=!u}
+function mhMood(){const H=S.her,b=$('#mhMood');if(!b)return;b.innerHTML=(H.mood||[]).map((u,i)=>`<div class="mhm" style="background-image:url('${u}')"><div class="mhmo"><button type="button" data-mh="left" data-i="${i}" aria-label="Move left">‹</button><button type="button" data-mh="del" data-i="${i}" aria-label="Remove photo">×</button><button type="button" data-mh="right" data-i="${i}" aria-label="Move right">›</button></div></div>`).join('')+((H.mood||[]).length<9?'<button type="button" class="mhadd" data-mh="add"><i>+</i>Add inspiration</button>':'');
+ $('#mhWords').innerHTML=(H.words||[]).map((w,i)=>`<span class="mhw">${esc(w)}<button type="button" data-mh="wdel" data-i="${i}" aria-label="Remove word">×</button></span>`).join('')+'<input class="mhwin" id="mhWin" maxlength="24" placeholder="+ a word for her style or energy" aria-label="Add a word">'}
+function mhShrink(f,max,cb){const r=new FileReader();r.onload=()=>{const img=new Image();img.onload=()=>{const k=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.78))};img.onerror=()=>toast('That image could not be read');img.src=r.result};r.readAsDataURL(f)}
+function initMeet(){const H=S.her;H.a=H.a||{};H.mood=H.mood||[];H.words=H.words||[];
+ const chev='<svg class="mhchev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 9l6 6 6-6"/></svg>';
+ $('#mhCats').innerHTML=MH.map((c,i)=>{let body;
+  if(c.k==='aesthetic')body=`<p class="mhhint">Photos that feel like her. Hover a photo to move or remove it.</p><div class="mhmood" id="mhMood"></div><input type="file" accept="image/*" id="mhMoodIn" multiple hidden><div class="mhq"><span>Words for her style, energy and essence</span><div class="mhwords" id="mhWords"></div></div>`;
+  else if(c.k==='day')body=`<div class="mhday mhq"><span>Write a full day in her life, in first person and present tense.</span><textarea data-mhday placeholder="I wake up slowly, the light is soft…">${esc(H.day||'')}</textarea></div>`;
+  else body=c.q.map(([k,q])=>`<label class="mhq"><span>${q}</span><textarea data-mhq="${k}" rows="1" placeholder="Write it as if it's already true…">${esc(H.a[k]||'')}</textarea></label>`).join('');
+  return `<div class="mhc" data-k="${c.k}"><button type="button" class="mhch" aria-expanded="false" aria-controls="mhb${i}"><span class="mhn">${ROM[i]}</span><span class="mht">${c.t}<small>${c.s}</small></span><span class="mhcnt"><span></span><b>✦</b></span>${chev}</button><div class="mhcb" id="mhb${i}"><div class="mhin"><div class="mhinner">${body}<span class="mhsaved">Saved ✦</span></div></div></div></div>`}).join('');
+ $('#mhUse').checked=!!H.use;mhPhoto();mhMood();mhProgress();
+ $('#mhCats').addEventListener('click',e=>{const h=e.target.closest('.mhch');if(h){const c=h.parentElement,o=!c.classList.contains('open');c.classList.toggle('open',o);h.setAttribute('aria-expanded',o);if(o)setTimeout(()=>c.querySelectorAll('textarea').forEach(mhGrow),30);return}
+  const b=e.target.closest('[data-mh]');if(!b)return;const m=b.dataset.mh,i=+b.dataset.i,L=H.mood;
+  if(m==='add'){$('#mhMoodIn').click();return}
+  if(m==='del'){L.splice(i,1)}else if(m==='left'&&i>0){[L[i-1],L[i]]=[L[i],L[i-1]]}else if(m==='right'&&i<L.length-1){[L[i+1],L[i]]=[L[i],L[i+1]]}else if(m==='wdel'){H.words.splice(i,1)}else return;
+  mhMood();mhSave()});
+ $('#mhCats').addEventListener('input',e=>{const t=e.target;if(t.dataset.mhq!==undefined){H.a[t.dataset.mhq]=t.value;mhGrow(t);mhSave()}else if(t.hasAttribute('data-mhday')){H.day=t.value;mhSave()}});
+ $('#mhCats').addEventListener('keydown',e=>{if(e.target.id!=='mhWin'||(e.key!=='Enter'&&e.key!==','))return;e.preventDefault();const v=e.target.value.trim().replace(/,$/,'');if(!v)return;if(H.words.length>=16){toast('16 words is plenty ✦');return}H.words.push(v);mhMood();mhSave();$('#mhWin').focus()});
+ $('#mhCats').addEventListener('change',e=>{if(e.target.id!=='mhMoodIn')return;const fs=[...e.target.files].slice(0,9-H.mood.length);e.target.value='';fs.forEach(f=>mhShrink(f,520,u=>{H.mood.push(u);mhMood();mhSave()}))});
+ $('#mhPhoto').onclick=()=>$('#mhPhotoIn').click();
+ $('#mhPhotoIn').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;mhShrink(f,720,u=>{H.photo=u;mhPhoto();mhSave();toast('There she is ✦')})};
+ $('#mhPhDel').onclick=()=>{H.photo='';mhPhoto();mhSave()};
+ $('#mhUse').onchange=e=>{H.use=e.target.checked;save();toast(H.use?'Your stories will now include her ✦':'Stories will use only your dream')};
+}
+function herLines(l){const H=S.her;if(!H||!H.use)return'';const A=H.a||{},es=l==='es',c=x=>{x=(x||'').trim();if(!x)return'';return /[.!?…]$/.test(x)?x:x+'.'};
+ const P=es?[['morning','Mis mañanas ahora son así: '],['believe','Y esto es lo que sé de mí: '],['confident','Me siento segura cuando pienso en esto: '],['success','Para mí, el éxito es esto: '],['environment','Y estoy rodeada de esto: ']]
+  :[['morning','My mornings look like this now: '],['believe','And this is what I know about myself: '],['confident','What makes me feel confident: '],['success','Success, for me, looks like this: '],['environment','And this is what surrounds me: ']];
+ const out=P.filter(([k])=>c(A[k])).slice(0,3).map(([k,pre])=>pre+c(A[k]));const w=(H.words||[]).slice(0,3);
+ if(w.length)out.push(es?`Si tuviera que describirme en pocas palabras: ${w.join(', ')}.`:`If I had to describe myself in a few words: ${w.join(', ')}.`);
+ return out.join(' ')}
+
 function renderStudio(){
  const sel=$('#stDream'),v=sel.value;sel.innerHTML=S.dreams.map(d=>`<option value="${d.id}">${esc(area(d.area).name)} · ${esc(d.title)}</option>`).join('');if(v&&S.dreams.some(d=>d.id===v))sel.value=v;
  $('#lib').innerHTML=S.stories.slice().sort((a,b)=>b.fav-a.fav).map(s=>`<div class="libi"><button style="text-align:left;min-height:40px" data-act="loadStory" data-id="${s.id}"><div style="font-weight:500">${esc(s.title)}</div><div class="sm mute">${s.lang==='es'?'Español':'English'} · ${esc(fmt(s.date))}</div></button><div class="row" style="gap:2px"><button class="ib" data-act="favStory" data-id="${s.id}" aria-label="Favourite">${ICON.heart(s.fav)}</button><button class="ib" data-act="delStory" data-id="${s.id}" aria-label="Delete story">${ICON.del}</button></div></div>`).join('')||'<p class="sm mute">Saved stories appear here.</p>';
@@ -1674,7 +1815,7 @@ function renderWeek(){const el=document.getElementById('weekCard');if(!el)return
 document.addEventListener('input',e=>{const t=e.target;if(t.dataset.wk){const v=t.value.trim();if(v)S.weeks[t.dataset.wk]=v;else delete S.weeks[t.dataset.wk];save();return}if(t.dataset.mr){const[mk,q]=t.dataset.mr.split('|');S.mref[mk]=S.mref[mk]||{};S.mref[mk][q]=t.value;save()}});
 function render(){syncSide();renderWeek();renderThoughts();renderJar();renderBoard2();renderDoor();renderCards();renderGrat();renderRitual();renderYear();renderCover();renderBoard();renderToday();renderCons();renderProof();renderHabits();renderMind();renderStudio()}
 document.querySelectorAll('.head').forEach((h,i)=>h.insertAdjacentHTML('afterbegin',LOTUS.replaceAll('id="lp','id="lp'+i+'_').replaceAll('url(#lp','url(#lp'+i+'_')));
-render();setAudio($('#stDream').value);showView(location.hash.slice(1),false);
+render();initMeet();setAudio($('#stDream').value);showView(location.hash.slice(1),false);
 
 function logMatcha(){const h=S.habits.find(x=>/matcha/i.test(x.name));if(!h){toast('Add a matcha habit first');return}const l=S.hlog[h.id]=S.hlog[h.id]||{};if(l[TODAY]){toast('Matcha already logged today');return}l[TODAY]=true;toast('Matcha logged. A new star is lit');commit()}
 {const btn=$('.bowlbtn'),svg=$('#bowl'),wk=svg.querySelector('.whisk'),fill=$('#wfill'),msg=$('#wmsg');let dist=0,lx=null,lt=0,idle,done=false,cx=0,vx=0;
