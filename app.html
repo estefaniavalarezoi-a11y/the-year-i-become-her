@@ -1515,6 +1515,19 @@ window.moTry=moTry;
 function moAuto(){moStarUpd();moLastKey=moPeriod();const k=moLastKey;if(MO.auto&&k&&!MO.seen[k]&&!MO.done[k])moTry(1400);
  setInterval(()=>{const k2=moPeriod();if(k2!==moLastKey){moLastKey=k2;if(k2&&!MO.seen[k2]&&!MO.done[k2]){const s=$('#moStar');s.classList.add('glow');setTimeout(()=>s.classList.remove('glow'),9000)}}},60000)}
 
+
+/* Full backup: state with photos inlined + voice recordings, in one file. */
+const bkData=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.onerror=()=>r('');f.readAsDataURL(b)});
+async function bkBuild(){const st=JSON.parse(JSON.stringify(S));const cache={};let photos=0,missing=0;
+ const conv=async v=>{if(typeof v==='string'){if(v.startsWith('data:image/'))photos++;if(/^https?:\/\//.test(v)&&/\/storage\/v1\/object\/sign\//.test(v)){if(!(v in cache)){try{const r=await fetch(v);if(!r.ok)throw 0;cache[v]=await bkData(await r.blob());photos++}catch(_){cache[v]=v;missing++}}return cache[v]}return v}
+  if(Array.isArray(v)){for(let i=0;i<v.length;i++)v[i]=await conv(v[i]);return v}if(v&&typeof v==='object'){for(const k of Object.keys(v))v[k]=await conv(v[k]);return v}return v};
+ await conv(st);
+ return{app:'the-year-i-become-her',kind:'universe-backup',v:1,edition:2027,exportedAt:new Date().toISOString(),photos,missing,state:st}}
+async function bkRestore(file){const m=$('#bkMsg');let data;try{data=JSON.parse(await file.text())}catch(_){toast('That file is not a backup');return}
+ const st=data&&data.kind==='universe-backup'?data.state:data;if(!st||!st.dreams||!st.cover){toast('That file is not a backup');return}
+ if(!await ask('Restore this backup? Everything you have now will be replaced by the copy from '+(data.exportedAt?data.exportedAt.slice(0,10):'that file')+'.'))return;
+ S=st;commit();if(m)m.textContent='Restored ✦';toast('Your universe is back ✦');renderEdit()}
+document.addEventListener('change',e=>{if(e.target&&e.target.id==='bkFile'&&e.target.files[0]){bkRestore(e.target.files[0]);e.target.value=''}});
 function initMeet(){const H=S.her;H.a=H.a||{};H.mood=H.mood||[];H.words=H.words||[];
  const chev='<svg class="mhchev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 9l6 6 6-6"/></svg>';
  $('#mhCats').innerHTML=MH.map((c,i)=>{let body;
@@ -1602,7 +1615,7 @@ function renderEdit(){
  if(tab==='aff')h=field('Main mantra','cover.mantra',c.mantra)+`<label class="f">Affirmations (one per line; one shows each morning)<textarea data-bind="aff" style="min-height:220px">${esc(S.aff.join('\n'))}</textarea></label>`+`<h3 style="font-size:20px">Favourites</h3>`+(S.favAff.map((q,i)=>`<div class="ed" style="grid-template-columns:minmax(0,1fr) auto"><span>${esc(q)}</span><button class="ib" data-act="unfav" data-i="${i}" aria-label="Remove favourite">${ICON.del}</button></div>`).join('')||'<p class="sm mute">Tap the heart under the daily mindset to save one.</p>');
  if(tab==='stories')h=(S.stories.map((s,i)=>`<label class="f">${esc(s.title)}<textarea data-story="${i}" style="min-height:160px">${esc(s.text)}</textarea></label><div class="row"><button class="btn sm" data-act="delStory" data-id="${s.id}">Delete story</button></div>`).join('')||'<p class="sm mute">No saved stories yet. Write one in the Manifestation studio.</p>')+'<p class="note">Your voice recordings and audio files are kept in your private cloud and synced across your devices.</p>';
  if(tab==='moment')h=momSettings();
- if(tab==='backup')h=`<p>Your backup holds every dream, habit, affirmation, story and win, including photos.</p><button class="btn dark" data-act="copyBk" style="justify-self:start">Copy backup to clipboard</button><label class="f">Restore from a backup<textarea id="bkIn" placeholder="Paste a backup here"></textarea></label><button class="btn sm" data-act="restore" style="justify-self:start">Restore</button><button class="btn sm" data-act="reset" style="justify-self:start">Reset to my starting vision</button>`;
+ if(tab==='backup')h=`<p>Download a complete copy of your universe in one file: every dream, photo, habit, journal, letter and story. Keep it somewhere safe, like iCloud or Drive.</p><button class="btn dark" data-act="dlBk" style="justify-self:start">Download my universe</button><label class="btn sm" style="justify-self:start;cursor:pointer">Restore from file<input type="file" id="bkFile" accept=".json,application/json" hidden></label><p class="sm mute" id="bkMsg"></p><p class="sm mute" style="margin-top:14px">Quick text backup:</p><button class="btn dark" data-act="copyBk" style="justify-self:start">Copy backup to clipboard</button><label class="f">Restore from a backup<textarea id="bkIn" placeholder="Paste a backup here"></textarea></label><button class="btn sm" data-act="restore" style="justify-self:start">Restore</button><button class="btn sm" data-act="reset" style="justify-self:start">Reset to my starting vision</button>`;
  $('#pane').innerHTML=h;
 }
 function closeAll(){$('#modal').classList.remove('open');$('#drawer').classList.remove('open');$('#scrim').classList.remove('open');render()}
@@ -1677,7 +1690,8 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  if(act==='listen'){closeAll();$('#stDream').value=id;loadDreamStory(id);$('#studio').scrollIntoView();playDream(id);return}
  if(act==='stop'){aud.pause();aud.currentTime=0;return}
  if(act==='back'||act==='fwd'){if(aud.src)aud.currentTime=Math.max(0,aud.currentTime+(act==='back'?-10:10));return}
- if(act==='copyBk'){try{await navigator.clipboard.writeText(JSON.stringify(S));toast('Backup copied')}catch(err){toast('Copy was blocked by the browser')}return}
+ if(act==='dlBk'){const m=$('#bkMsg');b.disabled=true;if(m)m.textContent='Preparing your file…';try{const data=await bkBuild();const blob=new Blob([JSON.stringify(data)],{type:'application/json'});const u=URL.createObjectURL(blob);const l=document.createElement('a');l.href=u;l.download=`my-universe-${TODAY}.json`;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);if(m)m.textContent=`Ready ✦ ${(blob.size/1048576).toFixed(1)} MB · ${data.photos} photos`;if(data.missing&&m)m.textContent+=` · ${data.missing} photo${data.missing===1?'':'s'} could not be copied, try again online`}catch(err){console.error(err);if(m)m.textContent='Could not prepare the file. Check your connection and try again.'}b.disabled=false;return}
+if(act==='copyBk'){try{await navigator.clipboard.writeText(JSON.stringify(S));toast('Backup copied')}catch(err){toast('Copy was blocked by the browser')}return}
  if(act==='restore'){try{const v=JSON.parse($('#bkIn').value);if(!v.dreams||!v.cover)throw 0;S=v;commit();toast('Backup restored');renderEdit()}catch(err){toast('That does not look like a backup')}return}
  if(act==='reset'){if(await ask('Reset everything to your starting 2027 vision? Your changes in this browser will be lost.')){S=fresh();commit();renderEdit()}return}
 });
