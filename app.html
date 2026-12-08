@@ -2002,7 +2002,7 @@ function size(sc,sec){orb.style.transitionDuration=sec+'s, 1s, .6s';orb.style.tr
 function idle(){tm.forEach(clearTimeout);tm=[];run=false;size(1,1);orb.classList.remove('flash');halo.classList.remove('glow');stage.classList.add('idle');cue.textContent="Tap me when you're ready";sub.textContent='3 slow breaths · about 1 minute';cnt.textContent='';dots.forEach(d=>d.classList.remove('on'));go.textContent='✦ Start 3 slow breaths';go.classList.remove('ghost');how.style.opacity=.65}
 function start(){if(run)return;run=true;stage.classList.remove('idle');dots.forEach(d=>d.classList.remove('on'));go.textContent='Stop';go.classList.add('ghost');how.style.opacity=.35;let t=0;cue.textContent='Get comfy…';sub.textContent='relax your shoulders';cnt.textContent='';t+=2000;
  for(let b=0;b<3;b++){for(const [nm,secs,hint,sc] of STEPS){T(()=>{cue.textContent=nm;sub.textContent=hint;size(sc,secs);const g=nm==='Hold'&&sc>1;orb.classList.toggle('flash',g);halo.classList.toggle('glow',g)},t);for(let k=0;k<secs;k++)T(()=>cnt.textContent=secs-k,t+k*1000);t+=secs*1000}T(()=>{dots[b].classList.add('on');sparkle(6)},t-200)}
- T(()=>{run=false;size(1,1.5);cnt.textContent='';cue.textContent='Wonderful, well done.';sub.textContent=C[Math.random()*C.length|0];go.textContent='↺ Breathe again';go.classList.remove('ghost');how.style.opacity=.65;stage.classList.add('idle');flash()},t)}
+ T(()=>{run=false;size(1,1.5);cnt.textContent='';cue.textContent='Wonderful, well done.';if(window.uiSound)uiSound('done');sub.textContent=C[Math.random()*C.length|0];go.textContent='↺ Breathe again';go.classList.remove('ghost');how.style.opacity=.65;stage.classList.add('idle');flash()},t)}
 function open(){idle();ov.hidden=false;requestAnimationFrame(()=>ov.classList.add('in'))}
 function close(){idle();ov.classList.remove('in');setTimeout(()=>ov.hidden=true,350)}
 document.addEventListener('click',e=>{if(e.target.closest('[data-act="breath"]')){e.preventDefault();open()}});
@@ -2015,6 +2015,26 @@ function go(){if(!tr.offsetParent)return;st.forEach((x,i)=>x.classList.toggle('o
 go();setInterval(go,2600);
 const P=['How would she start her morning?','What would she wear today?','What would she say no to?','How would she talk to herself?','Where would she put her energy?','How would she walk into the room?'];let i=0;const pe=document.getElementById('mfcPr');
 setInterval(()=>{if(!pe.offsetParent)return;pe.classList.add('out');setTimeout(()=>{i=(i+1)%P.length;pe.textContent=P[i];pe.classList.remove('out')},700)},3400)})();
+</script>
+<script>
+/* Soft UI sounds (Web Audio, no files). Same mute as the pond (localStorage tyibh-sound=off). */
+(()=>{let A,R,M;const muted=()=>{try{return localStorage.getItem('tyibh-sound')==='off'}catch(_){return false}};
+function C(){if(!A){A=new (window.AudioContext||window.webkitAudioContext)();M=A.createGain();M.gain.value=.7;const lp=A.createBiquadFilter();lp.type='lowpass';lp.frequency.value=5200;M.connect(lp);lp.connect(A.destination);const len=A.sampleRate*3,b=A.createBuffer(2,len,A.sampleRate);for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.4)}R=A.createConvolver();R.buffer=b;const w=A.createGain();w.gain.value=.5;R.connect(w);w.connect(lp)}if(A.state==='suspended')A.resume();return A}
+function tn(f,t,o){const {a=.02,d=1.5,pk=.08,type='sine',lp=3000}=o||{};const c=C(),x=c.createOscillator(),g=c.createGain(),fl=c.createBiquadFilter();fl.type='lowpass';fl.frequency.value=lp;x.type=type;x.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(pk,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+a+d);x.connect(fl);fl.connect(g);g.connect(M);g.connect(R);x.start(t);x.stop(t+a+d+.1)}
+function nz(t,d,pk,f0,f1,q,atk){const c=C(),len=Math.ceil(c.sampleRate*d),b=c.createBuffer(1,len,c.sampleRate),x=b.getChannelData(0);for(let i=0;i<len;i++)x[i]=Math.random()*2-1;const s=c.createBufferSource();s.buffer=b;const f=c.createBiquadFilter();f.type='bandpass';f.Q.value=q;f.frequency.setValueAtTime(f0,t);f.frequency.exponentialRampToValueAtTime(f1,t+d);const g=c.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(pk,t+d*atk);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(f);f.connect(g);g.connect(M);g.connect(R);s.start(t)}
+const SND={
+ door(t){nz(t,1.6,.05,400,900,.5,.5);tn(1568,t+.7,{a:.01,d:1.8,pk:.025,lp:6000});tn(2349,t+.85,{a:.01,d:1.5,pk:.015,lp:6000})},
+ done(t){[261.63,329.63,392,493.88].forEach(f=>tn(f,t,{a:.9,d:2.6,pk:.035,lp:1200}))},
+ card(t){nz(t,.45,.18,600,2600,.8,.3);tn(1760,t+.38,{a:.01,d:.5,pk:.04,lp:5000})},
+ candle(t){nz(t,.12,.3,3000,1500,.6,.3);nz(t+.08,.6,.09,500,300,.5,.3);tn(880,t+.15,{a:.01,d:.8,pk:.025,lp:4000})},
+ night(t){[3136,2794,2349,2093,1760,1568].forEach((f,i)=>tn(f,t+i*.11,{a:.01,d:1.1,pk:.045,lp:7000}))},
+ day(t){[1568,1760,2093,2349,2794,3136].forEach((f,i)=>tn(f,t+i*.11,{a:.01,d:1.1,pk:.04,lp:7000}))}};
+window.uiSound=k=>{if(muted()||!SND[k])return;try{SND[k](C().currentTime)}catch(_){}};
+document.addEventListener('click',e=>{const d=e.target.closest&&e.target.closest('[data-act="door"]');if(d&&d.getAttribute('aria-expanded')!=='true')uiSound('door');
+ const c=e.target.closest&&e.target.closest('[data-act="tcPick"]');if(c&&!c.dataset.busy&&/^Choose one card/.test((document.getElementById('tcInfo')||{}).textContent||''))uiSound('card')},true);
+document.addEventListener('pointerdown',e=>{const c=e.target.closest&&e.target.closest('.dbcandle');if(c&&!c.closest('.dbwrap.edit'))uiSound('candle')},true);
+let wasNight=document.body.classList.contains('night');new MutationObserver(()=>{const n=document.body.classList.contains('night');if(n!==wasNight){wasNight=n;uiSound(n?'night':'day')}}).observe(document.body,{attributes:true,attributeFilter:['class']});
+})();
 </script>
 </body>
 </html>
