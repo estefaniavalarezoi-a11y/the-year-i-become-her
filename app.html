@@ -835,6 +835,43 @@ body.night .brxbox{background:linear-gradient(180deg,rgba(90,60,130,.95),rgba(60
     <div class="whyr"><p class="sm mute">Your morning ritual</p><ol><li>Press play before you check your phone.</li><li>Close your eyes and see it happening: where you are, who is with you, how it feels.</li><li>Breathe, smile, and carry that feeling into your day.</li></ol><p class="sm mute">Record once, listen every day. Re-record whenever your dream grows.</p></div>
   </div>
 </section>
+<style>
+.mfc{display:grid;grid-template-columns:1fr 1fr;gap:22px}@media(max-width:760px){.mfc{grid-template-columns:1fr}}
+.mfc>.glass{padding:26px 24px 24px;position:relative;display:flex;flex-direction:column;justify-content:space-between}
+.mfc .mk{font:600 10.5px var(--sans);letter-spacing:.18em;text-transform:uppercase;opacity:.55;text-align:center}
+.mfc h3{font-family:var(--serif);font-weight:400;font-size:32px;line-height:1.05;color:var(--head);text-align:center;margin:6px 0 4px}.mfc h3 i{font-style:italic}
+.mfc .msub{text-align:center;font-size:13px;opacity:.72;margin:0 0 16px}
+.mfcorb{border-radius:50%;background:radial-gradient(circle at 38% 32%,#fff 0,#fde8f1 22%,#f6c3d8 55%,#e7a6c6 80%,#d98fb8 100%);box-shadow:0 0 22px 7px rgba(255,200,225,.8),inset -5px -7px 14px rgba(200,110,160,.35)}
+@keyframes mfcpu{50%{box-shadow:0 0 32px 12px rgba(255,205,228,.95),inset -5px -7px 14px rgba(200,110,160,.35)}}
+.mfcsteps{position:relative;padding-left:58px}
+.mfctrack{position:absolute;left:21px;top:10px;bottom:10px;border-left:2px dashed rgba(160,110,150,.28)}
+.mfctrav{position:absolute;left:8px;top:0;width:28px;height:28px;animation:mfcpu 2.4s ease-in-out infinite;transition:top 1.1s cubic-bezier(.6,0,.3,1)}
+.mfcst{position:relative;padding:10px 0 14px;opacity:.45;transition:opacity .6s,transform .6s}.mfcst.on{opacity:1;transform:translateX(4px)}
+.mfcst .mdot{position:absolute;left:-41px;top:20px;width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 8px #fff,0 0 0 1.5px rgba(200,150,190,.5);transition:opacity .6s}.mfcst.on .mdot{opacity:0}
+.mfcst b{display:block;font-family:var(--serif);font-weight:400;font-size:23px;color:var(--head)}.mfcst span{font-size:13px;line-height:1.4}
+.mfc .mfoot{text-align:center;font-family:var(--serif);font-style:italic;font-size:17px;color:var(--head);margin:10px 0 0}
+.mfcmir{position:relative;width:210px;height:262px;margin:22px auto 20px;border-radius:105px 105px 22px 22px;border:3px solid rgba(255,255,255,.9);background:linear-gradient(180deg,rgba(255,255,255,.6),rgba(230,220,250,.45));box-shadow:0 0 0 6px rgba(246,195,216,.35),0 12px 30px rgba(160,110,170,.2);overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:40px 22px 26px}
+body.night .mfcmir{background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(160,140,220,.15));border-color:rgba(255,255,255,.5)}
+.mfcmir .mfcorb{width:58px;height:58px;flex:none;animation:mfcpu 4s ease-in-out infinite,mfcfl 6s ease-in-out infinite}@keyframes mfcfl{50%{translate:0 -8px}}
+.mfcmir::after{content:"";position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.7) 50%,transparent 58%);animation:mfcsh 4.5s ease-in-out infinite;pointer-events:none}@keyframes mfcsh{0%,55%{transform:translateX(-60%)}100%{transform:translateX(60%)}}
+.mfcmir .msp{position:absolute;color:#f2c14e;font-size:12px;animation:mfctw 2.6s ease-in-out infinite}@keyframes mfctw{50%{opacity:.2;transform:scale(.6)}}
+.mfcmt{position:relative;z-index:2;text-align:center}.mfcmt .mask{font-size:12.5px;opacity:.65;margin:0 0 4px}
+.mfcpr{min-height:56px;font-family:var(--serif);font-style:italic;font-size:22px;line-height:1.15;color:var(--head);transition:opacity .7s,transform .7s}.mfcpr.out{opacity:0;transform:translateY(8px)}
+</style>
+<section class="band wrap" id="m101"><div class="mfc">
+ <div class="glass"><div><div class="mk">Manifestation 101</div><h3>How manifestation <i>works</i></h3><p class="msub">Four gentle steps. Follow the orb.</p>
+  <div class="mfcsteps" id="mfcSteps"><div class="mfctrack"></div><div class="mfctrav mfcorb" id="mfcTrav"></div>
+   <div class="mfcst"><i class="mdot"></i><b>Clarity</b><span>Know exactly what you want, and why it matters to you.</span></div>
+   <div class="mfcst"><i class="mdot"></i><b>Believe</b><span>Feel it as if it’s already yours. Let your body feel the joy.</span></div>
+   <div class="mfcst"><i class="mdot"></i><b>Act</b><span>Take one small aligned step today. The universe meets you in motion.</span></div>
+   <div class="mfcst"><i class="mdot"></i><b>Let go</b><span>Trust the timing. Release the how, and stay open to signs.</span></div></div></div>
+  <p class="mfoot">What you focus on, grows.</p></div>
+ <div class="glass"><div><div class="mk">Become her</div><h3>Act <i>as if</i></h3>
+  <div class="mfcmir"><span class="msp" style="left:28px;top:44px">✦</span><span class="msp" style="right:30px;top:70px;animation-delay:.9s">✧</span><span class="msp" style="left:40px;bottom:40px;animation-delay:1.6s">✦</span>
+   <div class="mfcmt"><p class="mask">Ask yourself</p><div class="mfcpr" id="mfcPr">How would she start her morning?</div></div><div class="mfcorb"></div></div>
+  <p class="msub" style="margin:0 0 10px">Your future self already lives this life.<br>Borrow her choices today.</p></div>
+  <p class="mfoot">Don’t wait to become her. Act as her, today.</p></div>
+</div></section>
 <section class="band wrap" id="ritual">
   <div class="head"><h2>The 3 · 6 · 9 ritual</h2><p>Write your intention 3 times in the morning, 6 in the afternoon and 9 at night. Do it whenever you want.</p></div>
   <div class="r369 glass">
@@ -1971,6 +2008,13 @@ function close(){idle();ov.classList.remove('in');setTimeout(()=>ov.hidden=true,
 document.addEventListener('click',e=>{if(e.target.closest('[data-act="breath"]')){e.preventDefault();open()}});
 q('brxX').onclick=close;ov.addEventListener('click',e=>{if(e.target===ov)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden)close()});
 go.onclick=()=>run?idle():start();stage.onclick=()=>{flash();if(!run)start()};})();
+</script>
+<script>
+(()=>{const st=[...document.querySelectorAll('.mfcst')],tr=document.getElementById('mfcTrav');if(!tr)return;let k=0;
+function go(){if(!tr.offsetParent)return;st.forEach((x,i)=>x.classList.toggle('on',i===k));tr.style.top=(st[k].offsetTop+12)+'px';k=(k+1)%st.length}
+go();setInterval(go,2600);
+const P=['How would she start her morning?','What would she wear today?','What would she say no to?','How would she talk to herself?','Where would she put her energy?','How would she walk into the room?'];let i=0;const pe=document.getElementById('mfcPr');
+setInterval(()=>{if(!pe.offsetParent)return;pe.classList.add('out');setTimeout(()=>{i=(i+1)%P.length;pe.textContent=P[i];pe.classList.remove('out')},700)},3400)})();
 </script>
 </body>
 </html>
