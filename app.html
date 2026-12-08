@@ -868,6 +868,10 @@ body.night .hxbar{background:rgba(255,255,255,.12)}
 .hxd.today:not(.on){width:32px;height:32px;border:2px solid #e88fb6;box-shadow:0 0 0 5px rgba(232,143,182,.14)}
 body.night .hxd{border-color:rgba(246,169,200,.55)}body.night .hxd.today:not(.on){border-color:#ffc2da;box-shadow:0 0 0 5px rgba(255,194,218,.12)}
 .hxd.fut{opacity:.4}
+.hxed{grid-column:1;padding-right:8px!important;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:2px 0 16px;position:relative;z-index:1}
+.hxed input{flex:1 1 180px;min-width:0}.hxed select{width:auto}
+.hxdel{font-size:13px;text-decoration:underline;color:#b04a6a;margin-left:auto;min-height:32px}
+@media(max-width:700px){.hxed{grid-column:1/-1;padding-right:0!important}.hxed input{flex-basis:100%}}
 .hxcal{grid-column:1/-1;padding:4px 0 14px;position:relative;z-index:1}
 @media(max-width:700px){
  .hxtop{gap:10px}.hxsum{order:3;width:100%}
@@ -1420,7 +1424,7 @@ function oldYearUnused(){const y=new Date().getFullYear(),start=new Date(y,0,1),
  let h='<span></span>'.repeat(off);for(let i=0;i<days;i++){const d=new Date(y,0,1+i),k=ymd(d),n=cnt[k]||0;h+=`<button data-act="yday" data-d="${k}" data-l="${n?Math.min(3,Math.ceil(n/2)):0}" class="${k===TODAY?'td':''}" aria-label="${k}: ${n}"></button>`}$('#yearGrid').innerHTML=h;const g=$('#yearGrid'),td=g.querySelector('.td');if(td)g.scrollLeft=td.offsetLeft-g.clientWidth+40}
 function dayLine(k){const a=S.hist.filter(h=>h.date===k).map(h=>h.t),hb=habitChecks().filter(c=>c.d===k).map(c=>c.h),w=S.wins.filter(x=>x.date===k).map(x=>x.t);const all=[...a,...hb,...w];return `<b>${esc(parse(k).toDateString())}</b> · ${all.length?esc(all.join(' · ')):'<span class="mute">Nothing logged this day.</span>'}`}
 /* ---------- habits ---------- */
-let openCal='';
+let openCal='',openHabEd='';
 let habWeek=0;
 function renderHabits(){
  const MIN=weekStart(new Date(2026,11,1)),MAX=weekStart(new Date(2028,11,31));
@@ -1434,9 +1438,10 @@ function renderHabits(){
   let cal='';if(openCal===h.id){const n=new Date(),first=new Date(n.getFullYear(),n.getMonth(),1),len=new Date(n.getFullYear(),n.getMonth()+1,0).getDate(),off=(first.getDay()+6)%7;
    cal=`<div class="hxcal"><div class="month" aria-label="${esc(h.name)} this month">${['M','T','W','T','F','S','S'].map(x=>`<b>${x}</b>`).join('')}${'<span></span>'.repeat(off)}${[...Array(len)].map((_,i)=>{const k=ymd(new Date(n.getFullYear(),n.getMonth(),i+1));return `<button class="${log[k]?'on':''}" data-act="hday" data-id="${h.id}" data-d="${k}" aria-pressed="${!!log[k]}">${i+1}</button>`}).join('')}</div></div>`}
   const pc=Math.min(100,Math.round(cnt/h.f*100));
-  const info=`<div class="hxinfo${F}"><div class="hxnm">${esc(h.name)}${hs?`<span class="hstar" title="${hs} days in a row">★ ${hs}</span>`:''}${cnt>=h.f?'<span class="hxmet">Goal met</span>':''}</div><div class="hxmeta">${h.f===7?'Every day':h.f+'× a week'} · ${cnt}/${h.f}<span class="hxbar"><i style="width:${pc}%"></i></span><button class="hxcalbtn" data-act="cal" data-id="${h.id}">${openCal===h.id?'Hide':'Calendar'}</button></div></div>`;
+  const info=`<div class="hxinfo${F}"><div class="hxnm">${esc(h.name)}${hs?`<span class="hstar" title="${hs} days in a row">★ ${hs}</span>`:''}${cnt>=h.f?'<span class="hxmet">Goal met</span>':''}</div><div class="hxmeta">${h.f===7?'Every day':h.f+'× a week'} · ${cnt}/${h.f}<span class="hxbar"><i style="width:${pc}%"></i></span><button class="hxcalbtn" data-act="cal" data-id="${h.id}">${openCal===h.id?'Hide':'Calendar'}</button><button class="hxcalbtn" data-act="habEd" data-id="${h.id}">${openHabEd===h.id?'Close':'Edit'}</button></div></div>`;
+  const ed=openHabEd===h.id?`<div class="hxed"><input type="text" id="hxEdN" value="${esc(h.name)}" aria-label="Habit name" maxlength="60"><select id="hxEdF" aria-label="How often">${[7,6,5,4,3,2,1].map(n=>`<option value="${n}" ${n===h.f?'selected':''}>${n===7?'Every day':n+'× a week'}</option>`).join('')}</select><button class="btn sm dark" data-act="habEdSave" data-id="${h.id}">Save</button><button class="hxdel" data-act="habEdDel" data-id="${h.id}">Delete habit</button></div>`:'';
   const cells=ks.map((k,i)=>`<div class="hxcell${F}"><button class="hxd ${log[k]?'on':''} ${k===TODAY?'today':''} ${k>TODAY?'fut':''}" data-act="hday" data-id="${h.id}" data-d="${k}" aria-pressed="${!!log[k]}" aria-label="${esc(h.name)} ${days[i].toDateString()}"></button></div>`).join('');
-  return info+cells+cal});
+  return info+cells+ed+cal});
  const head='<div class="hxcorner"></div>'+days.map((d,i)=>`<div class="hxdh ${i===ti?'t':''}">${'MTWTFSS'[i]}<small>${d.getDate()}</small></div>`).join('');
  const R=2*Math.PI*18,pr=goal?tot/goal:0;
  $('#hxTop').innerHTML=`<div class="hxweek"><button class="ib" data-act="habWk" data-d="-1" aria-label="Previous week" ${ws<=MIN?'disabled':''}>‹</button><b>${range}</b><button class="ib" data-act="habWk" data-d="1" aria-label="Next week" ${ws>=MAX?'disabled':''}>›</button>${habWeek?'<button class="hxnow" data-act="habWk" data-d="0">This week</button>':''}</div>${S.habits.length?`<div class="hxsum"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" class="hxr0"/><circle cx="22" cy="22" r="18" class="hxr1" stroke-dasharray="${R.toFixed(1)}" stroke-dashoffset="${(R*(1-pr)).toFixed(1)}" transform="rotate(-90 22 22)"/></svg><span><b>${tot} of ${goal}</b> check-ins ${habWeek?'that week':'this week'}<small>Every star counts ✦</small></span></div>`:''}<button class="btn sm" data-act="habHist">History</button>`;
@@ -1716,9 +1721,12 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  if(act==='delDream'){const d=S.dreams.find(x=>x.id===id);if(await ask(`Delete "${d.title}"? Its stars stay in your constellation.`)){S.dreams=S.dreams.filter(x=>x.id!==id);S.today.items=S.today.items.filter(x=>x.dream!==id||x.done);save();renderEdit()}return}
  if(act==='mvArea'||act==='mvHab'){const arr=act==='mvArea'?S.areas:S.habits,i=+b.dataset.i,j=i+ +b.dataset.d;if(j<0||j>=arr.length)return;[arr[i],arr[j]]=[arr[j],arr[i]];save();renderEdit();return}
  if(act==='hideArea'){const a=S.areas[+b.dataset.i];a.hidden=!a.hidden;save();renderEdit();return}
- if(act==='delHab'){const h=S.habits[+b.dataset.i];if(await ask(`Delete the habit "${h.name}" and its calendar?`)){S.habits.splice(+b.dataset.i,1);delete S.hlog[h.id];save();renderEdit()}return}
+ if(act==='delHab'){const h=S.habits[+b.dataset.i];if(await ask(`Delete "${h.name}"? Your past check-ins stay safe in your history.`)){S.habits.splice(+b.dataset.i,1);(S.habArch=S.habArch||[]).push({...h,del:TODAY});save();renderEdit()}return}
  if(act==='hday'){const l=S.hlog[id]=S.hlog[id]||{},k=b.dataset.d;if(l[k])delete l[k];else l[k]=true;return commit()}
  if(act==='cal'){openCal=openCal===id?'':id;renderHabits();return}
+ if(act==='habEd'){openHabEd=openHabEd===id?'':id;renderHabits();if(openHabEd){const i=$('#hxEdN');i&&i.focus()}return}
+ if(act==='habEdSave'){const h=S.habits.find(x=>x.id===id);if(!h)return;const n=($('#hxEdN').value||'').trim();if(!n){toast('Give your habit a name');return}h.name=n;h.f=+$('#hxEdF').value||7;openHabEd='';toast('Habit updated');return commit()}
+ if(act==='habEdDel'){const i=S.habits.findIndex(x=>x.id===id);if(i<0)return;const h=S.habits[i];if(await ask(`Delete "${h.name}"? Your past check-ins stay safe in your history.`)){S.habits.splice(i,1);(S.habArch=S.habArch||[]).push({...h,del:TODAY});openHabEd='';if(openCal===id)openCal='';toast('Habit deleted');commit()}return}
  if(act==='habWk'){const d=+b.dataset.d;habWeek=d?habWeek+d:0;renderHabits();return}
  if(act==='favAff'){const q=b.dataset.q;S.favAff=S.favAff.includes(q)?S.favAff.filter(x=>x!==q):S.favAff.concat(q);return commit()}
  if(act==='unfav'){S.favAff.splice(+b.dataset.i,1);save();renderEdit();return}
