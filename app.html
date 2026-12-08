@@ -606,6 +606,51 @@ body.night .dbwrap{background:radial-gradient(ellipse at 82% 6%,rgba(255,255,255
 .dbsel{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}.dbsel:empty{display:none}.dbsel textarea,.dbsel input[type=text]{width:100%;min-height:44px;border-radius:14px}
 .dblink{border:0;background:none;color:var(--head);text-decoration:underline;font-size:12px;padding:0 4px}
 @media (prefers-reduced-motion:reduce){.dbsk *{animation:none!important}}
+
+/* door + breathe row */
+#door{display:grid;grid-template-columns:1.35fr 1fr;gap:18px}
+#door .doorcard{grid-template-columns:150px minmax(0,1fr);gap:20px;padding:22px 26px}
+#door .doorbtn{height:170px;transform:scale(.72);transform-origin:center}
+#door .dtext .dinv,#door .dtext .dinv2{font-size:clamp(24px,2.6vw,32px)}
+#door .dmsg{font-size:clamp(24px,2.8vw,32px);margin:6px 0 16px}
+#door .dfoc{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:0 0 14px;font-size:15px;line-height:1.35}#door .dfoc span{margin:0}
+.brxcard{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px 18px;border-radius:26px;cursor:pointer;border:0;font:inherit;color:inherit;
+ background:radial-gradient(circle at 50% 38%,rgba(255,228,240,.9),rgba(255,228,240,0) 55%),linear-gradient(160deg,rgba(214,228,246,.75),rgba(232,214,244,.7) 55%,rgba(250,214,230,.75))!important}
+body.night .brxcard{background:radial-gradient(circle at 50% 38%,rgba(255,200,230,.35),rgba(255,228,240,0) 55%),linear-gradient(160deg,rgba(80,110,190,.55),rgba(110,90,180,.5) 55%,rgba(170,110,170,.45))!important}
+.brxmini{width:92px;height:92px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#fff 0,#fde8f1 22%,#f6c3d8 55%,#e7a6c6 80%,#d98fb8 100%);box-shadow:0 0 24px 8px rgba(255,200,225,.8),inset -6px -9px 18px rgba(200,110,160,.35);animation:brxmp 4s ease-in-out infinite}
+@keyframes brxmp{50%{box-shadow:0 0 34px 13px rgba(255,205,228,.95),inset -6px -9px 18px rgba(200,110,160,.35);transform:scale(1.05)}}
+.brxcard h3{font-family:var(--serif);font-weight:400;font-size:26px;color:var(--head);margin-top:16px;line-height:1.1}
+.brxcard .brxp{margin-top:10px;font:600 12.5px var(--sans);padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.6);color:var(--ink)}
+body.night .brxcard .brxp{background:rgba(255,255,255,.15);color:#f6e9f4}
+@media(max-width:640px){#door{grid-template-columns:1fr 1fr;gap:12px}#door .doorcard{grid-template-columns:1fr;padding:16px 10px;text-align:center}#door .doorbtn{height:120px;transform:scale(.5)}#door .dtext .dinv,#door .dtext .dinv2{font-size:21px;margin-left:0}#door .dtext .sm{font-size:11px}.brxmini{width:70px;height:70px}.brxcard h3{font-size:21px}
+ #door:has(.doorcard.open){grid-template-columns:1fr}#door .doorcard.open .dmsg{font-size:24px;line-height:1.15;margin:6px 4px 16px}#door .doorcard.open .dfoc{align-items:center;text-align:center}#door .doorcard.open .dtext .sm{font-size:12.5px}
+ #door:has(.doorcard.open) .brxcard{flex-direction:row;gap:14px;padding:14px 18px;justify-content:flex-start;text-align:left}#door:has(.doorcard.open) .brxmini{width:54px;height:54px;flex:none}#door:has(.doorcard.open) .brxcard h3{margin:0;font-size:20px}#door:has(.doorcard.open) .brxcard h3 br{display:none}#door:has(.doorcard.open) .brxcard .brxp{margin:0 0 0 auto;white-space:nowrap}}
+/* breathe overlay */
+.brxov{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:20px;background:rgba(90,60,110,.28);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;transition:opacity .35s}
+.brxov[hidden]{display:none}.brxov.in{opacity:1}
+.brxbox{position:relative;width:min(420px,100%);max-height:calc(100vh - 40px);overflow:hidden;padding:50px 26px 30px;text-align:center;border-radius:210px 210px 34px 34px;color:var(--ink);
+ background:linear-gradient(180deg,rgba(255,250,253,.92),rgba(246,236,250,.88));border:1px solid rgba(255,255,255,.8);box-shadow:0 30px 80px -30px rgba(120,60,120,.45)}
+body.night .brxbox{background:linear-gradient(180deg,rgba(90,60,130,.95),rgba(60,45,100,.95));border-color:rgba(255,255,255,.18);color:#f6e9f4}
+.brxx{position:fixed;top:18px;right:20px;z-index:2;border:0;background:rgba(255,255,255,.7);width:40px;height:40px;border-radius:50%;font-size:16px;cursor:pointer;color:inherit}body.night .brxx{background:rgba(255,255,255,.15)}
+.brxstage{position:relative;height:250px;display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.brxhalo{position:absolute;width:330px;height:330px;border-radius:50%;pointer-events:none;opacity:.85;background:radial-gradient(circle closest-side,rgba(255,222,238,.95),rgba(248,190,222,.55) 45%,rgba(220,200,250,0) 100%);transition:transform 1s ease,opacity 1s ease,scale .6s ease}
+.brxhalo.glow{opacity:1;scale:1.18}
+.brxorb{position:relative;width:146px;height:146px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#fff 0,#fde8f1 22%,#f6c3d8 55%,#e7a6c6 80%,#d98fb8 100%);box-shadow:0 0 26px 6px rgba(255,200,225,.7),inset -10px -14px 30px rgba(200,110,160,.35);transition:transform 4s cubic-bezier(.45,0,.55,1),box-shadow 1s ease,filter .6s}
+.brxorb::after{content:"";position:absolute;inset:14% 22% 58% 26%;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.9),rgba(255,255,255,0) 70%);filter:blur(3px)}
+.brxstage.idle .brxorb{animation:brxfl 6s ease-in-out infinite,brxpu 4s ease-in-out infinite}.brxstage.idle .brxhalo{animation:brxhp 4s ease-in-out infinite}
+@keyframes brxfl{50%{translate:0 -6px}}@keyframes brxpu{50%{box-shadow:0 0 34px 10px rgba(255,205,228,.9),inset -10px -14px 30px rgba(200,110,160,.35)}}@keyframes brxhp{50%{opacity:1;scale:1.08}}
+.brxorb.flash{filter:brightness(1.18) saturate(1.1);box-shadow:0 0 40px 12px rgba(255,220,236,1),inset -10px -14px 30px rgba(200,110,160,.3)}
+.brxspark{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff6c9;box-shadow:0 0 10px 3px #ffe9a8;pointer-events:none;animation:brxsp 1.1s ease-out forwards}@keyframes brxsp{to{transform:translate(var(--x),var(--y)) scale(.2);opacity:0}}
+.brxring{position:absolute;width:146px;height:146px;border-radius:50%;border:1.5px solid rgba(255,255,255,.8);opacity:0;pointer-events:none}.brxring.go{animation:brxrg 1.4s ease-out}@keyframes brxrg{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(1.9)}}
+.brxbox h2{font-family:var(--serif);font-weight:400;font-size:32px;line-height:1.1;margin-top:4px;color:inherit}
+.brxcue{font-family:var(--serif);font-style:italic;font-size:28px;min-height:38px;margin-top:6px}
+.brxsub{font-size:13.5px;opacity:.75;min-height:20px;margin-top:4px}.brxcount{font-family:var(--serif);font-size:20px;opacity:.6;min-height:24px}
+.brxdots{display:flex;gap:10px;justify-content:center;margin:14px 0 4px}.brxdots i{width:9px;height:9px;border-radius:50%;background:rgba(160,90,140,.22);transition:background .5s,box-shadow .5s}body.night .brxdots i{background:rgba(255,255,255,.22)}
+.brxdots i.on,body.night .brxdots i.on{background:#f7c948;box-shadow:0 0 10px 2px rgba(247,201,72,.7)}body.night .brxdots i.on{background:#ffd75e;box-shadow:0 0 12px 4px rgba(255,215,94,.85),0 0 24px 6px rgba(255,215,94,.4)}
+.brxgo{margin-top:16px;border:0;cursor:pointer;font:600 14px var(--sans);padding:12px 22px;border-radius:999px;color:#fff;background:linear-gradient(110deg,#e79bbf,#c9a6f2);box-shadow:0 8px 24px -8px rgba(200,110,170,.6)}
+.brxgo.ghost{background:rgba(255,255,255,.55);color:var(--ink);box-shadow:none}body.night .brxgo.ghost{background:rgba(255,255,255,.15);color:#f6e9f4}
+.brxhow{font-size:12.5px;opacity:.65;margin-top:12px;line-height:1.5}
+@media(max-height:700px){.brxstage{height:200px}.brxorb,.brxring{width:120px;height:120px}.brxhalo{width:260px;height:260px}.brxbox{padding-top:36px}}
 </style>
 <script>if(!localStorage.getItem("tyibh-uid"))location.replace("/");</script><script type="module" src="/src/sync.js"></script></head>
 <body>
@@ -644,7 +689,9 @@ body.night .dbwrap{background:radial-gradient(ellipse at 82% 6%,rgba(255,255,255
    <span class="dframe"><span class="dlight"><i>✦</i><i>✦</i><i>✧</i></span><span class="dleaf"><b></b><b></b><em></em></span></span><span class="dfloor"></span>
   </button>
   <div class="dtext" id="doorText"></div>
-</div></section>
+</div>
+  <button class="brxcard glass" data-act="breath" aria-label="Breathe with the orb"><span class="brxmini"></span><h3>Breathe with <br>the orb</h3><span class="brxp">✦ 3 slow breaths</span></button>
+</section>
 <section class="band wrap" id="today">
   <div class="today glass">
     <div class="top">
@@ -1303,7 +1350,7 @@ function dayIdx(){return Math.floor(parse(TODAY).getTime()/864e5)}
 let doorOpen=false;
 function renderDoor(){const open=doorOpen,c=$('#doorCard');if(!c)return;c.classList.toggle('open',open);c.querySelector('.doorbtn').setAttribute('aria-expanded',open);
  const ds=S.dreams.filter(d=>d.title),d=ds.length?ds[dayIdx()%ds.length]:null,a=d&&d.acts&&d.acts.length?d.acts[dayIdx()%d.acts.length]:null,n=Object.keys(S.doors).filter(k=>k.startsWith(TODAY.slice(0,7))).length;
- $('#doorText').innerHTML=open?`<p class="sm mute">The door of the day · ${parse(TODAY).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})}</p><p class="dmsg">${esc(MAGIC[dayIdx()%MAGIC.length])}</p>${d?`<p class="dfoc"><span>✦ Today's dream</span> ${esc(d.title)}</p>`:''}${a?`<p class="dfoc"><span>✦ One magic step</span> ${esc(a.t||a)}</p>`:''}<p class="sm mute" style="margin-top:10px">${n} ${n===1?'door':'doors'} opened this month · a new one opens tomorrow</p>`
+ $('#doorText').innerHTML=open?`<p class="sm mute">The door of the day · ${parse(TODAY).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})}</p><p class="dmsg">${esc(MAGIC[dayIdx()%MAGIC.length].replace(/[.]\s*$/,''))}</p>${d?`<p class="dfoc"><span>✦ Today's dream</span> ${esc(d.title)}</p>`:''}${a?`<p class="dfoc"><span>✦ One magic step</span> ${esc(a.t||a)}</p>`:''}<p class="sm mute" style="margin-top:10px">${n} ${n===1?'door':'doors'} opened this month · a new one opens tomorrow</p>`
  :`<p class="dinv">invite magic</p><p class="dinv2">into your life</p><p class="sm mute" style="margin-top:12px">Tap the door to see what today brings ✦</p>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act="door"]');if(!b)return;doorOpen=!doorOpen;if(doorOpen&&!S.doors[TODAY]){S.doors[TODAY]=1;save()}renderDoor();if(doorOpen&&typeof starfall==='function')setTimeout(starfall,500)});
 /* ---- habit history ---- */
@@ -1881,5 +1928,28 @@ if(!RM)requestAnimationFrame(loop);
 }
 </script>
 <script>document.addEventListener('pointerdown',e=>{const c=e.target.closest&&e.target.closest('.dbcandle');if(!c||c.closest('.dbwrap.edit'))return;c.classList.remove('flare');void c.getBoundingClientRect();c.classList.add('flare');clearTimeout(c._ft);c._ft=setTimeout(()=>c.classList.remove('flare'),1100)});</script>
+<div class="brxov" id="brxOv" hidden role="dialog" aria-modal="true" aria-label="Breathe with the orb"><button class="brxx" id="brxX" aria-label="Close">✕</button><div class="brxbox">
+ <div class="brxstage idle" id="brxStage"><div class="brxhalo" id="brxHalo"></div><div class="brxring" id="brxRing"></div><div class="brxorb" id="brxOrb"></div></div>
+ <h2>Breathe with the orb</h2><div class="brxcue" id="brxCue">Tap me when you're ready</div><div class="brxsub" id="brxSub">3 slow breaths · about 1 minute</div><div class="brxcount" id="brxCount"></div>
+ <div class="brxdots" id="brxDots"><i></i><i></i><i></i></div><button class="brxgo" id="brxGo">✦ Start 3 slow breaths</button>
+ <p class="brxhow" id="brxHow">Box breathing: in 4 · hold 4 · out 4 · hold 4.<br>Slow, even breaths calm your body and bring you back to now.</p></div></div>
+<script>
+(()=>{const q=s=>document.getElementById(s),ov=q('brxOv'),orb=q('brxOrb'),halo=q('brxHalo'),stage=q('brxStage'),cue=q('brxCue'),sub=q('brxSub'),cnt=q('brxCount'),go=q('brxGo'),how=q('brxHow'),dots=[...q('brxDots').children];
+const STEPS=[['Breathe in',4,'through your nose, slowly',1.45],['Hold',4,'feel it light you up',1.45],['Breathe out',4,'slowly, let it all go',.85],['Hold',4,'rest in the stillness',.85]];
+const C=['Remember to stay in the present','This moment is all you need','You are safe right now','The present is where life happens','All you have is now, and it is enough','You are exactly where you need to be','Peace is found in this moment'];
+let run=false,tm=[];const T=(f,ms)=>tm.push(setTimeout(f,ms));
+function sparkle(n){for(let i=0;i<n;i++){const s=document.createElement('span');s.className='brxspark';const a=Math.random()*Math.PI*2,d=80+Math.random()*60;s.style.setProperty('--x',Math.cos(a)*d+'px');s.style.setProperty('--y',Math.sin(a)*d+'px');stage.appendChild(s);setTimeout(()=>s.remove(),1200)}}
+function flash(){orb.classList.add('flash');halo.classList.add('glow');const r=q('brxRing');r.classList.remove('go');void r.offsetWidth;r.classList.add('go');sparkle(10);setTimeout(()=>{orb.classList.remove('flash');halo.classList.remove('glow')},700);if(navigator.vibrate)navigator.vibrate(15)}
+function size(sc,sec){orb.style.transitionDuration=sec+'s, 1s, .6s';orb.style.transform='scale('+sc+')';halo.style.transition='transform '+sec+'s cubic-bezier(.45,0,.55,1),opacity 1s,scale .6s';halo.style.transform='scale('+sc+')'}
+function idle(){tm.forEach(clearTimeout);tm=[];run=false;size(1,1);orb.classList.remove('flash');halo.classList.remove('glow');stage.classList.add('idle');cue.textContent="Tap me when you're ready";sub.textContent='3 slow breaths · about 1 minute';cnt.textContent='';dots.forEach(d=>d.classList.remove('on'));go.textContent='✦ Start 3 slow breaths';go.classList.remove('ghost');how.style.opacity=.65}
+function start(){if(run)return;run=true;stage.classList.remove('idle');dots.forEach(d=>d.classList.remove('on'));go.textContent='Stop';go.classList.add('ghost');how.style.opacity=.35;let t=0;cue.textContent='Get comfy…';sub.textContent='relax your shoulders';cnt.textContent='';t+=2000;
+ for(let b=0;b<3;b++){for(const [nm,secs,hint,sc] of STEPS){T(()=>{cue.textContent=nm;sub.textContent=hint;size(sc,secs);const g=nm==='Hold'&&sc>1;orb.classList.toggle('flash',g);halo.classList.toggle('glow',g)},t);for(let k=0;k<secs;k++)T(()=>cnt.textContent=secs-k,t+k*1000);t+=secs*1000}T(()=>{dots[b].classList.add('on');sparkle(6)},t-200)}
+ T(()=>{run=false;size(1,1.5);cnt.textContent='';cue.textContent='Wonderful, well done.';sub.textContent=C[Math.random()*C.length|0];go.textContent='↺ Breathe again';go.classList.remove('ghost');how.style.opacity=.65;stage.classList.add('idle');flash()},t)}
+function open(){idle();ov.hidden=false;requestAnimationFrame(()=>ov.classList.add('in'))}
+function close(){idle();ov.classList.remove('in');setTimeout(()=>ov.hidden=true,350)}
+document.addEventListener('click',e=>{if(e.target.closest('[data-act="breath"]')){e.preventDefault();open()}});
+q('brxX').onclick=close;ov.addEventListener('click',e=>{if(e.target===ov)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden)close()});
+go.onclick=()=>run?idle():start();stage.onclick=()=>{flash();if(!run)start()};})();
+</script>
 </body>
 </html>
