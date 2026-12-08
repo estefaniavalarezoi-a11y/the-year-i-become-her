@@ -31,8 +31,6 @@ def scrub(s):
         ("if(S.cover.name===undefined)S.cover.name='Estefi';", "if(S.cover.name===undefined)S.cover.name='';"),
         ("g7.title==='Paris with Daniel'", "g7.title==='\\u0000'"),
         ("g14.title==='Spain with Daniel'", "g14.title==='\\u0000'"),
-        ("love:'Daniel laughs at something I said,", "love:'the person I love laughs at something I said,"),
-        ("love:'Daniel se ríe de algo que dije,", "love:'la persona que amo se ríe de algo que dije,"),
         ('<b id="meName">Estefi</b>', '<b id="meName"></b>'),
         ("Si la Estefi de antes me viera,", "Si mi yo de antes me viera,"),
         ('data-act="reset" style="justify-self:start">Reset to my starting vision</button>', 'data-act="reset" style="justify-self:start">Start over with an empty universe</button>'),
