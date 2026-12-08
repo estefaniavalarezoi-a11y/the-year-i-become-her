@@ -838,7 +838,7 @@ body.night .brxbox{background:linear-gradient(180deg,rgba(90,60,130,.95),rgba(60
       </div>
       <div class="vrec"><div class="vrtop"><button class="btn dark" data-act="rec" id="recBtn">🎙 Record my voice</button><span class="vrt" id="recT" hidden><i></i><b id="recClock">0:00</b> recording… tap again to finish</span></div>
        <p class="sm mute" id="audInfo">No recording yet. Read your story out loud and record it in your own voice.</p>
-       <div class="vrlinks"><button class="lnk" data-act="delAud" id="delAudBtn" hidden>Delete recording</button><label class="lnk">or upload an audio file<input type="file" accept="audio/*" id="mp3In" hidden></label></div></div><audio id="aud" preload="metadata"></audio>
+       <div class="vrlinks"><button class="lnk" data-act="delAud" id="delAudBtn" hidden>Delete recording</button><label class="lnk">or upload an audio file<input type="file" accept="audio/*" id="mp3In" hidden></label></div></div><audio id="aud" preload="auto" playsinline></audio>
     </div>
   </div>
   <div class="whyv glass">
@@ -1215,10 +1215,28 @@ function renderMind(){
 let lang='en',cur=null;
 const SC={en:{career:'the glass doors of a bright office open as I walk in, my name already known',money:'I check my account over a slow breakfast and smile, because the number is exactly what I asked for',wellness:'my body feels strong and light as I stretch in the morning sun',love:'Daniel laughs at something I said, and my family fills the table with noise and warmth',travel:'the air smells different here, new streets unfolding in front of me',home:'I close the door of a home that feels exactly like us',mindset:'I catch my reflection and recognise her: calm, certain, unhurried',creativity:'I press publish and messages start arriving from people who felt every word',spirituality:'the church is quiet and golden, and I feel held'},
  es:{career:'las puertas de cristal de una oficina luminosa se abren cuando entro, y ya saben mi nombre',money:'reviso mi cuenta durante un desayuno lento y sonrío, porque el número es exactamente el que pedí',wellness:'mi cuerpo se siente fuerte y ligero mientras me estiro bajo el sol de la mañana',love:'Daniel se ríe de algo que dije, y mi familia llena la mesa de ruido y calidez',travel:'el aire huele distinto aquí, calles nuevas se abren frente a mí',home:'cierro la puerta de un hogar que se siente exactamente como nosotros',mindset:'me veo en el espejo y la reconozco: tranquila, segura, sin prisa',creativity:'pulso publicar y empiezan a llegar mensajes de personas que sintieron cada palabra',spirituality:'la iglesia está en silencio y dorada, y me siento sostenida'}};
+let genN=0;
 function writeStory(d,l,extra){
- const g=d.goals.map(x=>x.toLowerCase()).join(l==='en'?', ':', ');
- if(l==='es')return `Cierra los ojos. Respira despacio, una vez, y otra.\n\nEs una mañana de 2027 y la luz entra suave por la ventana. No tengo prisa. ${cap(SC.es[d.area])}.\n\nRecuerdo cuando "${d.title}" era solo una foto en mi vision board. Hoy es simplemente mi vida. ${d.desc}\n\nPienso en todo lo que hice para llegar aquí: ${g}. Cada pequeño paso contó. Cada estrella que encendí en mi constelación me trajo hasta este momento.\n\n${extra?extra+'\n\n':''}Siento el calor en el pecho, esa calma de quien sabe que lo logró. Me doy permiso para disfrutarlo. Digo en voz baja: gracias.\n\nYo siempre gano. Las puertas se abren para mí. Y esto es solo el comienzo.\n\nCuando estés lista, respira hondo y abre los ojos, llevando contigo esta sensación.`;
- return `Close your eyes. Breathe in slowly, once, and again.\n\nIt is a morning in 2027 and the light comes in soft through the window. I am in no hurry. ${cap(SC.en[d.area])}.\n\nI remember when "${d.title}" was only a picture on my vision board. Now it is simply my life. ${d.desc}\n\nI think about everything I did to get here: ${g}. Every small step counted. Every star I lit in my constellation brought me to this exact moment.\n\n${extra?extra+'\n\n':''}I feel the warmth in my chest, the calm of someone who knows she did it. I let myself enjoy it. I whisper: thank you.\n\nI always win. Doors open for me that I never thought possible. And this is only the beginning.\n\nWhen you are ready, take a deep breath and open your eyes, carrying this feeling with you.`;
+ const n=genN++,pick=a=>a[(n+Math.floor(hash(d.id)*997))%a.length],es=l==='es';
+ const goals=(d.goals||[]).map(x=>x.trim().replace(/\.$/,'')).filter(Boolean).map(x=>x.charAt(0).toLowerCase()+x.slice(1));
+ const list=goals.length<2?goals.join(''):goals.slice(0,-1).join(', ')+(es?' y ':' and ')+goals[goals.length-1];
+ const scene=(SC[l]||{})[d.area];const line=(d.line||'').trim(),desc=(d.desc||'').trim();
+ if(es){
+  const open=pick(['Ponte cómoda. Respira profundo por la nariz y suelta el aire despacio.','Cierra los ojos un momento. Solo respira.','Relaja los hombros. Respira una vez, despacio, y otra más.']);
+  const set=scene?`Es 2027. ${cap(scene)}.`:pick(['Es 2027, una mañana cualquiera, y eso es lo que más me sorprende: esto ya es mi vida normal.','Es 2027 y me despierto sin alarma. Me quedo un ratito en la cama, sonriendo.']);
+  const dream=`"${d.title}". ${line?line+' ':''}Antes era una foto en mi vision board y ahora lo estoy viviendo de verdad.${desc?` Me acuerdo de haber escrito: "${desc}"`:''}`;
+  const work=goals.length?pick([`Pienso en todos esos días normales en los que elegí avanzar: ${list}. Nadie los vio, pero sumaron.`,`No pasó por arte de magia. Fue seguir apareciendo, un día a la vez, incluso cuando no tenía ganas: ${list}.`]):'No pasó de golpe. Fueron pasitos pequeños, uno detrás de otro.';
+  const feel=pick(['Me doy cuenta de lo tranquila que estoy. No tengo que demostrarle nada a nadie. Se siente natural, como si siempre hubiera sido mío.','Siento algo calientito en el pecho, como cuando por fin puedes soltar el aire.','Me río un poco sola. Si la Estefi de antes me viera, no lo creería. O sí. Ella siempre supo.']);
+  const end=pick(['Lo digo bajito: gracias. Y esto apenas empieza.','Gracias. Lo sabía.','Gracias, de verdad. Esto es mío.']);
+  return [open,set,dream,work,extra,feel,end,'Respira una vez más y, cuando estés lista, abre los ojos y llévate esta sensación a tu día.'].filter(Boolean).join('\n\n');
+ }
+ const open=pick(['Get comfortable. Breathe in through your nose, and let it out slowly.','Close your eyes for a moment. Just breathe.','Let your shoulders drop. Breathe in, slowly, and once more.']);
+ const set=scene?`It's 2027. ${cap(scene)}.`:pick(["It's 2027, a completely ordinary morning, and that's what gets me: this is just my life now.","It's 2027 and I wake up before the alarm. I stay in bed a little longer, smiling."]);
+ const dream=`"${d.title}". ${line?line+' ':''}It used to be a picture on my vision board. Now I'm actually living it.${desc?` I remember writing: "${desc}"`:''}`;
+ const work=goals.length?pick([`I think about all the ordinary days I chose to ${list}. Nobody saw them, but they added up.`,`It didn't happen by magic. It was showing up to ${list}, one day at a time, even on the days I didn't feel like it.`]):"It didn't happen all at once. It was small steps, one after the other.";
+ const feel=pick(["I notice how calm I am. I'm not trying to prove anything to anyone. It just feels normal, like it was always mine.",'There is this warm, quiet feeling in my chest, like I can finally exhale.','I laugh a little to myself. The old me would not believe this. Or maybe she would. She always knew.']);
+ const end=pick(['I say it quietly: thank you. And this is only the beginning.','Thank you. I knew it.','Thank you, really. This is mine.']);
+ return [open,set,dream,work,extra,feel,end,"Take one more breath, and when you're ready, open your eyes and bring this feeling into your day."].filter(Boolean).join('\n\n');
 }
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 function renderStudio(){
@@ -1228,7 +1246,7 @@ function renderStudio(){
 }
 const aud=$('#aud');let audFor='';
 function audKey(id){return 'aud:'+id}
-function setAudio(id){audFor=id;const u=media[audKey(id)];if(aud.src!==u){aud.pause();if(u)aud.src=u;else aud.removeAttribute('src')}setPlay(false);$('#bar').style.width='0';const d=S.dreams.find(x=>x.id===id);$('#audInfo').textContent=u?`Your voice for "${d?d.title:''}" is ready. Press play every morning ✦`:'No recording yet. Read your story out loud and record it in your own voice.';const rb=$('#recBtn');if(rb&&!rb.classList.contains('on'))rb.textContent=u?'🎙 Record again':'🎙 Record my voice';const db=$('#delAudBtn');if(db)db.hidden=!u}
+function setAudio(id){audFor=id;const u=media[audKey(id)];if(aud.src!==u){aud.pause();if(u){aud.src=u;aud.load()}else aud.removeAttribute('src')}setPlay(false);$('#bar').style.width='0';const d=S.dreams.find(x=>x.id===id);$('#audInfo').textContent=u?`Your voice for "${d?d.title:''}" is ready. Press play every morning ✦`:'No recording yet. Read your story out loud and record it in your own voice.';const rb=$('#recBtn');if(rb&&!rb.classList.contains('on'))rb.textContent=u?'🎙 Record again':'🎙 Record my voice';const db=$('#delAudBtn');if(db)db.hidden=!u}
 /* Your own voice: recordings live in IndexedDB on this device (one per dream, replaced when you record again). */
 const ADB=new Promise(r=>{try{const q=indexedDB.open('tyibh-audio',1);q.onupgradeneeded=()=>q.result.createObjectStore('aud');q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch(_){r(null)}});
 function audPut(id,blob){dispatchEvent(new CustomEvent('tyibh-audio',{detail:{id,blob}}));ADB.then(db=>{if(!db)return;try{db.transaction('aud','readwrite').objectStore('aud').put(blob,id)}catch(_){}})}
@@ -1251,7 +1269,10 @@ function setPlay(p){$('#playIco').innerHTML=p?'<rect x="6" y="4" width="4" heigh
 aud.addEventListener('timeupdate',()=>{$('#bar').style.width=(aud.duration?aud.currentTime/aud.duration*100:0)+'%'});
 aud.addEventListener('ended',()=>setPlay(false));aud.addEventListener('pause',()=>setPlay(false));aud.addEventListener('play',()=>setPlay(true));
 $('#rate').addEventListener('change',()=>aud.playbackRate=+$('#rate').value);
-function playDream(id){setAudio(id);if(!aud.src){toast('Record your voice for this dream first ✦');return false}aud.playbackRate=+$('#rate').value;aud.play().catch(()=>toast('Tap play again to start the audio'));return true}
+function playDream(id){if(audFor!==id||!aud.src)setAudio(id);if(!aud.src){toast('Record your voice for this dream first ✦');return false}
+ const r=+$('#rate').value||1;if(aud.ended||(isFinite(aud.duration)&&aud.duration>0&&aud.currentTime>=aud.duration-.15)){try{aud.currentTime=0}catch(_){}}
+ const go=()=>{aud.defaultPlaybackRate=r;aud.playbackRate=r;return aud.play()};
+ go().catch(e=>{if(e&&e.name==='NotAllowedError'){toast('Tap play again to start the audio');return}aud.load();aud.addEventListener('canplay',()=>{go().catch(()=>toast('Tap play again to start the audio'))},{once:true})});return true}
 /* ---------- detail modal ---------- */
 function storyBox(d){const st=S.stories.filter(x=>x.dream===d.id).sort((a,b)=>b.fav-a.fav)[0],has=!!media[audKey(d.id)];
  return `<div class="storyb"><h4>My manifestation story</h4>${st?`<p style="font-family:var(--serif);font-size:18px;line-height:1.45">${esc(st.text.slice(0,170))}…</p>`:'<p class="sm mute">No story yet. Write it and hear yourself already living this dream.</p>'}<div class="row" style="margin-top:10px"><button class="btn dark sm" data-act="listen" data-id="${d.id}" ${has?'':'disabled'}>▶ Listen</button><button class="btn sm" data-act="toStudio" data-id="${d.id}">${st?'Edit my story':'Write my story'}</button></div>${has?'':'<p class="sm mute" style="margin-top:6px">Listening turns on once you record this story in your own voice.</p>'}</div>`}
