@@ -834,6 +834,50 @@ body.night .brxbox{background:linear-gradient(180deg,rgba(90,60,130,.95),rgba(60
  .consh .cshx i{display:none}.consh .cshx small{font-size:12px;opacity:.85}
  .consday{font-size:13px;line-height:1.6;padding:0 18px;margin-top:6px}.consday>b:first-child{display:block;margin-bottom:4px}.consday .cdsep{display:none}.consday .cde{display:block;margin-top:4px}
 }
+
+/* habit tracker v2 (prefix hx) */
+.hxtop{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.hxweek{display:flex;align-items:center;gap:8px;font-size:15px}.hxweek b{font-weight:600;min-width:92px;text-align:center}
+.hxweek .ib{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.35)}.hxweek .ib:disabled{opacity:.3}
+body.night .hxweek .ib{background:rgba(255,255,255,.1)}
+.hxnow{font-size:12px;text-decoration:underline;color:inherit;opacity:.75;margin-left:4px}
+.hxsum{display:flex;align-items:center;gap:10px;font-size:14px}.hxsum svg{width:42px;height:42px;flex:none}.hxsum small{display:block;font-size:12px;opacity:.7}
+.hxr0{fill:none;stroke:rgba(150,100,140,.18);stroke-width:4}.hxr1{fill:none;stroke:#e88fb6;stroke-width:4;stroke-linecap:round;transition:stroke-dashoffset .6s}
+body.night .hxr0{stroke:rgba(255,255,255,.12)}body.night .hxr1{stroke:#f6a9c8}
+.hxgrid{position:relative;display:grid;grid-template-columns:minmax(0,1fr) repeat(7,52px);column-gap:4px;align-items:stretch}
+.hxtcol{position:absolute;top:-4px;bottom:-4px;width:52px;right:calc((6 - var(--t)) * 56px);border-radius:18px;background:rgba(255,255,255,.4);border:1px solid rgba(255,255,255,.6);z-index:0;pointer-events:none}
+body.night .hxtcol{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.12)}
+.hxcorner,.hxdh{grid-row:1}
+.hxdh{text-align:center;font-size:12px;letter-spacing:.08em;opacity:.6;padding:6px 0 10px;position:relative;z-index:1}
+.hxdh small{display:block;font-size:10px;letter-spacing:0;opacity:.75;margin-top:2px}.hxdh.t{opacity:1;font-weight:600;color:var(--head)}
+.hxinfo{grid-column:1;padding:14px 8px 14px 0;border-top:1px solid var(--line);min-width:0;position:relative;z-index:1}
+.hxcell{border-top:1px solid var(--line);display:grid;place-items:center;min-height:72px;position:relative;z-index:1}
+.hxinfo.f,.hxcell.f{border-top:0}
+.hxnm{font-size:16px;font-weight:500;display:flex;align-items:center;flex-wrap:wrap;gap:6px}.hxnm .hstar{margin-left:0}
+.hxmet{font-size:11px;padding:2px 9px;border-radius:999px;background:rgba(120,190,150,.2);color:#3f7d5a;font-weight:600}
+body.night .hxmet{background:rgba(180,230,200,.16);color:#bfeccd}
+.hxmeta{font-size:13px;opacity:.7;margin-top:4px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hxbar{width:84px;height:5px;border-radius:9px;background:rgba(150,100,140,.15);overflow:hidden;display:inline-block}
+body.night .hxbar{background:rgba(255,255,255,.12)}
+.hxbar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#f6a9c8,#cfa8f3)}
+.hxcalbtn{font-size:13px;text-decoration:underline;color:inherit;min-height:28px}
+.hxd{width:28px;height:28px;border-radius:50%;border:1.6px solid rgba(214,120,165,.55);background:none;display:grid;place-items:center;padding:0;cursor:pointer;transition:transform .15s}
+.hxd:active{transform:scale(.9)}
+.hxd.on{background:radial-gradient(circle at 35% 30%,#ffd1e3,#f08fb8);border-color:transparent;box-shadow:0 0 12px rgba(240,143,184,.5)}
+.hxd.on::after{content:"✦";font-size:11px;color:#fff;line-height:1}
+.hxd.today:not(.on){width:32px;height:32px;border:2px solid #e88fb6;box-shadow:0 0 0 5px rgba(232,143,182,.14)}
+body.night .hxd{border-color:rgba(246,169,200,.55)}body.night .hxd.today:not(.on){border-color:#ffc2da;box-shadow:0 0 0 5px rgba(255,194,218,.12)}
+.hxd.fut{opacity:.4}
+.hxcal{grid-column:1/-1;padding:4px 0 14px;position:relative;z-index:1}
+@media(max-width:700px){
+ .hxtop{gap:10px}.hxsum{order:3;width:100%}
+ .hxgrid{grid-template-columns:repeat(7,minmax(0,1fr));column-gap:0}
+ .hxtcol{display:none}
+ .hxcorner{display:none}.hxdh{grid-row:1}
+ .hxinfo{grid-column:1/-1;padding:14px 2px 10px}
+ .hxcell{border-top:0;min-height:44px;padding-bottom:12px}
+ .hxnm{font-size:15px}
+}
 </style>
 <script>if(!localStorage.getItem("tyibh-uid"))location.replace("/");</script><script type="module" src="/src/sync.js"></script></head>
 <body>
@@ -1162,7 +1206,7 @@ body.night #mnxModes button{background:rgba(255,255,255,.12)}
 <section class="band wrap" id="habits">
   <div class="head"><h2>Small habits to make my life better</h2><p>Gentle rhythms, not perfection.</p></div>
   <div class="habits glass">
-    <div style="display:flex;justify-content:flex-end;margin-bottom:6px"><button class="btn sm" data-act="habHist">History</button></div><div id="habList"></div>
+    <div class="hxtop" id="hxTop"></div><div id="habList"></div>
     <form class="row" id="habForm" style="margin-top:16px;border-top:1px solid var(--line);padding-top:16px">
       <input type="text" id="habName" placeholder="New habit" aria-label="Habit name">
       <select id="habFreq" aria-label="Frequency" style="width:auto"><option value="7">Every day</option><option value="6">6× a week</option><option value="5">5× a week</option><option value="4">4× a week</option><option value="3" selected>3× a week</option><option value="2">2× a week</option><option value="1">Once a week</option></select>
@@ -1377,12 +1421,26 @@ function oldYearUnused(){const y=new Date().getFullYear(),start=new Date(y,0,1),
 function dayLine(k){const a=S.hist.filter(h=>h.date===k).map(h=>h.t),hb=habitChecks().filter(c=>c.d===k).map(c=>c.h),w=S.wins.filter(x=>x.date===k).map(x=>x.t);const all=[...a,...hb,...w];return `<b>${esc(parse(k).toDateString())}</b> · ${all.length?esc(all.join(' · ')):'<span class="mute">Nothing logged this day.</span>'}`}
 /* ---------- habits ---------- */
 let openCal='';
+let habWeek=0;
 function renderHabits(){
- const ws=weekStart(new Date()),days=[...Array(7)].map((_,i)=>new Date(ws.getTime()+i*864e5));
- $('#habList').innerHTML=S.habits.map(h=>{const log=S.hlog[h.id]||{},cnt=days.filter(d=>log[ymd(d)]).length;let hs=0,hd=parse(TODAY);if(!log[TODAY])hd=new Date(hd.getTime()-864e5);while(log[ymd(hd)]){hs++;hd=new Date(hd.getTime()-864e5)}
- let cal='';if(openCal===h.id){const n=new Date(),first=new Date(n.getFullYear(),n.getMonth(),1),len=new Date(n.getFullYear(),n.getMonth()+1,0).getDate(),off=(first.getDay()+6)%7;
-  cal=`<div class="month" aria-label="${esc(h.name)} this month">${['M','T','W','T','F','S','S'].map(x=>`<b>${x}</b>`).join('')}${'<span></span>'.repeat(off)}${[...Array(len)].map((_,i)=>{const k=ymd(new Date(n.getFullYear(),n.getMonth(),i+1));return `<button class="${log[k]?'on':''}" data-act="hday" data-id="${h.id}" data-d="${k}" aria-pressed="${!!log[k]}">${i+1}</button>`}).join('')}</div>`}
- return `<div class="hab"><div><div style="font-weight:500">${esc(h.name)}${hs?`<span class="hstar" title="${hs} days in a row">★ ${hs}</span>`:''}</div><div class="sm mute">${h.f===7?'Every day':h.f+'× a week'} · ${cnt}/${h.f} this week · <button class="sm" style="text-decoration:underline;color:inherit;min-height:32px" data-act="cal" data-id="${h.id}">${openCal===h.id?'Hide':'Calendar'}</button></div></div><div class="wk">${days.map(d=>{const k=ymd(d);return `<button class="dy ${log[k]?'on':''} ${k===TODAY?'today':''}" data-act="hday" data-id="${h.id}" data-d="${k}" aria-pressed="${!!log[k]}" aria-label="${esc(h.name)} ${d.toDateString()}">${'MTWTFSS'[(d.getDay()+6)%7]}<i></i></button>`}).join('')}</div>${cal}</div>`}).join('')||'<p class="mute">No habits yet.</p>';
+ const MIN=weekStart(new Date(2026,11,1)),MAX=weekStart(new Date(2028,11,31));
+ let ws=new Date(weekStart(new Date()).getTime()+habWeek*7*864e5);if(ws<MIN){ws=MIN}if(ws>MAX){ws=MAX}
+ const days=[...Array(7)].map((_,i)=>{const d=new Date(ws);d.setDate(ws.getDate()+i);return d}),ks=days.map(ymd),ti=ks.indexOf(TODAY);
+ const mo=d=>d.toLocaleDateString('en-GB',{month:'short'}),a=days[0],z=days[6];
+ const range=`${mo(a)} ${a.getDate()} – ${a.getMonth()===z.getMonth()?'':mo(z)+' '}${z.getDate()}`;
+ let tot=0,goal=0;
+ const rows=S.habits.map((h,ri)=>{const F=ri?'':' f';const log=S.hlog[h.id]||{},cnt=ks.filter(k=>log[k]).length;tot+=Math.min(cnt,h.f);goal+=h.f;
+  let hs=0,hd=parse(TODAY);if(!log[TODAY])hd=new Date(hd.getTime()-864e5);while(log[ymd(hd)]){hs++;hd=new Date(hd.getTime()-864e5)}
+  let cal='';if(openCal===h.id){const n=new Date(),first=new Date(n.getFullYear(),n.getMonth(),1),len=new Date(n.getFullYear(),n.getMonth()+1,0).getDate(),off=(first.getDay()+6)%7;
+   cal=`<div class="hxcal"><div class="month" aria-label="${esc(h.name)} this month">${['M','T','W','T','F','S','S'].map(x=>`<b>${x}</b>`).join('')}${'<span></span>'.repeat(off)}${[...Array(len)].map((_,i)=>{const k=ymd(new Date(n.getFullYear(),n.getMonth(),i+1));return `<button class="${log[k]?'on':''}" data-act="hday" data-id="${h.id}" data-d="${k}" aria-pressed="${!!log[k]}">${i+1}</button>`}).join('')}</div></div>`}
+  const pc=Math.min(100,Math.round(cnt/h.f*100));
+  const info=`<div class="hxinfo${F}"><div class="hxnm">${esc(h.name)}${hs?`<span class="hstar" title="${hs} days in a row">★ ${hs}</span>`:''}${cnt>=h.f?'<span class="hxmet">Goal met</span>':''}</div><div class="hxmeta">${h.f===7?'Every day':h.f+'× a week'} · ${cnt}/${h.f}<span class="hxbar"><i style="width:${pc}%"></i></span><button class="hxcalbtn" data-act="cal" data-id="${h.id}">${openCal===h.id?'Hide':'Calendar'}</button></div></div>`;
+  const cells=ks.map((k,i)=>`<div class="hxcell${F}"><button class="hxd ${log[k]?'on':''} ${k===TODAY?'today':''} ${k>TODAY?'fut':''}" data-act="hday" data-id="${h.id}" data-d="${k}" aria-pressed="${!!log[k]}" aria-label="${esc(h.name)} ${days[i].toDateString()}"></button></div>`).join('');
+  return info+cells+cal});
+ const head='<div class="hxcorner"></div>'+days.map((d,i)=>`<div class="hxdh ${i===ti?'t':''}">${'MTWTFSS'[i]}<small>${d.getDate()}</small></div>`).join('');
+ const R=2*Math.PI*18,pr=goal?tot/goal:0;
+ $('#hxTop').innerHTML=`<div class="hxweek"><button class="ib" data-act="habWk" data-d="-1" aria-label="Previous week" ${ws<=MIN?'disabled':''}>‹</button><b>${range}</b><button class="ib" data-act="habWk" data-d="1" aria-label="Next week" ${ws>=MAX?'disabled':''}>›</button>${habWeek?'<button class="hxnow" data-act="habWk" data-d="0">This week</button>':''}</div>${S.habits.length?`<div class="hxsum"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" class="hxr0"/><circle cx="22" cy="22" r="18" class="hxr1" stroke-dasharray="${R.toFixed(1)}" stroke-dashoffset="${(R*(1-pr)).toFixed(1)}" transform="rotate(-90 22 22)"/></svg><span><b>${tot} of ${goal}</b> check-ins ${habWeek?'that week':'this week'}<small>Every star counts ✦</small></span></div>`:''}<button class="btn sm" data-act="habHist">History</button>`;
+ $('#habList').innerHTML=S.habits.length?`<div class="hxgrid">${ti>=0?`<div class="hxtcol" style="--t:${ti}"></div>`:''}${head}${rows.join('')}</div>`:'<p class="mute">No habits yet.</p>';
 }
 /* ---------- mindset ---------- */
 let affShift=0,winBig=false;
@@ -1661,6 +1719,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  if(act==='delHab'){const h=S.habits[+b.dataset.i];if(await ask(`Delete the habit "${h.name}" and its calendar?`)){S.habits.splice(+b.dataset.i,1);delete S.hlog[h.id];save();renderEdit()}return}
  if(act==='hday'){const l=S.hlog[id]=S.hlog[id]||{},k=b.dataset.d;if(l[k])delete l[k];else l[k]=true;return commit()}
  if(act==='cal'){openCal=openCal===id?'':id;renderHabits();return}
+ if(act==='habWk'){const d=+b.dataset.d;habWeek=d?habWeek+d:0;renderHabits();return}
  if(act==='favAff'){const q=b.dataset.q;S.favAff=S.favAff.includes(q)?S.favAff.filter(x=>x!==q):S.favAff.concat(q);return commit()}
  if(act==='unfav'){S.favAff.splice(+b.dataset.i,1);save();renderEdit();return}
  if(act==='recap'){openRecap(id);return}
