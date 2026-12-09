@@ -1,9 +1,11 @@
-import { sb, STATE_KEY, toCloud, pushState, pullState, pushAudio, hydrate } from './cloud.js';
+import { sb, STATE_KEY, toCloud, pushState, pullStamp, pushAudio, hydrate } from './cloud.js';
+import { report } from './report.js';
 
 const uid = localStorage.getItem('tyibh-uid');
 let pending = null;
 let timer = 0;
 let busy = false;
+let fails = 0;
 // Nothing is sent until this device has checked the cloud for a newer copy.
 let ready = false;
 const newer = (a, b) => !!a && (!b || Date.parse(a) > Date.parse(b) + 1000);
@@ -27,9 +29,12 @@ async function flush() {
     const state = await toCloud(JSON.parse(raw), uid);
     const at = await pushState(uid, state);
     localStorage.setItem('tyibh-synced-at', at);
+    fails = 0;
     status('All changes saved ✓');
   } catch (e) {
     console.error(e);
+    fails += 1;
+    if (fails === 3) report('save', e);
     if (pending === null) pending = raw;
     status(navigator.onLine ? 'Not saved yet, retrying…' : 'Offline, will save when back');
     timer = setTimeout(flush, 8000);
@@ -59,7 +64,7 @@ addEventListener('tyibh-audio', (e) => {
   status('Saving your voice…');
   pushAudio(uid, id, blob)
     .then(() => status('All changes saved ✓'))
-    .catch((err) => { console.error(err); status('Voice not saved, try again'); });
+    .catch((err) => { console.error(err); report('voice', err); status('Voice not saved, try again'); });
 });
 
 // Coming back to the app: save what's waiting, or bring in changes made on another device.
@@ -68,9 +73,9 @@ async function checkNewer() {
   if (!ready || pending !== null || busy || !uid || Date.now() - lastCheck < 4000) return;
   lastCheck = Date.now();
   try {
-    const row = await pullState(uid);
+    const stamp = await pullStamp(uid);
     const mine = localStorage.getItem('tyibh-synced-at') || '';
-    if (row && newer(row.updated_at, mine)) {
+    if (newer(stamp, mine)) {
       const { data } = await sb.auth.getSession();
       if (data.session) { await hydrate(data.session.user); location.reload(); }
     }
@@ -107,15 +112,27 @@ function addSignOut() {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addSignOut); else addSignOut();
   // Opening the page: if another device saved something newer, bring it in before anything is saved from here.
   try {
-    const row = await pullState(uid);
+    const stamp = await pullStamp(uid);
     const mine = localStorage.getItem('tyibh-synced-at') || '';
-    if (row && newer(row.updated_at, mine)) {
+    if (newer(stamp, mine)) {
       pending = null;
       await hydrate(data.session.user);
       location.reload();
       return;
     }
-  } catch (e) { console.error(e); }
+    // Photos added on this device are kept in full inside the browser until they are uploaded.
+    // Once a visit: upload them, then keep only light links, so the browser's space never fills up.
+    const raw = localStorage.getItem(STATE_KEY) || '';
+    if (raw.includes('"data:image/') && !sessionStorage.getItem('tyibh-lite')) {
+      sessionStorage.setItem('tyibh-lite', '1');
+      const at = await pushState(uid, await toCloud(JSON.parse(raw), uid));
+      localStorage.setItem('tyibh-synced-at', at);
+      pending = null;
+      await hydrate(data.session.user);
+      location.reload();
+      return;
+    }
+  } catch (e) { console.error(e); report('sync-open', e); }
   ready = true;
   lastCheck = Date.now();
   reveal();

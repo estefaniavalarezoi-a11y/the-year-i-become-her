@@ -99,12 +99,49 @@ async function serve(env, url, request) {
   return new Response(obj.body, { headers: h });
 }
 
+/* ---------- problems on someone's page: kept in R2, and a short email to the owner ---------- */
+
+async function report(env, uid, request) {
+  let b = {};
+  try { b = JSON.parse((await request.text()).slice(0, 6000)); } catch {}
+  const clip = (v, n) => String(v || '').slice(0, n);
+  const now = new Date();
+  const day = now.toISOString().slice(0, 10);
+  const note = {
+    at: now.toISOString(), user: uid, where: clip(b.where, 40), msg: clip(b.msg, 300), stack: clip(b.stack, 1500),
+    page: clip(b.page, 60), app: !!b.app, ua: clip(b.ua, 200),
+  };
+  const id = now.toISOString().slice(11, 19).replace(/:/g, '') + '-' + uid.slice(0, 8) + '-' + Math.random().toString(36).slice(2, 6);
+  await env.MEDIA.put(`_system/errors/${day}/${id}.json`, JSON.stringify(note, null, 2), { httpMetadata: { contentType: 'application/json' } });
+
+  // One email per kind of problem per day, at most 20 a day.
+  if (env.RESEND_KEY && env.ALERT_TO) {
+    const sig = b64u(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(note.where + '|' + note.msg))).slice(0, 16);
+    const mark = `_system/alerts/${day}/${sig}`;
+    if (!(await env.MEDIA.head(mark))) {
+      const today = await env.MEDIA.list({ prefix: `_system/alerts/${day}/`, limit: 25 });
+      if (today.objects.length < 20) {
+        await env.MEDIA.put(mark, '1');
+        const text = `Something went wrong on a customer's page.\n\nWhen: ${note.at}\nWhere: ${note.where} (${note.page}${note.app ? ', Home Screen app' : ''})\nProblem: ${note.msg}\nAccount: ${uid}\nDevice: ${note.ua}\n\nAll details are in R2 → tyibh-media → _system/errors/${day}/\nYou'll get one email per kind of problem per day.`;
+        await fetch('https://api.resend.com/emails', {
+          method: 'POST',
+          headers: { authorization: 'Bearer ' + env.RESEND_KEY, 'content-type': 'application/json' },
+          body: JSON.stringify({ from: 'Become Her alerts <onboarding@resend.dev>', to: [env.ALERT_TO], subject: 'A customer hit a problem: ' + note.msg.slice(0, 60), text }),
+        }).catch(() => {});
+      }
+    }
+  }
+  return json({ ok: true });
+}
+
 /* ---------- the API the page talks to ---------- */
 
 async function api(env, url, request) {
   const uid = await userId(request, env);
   if (!uid) return fail(401, 'sign in again');
   const route = url.pathname.slice(5); // after /api/
+
+  if (route === 'report' && request.method === 'POST') return report(env, uid, request);
 
   if (route === 'sign' && request.method === 'POST') {
     const { paths } = await request.json();

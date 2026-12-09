@@ -75,28 +75,49 @@ async function r2Links(paths) {
 }
 
 /** Turn the app's local state into what is stored in the cloud: photos uploaded, only paths kept. */
+// Photos already uploaded: remembered by fingerprint, so each photo goes up once, not on every save.
+const UP_KEY = 'tyibh-up';
+const upMem = new Map(); // data: URL -> marker, for this visit
+function readUp() { try { return JSON.parse(localStorage.getItem(UP_KEY)) || {}; } catch { return {}; } }
+function rememberUp(h, m) {
+  const up = readUp(); up[h] = m;
+  const keys = Object.keys(up); if (keys.length > 600) keys.slice(0, keys.length - 600).forEach((k) => delete up[k]);
+  try { localStorage.setItem(UP_KEY, JSON.stringify(up)); } catch {}
+}
+
 export async function toCloud(state, uid) {
   const map = readMap();
+  const up = readUp();
   const copy = JSON.parse(JSON.stringify(state));
   return walk(copy, async (s) => {
     if (map[s]) return marker(map[s]);
     if (s.startsWith('data:image/') && s.length > 200) {
-      const png = s.startsWith('data:image/png');
-      const path = `${uid}/img/${await sha(s)}.${png ? 'png' : 'jpg'}`;
-      const type = png ? 'image/png' : 'image/jpeg';
-      try {
-        await r2Put(path, dataUrlToBlob(s), type);
-        return 'r2:' + path;
-      } catch (e) {
-        // R2 unreachable: keep the photo safe in Supabase, it moves over on the next visit.
-        console.warn('R2 upload failed, using Supabase', e);
-        const { error } = await sb.storage.from(BUCKET).upload(path, dataUrlToBlob(s), { upsert: true, contentType: type });
-        if (error && !/exists/i.test(error.message)) throw error;
-        return 'sb:' + path;
-      }
+      if (upMem.has(s)) return upMem.get(s);
+      const job = uploadOne(s, uid, up);
+      upMem.set(s, job);
+      try { return await job; } catch (e) { upMem.delete(s); throw e; }
     }
     return s;
   });
+}
+
+async function uploadOne(s, uid, up) {
+  const png = s.startsWith('data:image/png');
+  const h = await sha(s);
+  if (up[h] && up[h].startsWith('r2:')) return up[h];
+  const path = `${uid}/img/${h}.${png ? 'png' : 'jpg'}`;
+  const type = png ? 'image/png' : 'image/jpeg';
+  try {
+    await r2Put(path, dataUrlToBlob(s), type);
+    rememberUp(h, 'r2:' + path);
+    return 'r2:' + path;
+  } catch (e) {
+    // R2 unreachable: keep the photo safe in Supabase, it moves over on the next visit.
+    console.warn('R2 upload failed, using Supabase', e);
+    const { error } = await sb.storage.from(BUCKET).upload(path, dataUrlToBlob(s), { upsert: true, contentType: type });
+    if (error && !/exists/i.test(error.message)) throw error;
+    return 'sb:' + path;
+  }
 }
 
 /** Move photos still kept in Supabase over to R2. Anything that fails stays where it was. */
@@ -213,6 +234,13 @@ export async function pullState(uid) {
   return data;
 }
 
+/** Only the time of the last save: tiny, so checking for changes from other devices costs almost nothing. */
+export async function pullStamp(uid) {
+  const { data, error } = await sb.from('app_state').select('updated_at').eq('user_id', uid).maybeSingle();
+  if (error) throw error;
+  return data ? data.updated_at : null;
+}
+
 export async function pushState(uid, state) {
   const updated_at = new Date().toISOString();
   const { error } = await sb.from('app_state').upsert({ user_id: uid, state, updated_at });
@@ -228,9 +256,12 @@ export async function hydrate(user) {
       row.updated_at = await pushState(user.id, row.state);
     }
     const local = await fromCloud(row.state);
-    // Keep this device's last copy once, just in case.
-    try { const prev = localStorage.getItem(STATE_KEY); if (prev) localStorage.setItem('tyibh-before-sync', prev); } catch {}
-    localStorage.setItem(STATE_KEY, JSON.stringify(local));
+    // Keep this device's last copy once, just in case, but never at the cost of space for the real copy.
+    const prev = localStorage.getItem(STATE_KEY);
+    localStorage.removeItem('tyibh-before-sync');
+    const next = JSON.stringify(local);
+    try { localStorage.setItem(STATE_KEY, next); } catch (e) { localStorage.removeItem(UP_KEY); localStorage.setItem(STATE_KEY, next); }
+    try { if (prev && prev.length < 1500000) localStorage.setItem('tyibh-before-sync', prev); } catch {}
     localStorage.setItem('tyibh-synced-at', row.updated_at);
   } else {
     // First visit: the app starts fresh; the first save creates the row.
