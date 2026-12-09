@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Welcome, let’s build your 2027</title>
+<script>if(!localStorage.getItem("tyibh-uid"))location.replace("/");</script>
+<link rel="icon" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#f3e9f1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender, gentle, a friend walking her in
+   IDEA: a little night-sky invitation card that fills in as she answers
+   PICTURE: the glass card itself, with a growing constellation of her answers
+   COLOUR/TYPE: the app's own blush, baby blue, cream, yellow stars; Instrument Serif + Manrope
+   LAYOUT: one centred card, progress stars on top, Back / Continue at the bottom */
+:root{--ink:#4a2f45;--soft:#8a6a82;--rose:#8a4a74;--deep:#4a2742;--star:#f5c542;--line:rgba(160,120,160,.22)}
+*{box-sizing:border-box;min-width:0;margin:0}
+body{min-height:100vh;min-height:100dvh;font:16px/1.55 Manrope,system-ui,sans-serif;color:var(--ink);overflow-x:clip;
+ background:radial-gradient(ellipse 60% 45% at 8% 12%,rgba(246,184,206,.75),transparent 70%),radial-gradient(ellipse 55% 45% at 92% 88%,rgba(170,200,240,.85),transparent 70%),radial-gradient(ellipse 50% 40% at 85% 8%,rgba(214,196,240,.6),transparent 70%),#f3e9f1;
+ display:grid;place-items:center;padding:clamp(14px,4vw,40px)}
+.tag{position:fixed;top:10px;left:50%;transform:translateX(-50%);font-size:12px;color:var(--soft);background:rgba(255,255,255,.6);padding:4px 12px;border-radius:999px;z-index:5;white-space:nowrap}
+.sky{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.sky i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 6px #fff;animation:tw 3s ease-in-out infinite}
+@keyframes tw{50%{opacity:.25}}
+.card{position:relative;width:min(640px,100%);min-height:min(560px,86dvh);display:flex;flex-direction:column;padding:clamp(22px,4vw,40px);border-radius:34px;background:rgba(255,255,255,.58);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.75);box-shadow:0 30px 90px -30px rgba(120,70,120,.38)}
+.dots{display:flex;justify-content:center;gap:10px;margin-bottom:18px}
+.dots b{width:9px;height:9px;border-radius:50%;background:rgba(160,120,160,.22);transition:.3s}
+.dots b.on{background:var(--star);box-shadow:0 0 8px rgba(245,197,66,.9);transform:scale(1.25)}
+.dots b.done{background:#f3d98a}
+.step{flex:1;display:none;flex-direction:column;animation:in .45s ease}
+.step.on{display:flex}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.eb{font-size:12.5px;letter-spacing:.08em;color:#b48a3c;text-align:center;margin-bottom:6px}
+h1,h2{font-family:'Instrument Serif',serif;font-weight:400;color:var(--rose);text-align:center;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(38px,6vw,52px)}h2{font-size:clamp(32px,5vw,42px)}
+.lead{font-family:'Instrument Serif',serif;font-style:italic;font-size:19px;color:#9a6a8c;text-align:center;margin:8px auto 22px;max-width:30em;text-wrap:balance;line-height:1.25}
+.fine{font-size:13px;color:var(--soft);text-align:center;text-wrap:balance}
+.hero{display:grid;place-items:center;margin:22px 0 30px}
+.orbw{position:relative;width:118px;height:118px;display:grid;place-items:center}
+.orbh{position:absolute;inset:-34px;border-radius:50%;background:radial-gradient(circle closest-side,rgba(255,222,238,.95),rgba(248,190,222,.55) 45%,rgba(220,200,250,0) 100%);animation:pulse 4s ease-in-out infinite}
+.orb{position:relative;width:104px;height:104px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#fff 0,#fde8f1 22%,#f6c3d8 55%,#e7a6c6 80%,#d98fb8 100%);box-shadow:0 0 26px 6px rgba(255,200,225,.7),inset -10px -14px 30px rgba(200,110,160,.35);animation:float 6s ease-in-out infinite}
+.orb::after{content:"";position:absolute;inset:14% 22% 58% 26%;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.9),rgba(255,255,255,0) 70%);filter:blur(3px)}
+@keyframes pulse{50%{transform:scale(1.08);opacity:.85}}
+.bigstar{width:86px;height:86px;filter:drop-shadow(0 0 16px rgba(245,197,66,.85));animation:float 3.2s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-6px)}}
+input,textarea{width:100%;font:inherit;font-size:17px;padding:14px 18px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.85);color:var(--ink);outline:none}
+input:focus,textarea:focus,select:focus{border-color:rgba(160,120,160,.45);box-shadow:none}
+.big{font-family:'Instrument Serif',serif;font-size:28px;text-align:center;padding:12px 18px}
+.preview{margin-top:14px;text-align:center;font-family:'Instrument Serif',serif;font-size:26px;color:var(--rose);min-height:40px}
+.preview .s{color:var(--star);text-shadow:0 0 8px rgba(245,197,66,.8)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+.chip{border:1px solid var(--line);background:rgba(255,255,255,.7);border-radius:999px;padding:9px 16px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer;min-height:40px}
+.chip.on{background:var(--deep);color:#fff;border-color:var(--deep)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;overflow-y:auto;max-height:min(430px,52dvh);padding:4px;margin:0 -4px;scrollbar-width:thin}
+@media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.dr{position:relative;border:0;padding:0;border-radius:20px;overflow:hidden;cursor:pointer;text-align:left;background:#fff;box-shadow:0 6px 20px -12px rgba(120,70,120,.45);transition:transform .2s,box-shadow .2s;font:inherit;color:var(--ink)}
+.dr:focus-visible,.chip:focus-visible,.btn:focus-visible,.opt:focus-visible{outline:3px solid #d68fb4;outline-offset:2px}
+.dr .art{aspect-ratio:4/3;display:grid;place-items:center}
+.dr .art svg{width:46%;height:46%;opacity:.9}
+.dr{min-height:92px;display:flex;align-items:flex-end}
+.dhint{font-size:13px;color:var(--soft);text-align:center;margin:-6px auto 14px;max-width:420px;text-wrap:balance}
+.dr .tx{display:block;padding:16px 40px 14px 14px}
+.dr .t{font-family:'Instrument Serif',serif;font-size:18px;line-height:1.12;display:block;text-wrap:balance}
+.dr .a{font-size:11.5px;color:var(--soft)}
+.dr .ck{position:absolute;top:8px;right:8px;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.85);display:grid;place-items:center;font-size:14px;color:transparent;transition:.2s}
+.dr.on{box-shadow:0 0 0 3px var(--star),0 10px 26px -10px rgba(245,197,66,.7);transform:translateY(-2px)}
+.dr.on .ck{background:var(--star);color:#fff}
+.dr.own{background:repeating-linear-gradient(45deg,rgba(255,255,255,.6) 0 8px,rgba(255,255,255,.3) 8px 16px),#efe3ef}
+.count{margin:12px 0 0;text-align:center;font-size:13.5px;color:var(--soft)}
+.ownrow{display:none;gap:8px;margin-top:10px}.ownrow.on{display:flex}
+.ownrow input{font-size:15px;padding:11px 14px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.opt{border:1px solid var(--line);background:rgba(255,255,255,.75);border-radius:24px;padding:18px 14px 16px;cursor:pointer;text-align:center;font:inherit;color:var(--ink)}
+.opt.on{border-color:var(--star);box-shadow:0 0 0 3px rgba(245,197,66,.55)}
+.opt svg{width:72px;height:72px;margin:0 auto 6px;display:block}
+.opt b{font-family:'Instrument Serif',serif;font-weight:400;font-size:22px;display:block;color:var(--rose)}
+.opt span{font-size:12.5px;color:var(--soft)}
+.sub{font-family:'Instrument Serif',serif;font-size:22px;color:var(--rose);text-align:center;margin:22px 0 2px}
+@media(max-width:560px){.script{font-size:17px}}
+.script{background:rgba(255,255,255,.78);border-radius:22px;padding:18px 20px;font-family:'Instrument Serif',serif;font-size:19px;text-wrap:pretty;line-height:1.45;color:#5a3150;max-height:min(250px,34dvh);overflow-y:auto;border:1px solid var(--line)}
+.rec{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:16px;flex-wrap:wrap}
+.mic{width:64px;height:64px;border-radius:50%;border:0;background:var(--deep);color:#fff;font-size:24px;cursor:pointer;display:grid;place-items:center;transition:.2s}
+.mic.live{background:#d0507f;box-shadow:0 0 0 0 rgba(208,80,127,.6);animation:pulse 1.4s infinite}
+@keyframes pulse{to{box-shadow:0 0 0 18px rgba(208,80,127,0)}}
+.recl{font-size:14px;color:var(--soft);min-width:150px;text-align:center}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:22px}
+.btn{font:inherit;font-weight:600;font-size:15px;padding:13px 26px;border-radius:999px;border:0;background:var(--deep);color:#fff;cursor:pointer;min-height:46px}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.ghost{background:none;color:var(--soft);font-weight:500;padding:13px 8px}
+.btn.full{width:100%}
+.skip{background:none;border:0;font:inherit;font-size:13.5px;color:var(--soft);text-decoration:underline;cursor:pointer;margin:10px auto 0;display:block;min-height:36px}
+.voicenote{margin:22px auto 0;max-width:26em;font-family:'Instrument Serif',serif;font-style:italic;font-size:18px;color:#9a6a8c;text-wrap:balance}
+.intro{flex:1;display:flex;flex-direction:column;justify-content:center;padding:10px 0 24px}
+.letter{margin:26px auto 0;max-width:25em;text-align:center}
+.letter p{margin:0;font-size:16.5px;line-height:1.75;color:#6e4462;text-wrap:pretty}
+.letter .last{margin:24px 0 0;font-family:'Instrument Serif',serif;font-style:italic;font-size:26px;line-height:1.2;color:var(--rose)}
+@media(max-width:560px){.letter p{font-size:15.5px}.letter .last{font-size:23px}}
+.bday{display:flex;gap:10px;justify-content:center;margin-top:12px}
+.bday select{-webkit-appearance:none;appearance:none;font:inherit;font-size:16px;padding:11px 34px 11px 16px;border-radius:16px;border:1px solid var(--line);color:var(--ink);min-height:46px;max-width:48%;cursor:pointer;background:rgba(255,255,255,.85) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' stroke='%23a07a96' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 14px center}
+#bm{width:150px}#bd{width:96px}
+.bdmsg{margin-top:10px;color:#b48a3c;min-height:21px}
+.final{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.sumrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0 6px}
+.sumrow span{background:rgba(255,255,255,.8);border-radius:999px;padding:6px 14px;font-size:13.5px}
+.dust{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:34px}
+.dust i{position:absolute;bottom:-10px;width:5px;height:5px;border-radius:50%;background:var(--star);box-shadow:0 0 8px var(--star);animation:up 3.2s ease-in forwards}
+@keyframes up{to{transform:translateY(-640px);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="sky" id="sky"></div>
+
+<main class="card" id="card">
+ <div class="dots" id="dots" aria-hidden="true"></div>
+
+ <section class="step on" data-s="0">
+  <div class="intro">
+   <h1>Before we begin</h1>
+   <div class="letter">
+    <p>I made this for the girl who knows she’s meant for more, the one who dares to dream big. You’re not behind, you’re exactly where you need to be. Thank you for being here. The fact that you are means you’re ready to become the next version of yourself, and I hope you get the very best out of this experience.</p>
+    <p class="last">Your new era starts now ✦</p>
+   </div>
+  </div>
+  <button class="btn full" data-next type="button">Let’s build my dream life</button>
+ </section>
+
+ <section class="step" data-s="1">
+  <div class="eb">A new era begins</div>
+  <div class="hero"><div class="orbw"><div class="orbh"></div><div class="orb"></div></div></div>
+  <h1>Welcome, let’s build your 2027</h1>
+  <p class="lead">I’m so happy you’re here. Answer a few questions and your universe will be ready.</p>
+  <p class="fine">You can change everything later.</p>
+  <div style="flex:1;min-height:28px"></div>
+  <button class="btn full" data-next>Begin</button>
+ </section>
+
+ <section class="step" data-s="2">
+  <div class="eb">Step 1 of 4</div>
+  <h2>What’s your name?</h2>
+  <p class="lead">This is how your page will greet you every morning.</p>
+  <input class="big" id="name" maxlength="24" placeholder="Your name" autocomplete="given-name">
+  <div class="preview" id="namePrev"></div>
+  <p class="sub" style="margin-top:8px">When’s your birthday?</p>
+  <p class="fine">Optional. So we can celebrate you.</p>
+  <div class="bday"><select id="bm" aria-label="Birthday month"><option value="">Month</option></select><select id="bd" aria-label="Birthday day"><option value="">Day</option></select></div>
+  <p class="fine bdmsg" id="bdMsg"></p>
+ </section>
+
+ <section class="step" data-s="3">
+  <div class="eb">Step 2 of 4</div>
+  <h2>Your word for 2027</h2>
+  <p class="lead">One word to come back to when you forget who you’re becoming.</p>
+  <input class="big" id="word" maxlength="18" placeholder="Abundance">
+  <div class="chips" id="wordChips"></div>
+ </section>
+
+ <section class="step" data-s="4">
+  <div class="eb">Step 3 of 4</div>
+  <h2>Choose your dreams</h2>
+  <p class="lead">Imagine you’re creating your vision board. What would you want in every area of your life?</p>
+  <p class="dhint">These are just a few ideas. Choose any or write your own, we can add the details and photos later.</p>
+  <div class="grid" id="dreams"></div>
+  <div class="ownrow" id="ownRow"><input id="ownIn" maxlength="40" placeholder="My dream, in a few words"><button class="btn" id="ownAdd" type="button">Add</button></div>
+  <p class="count" id="count"></p>
+ </section>
+
+ <section class="step" data-s="5">
+  <div class="eb">Step 4 of 4</div>
+  <h2>Your little daily ritual</h2>
+  <p class="lead">What do you sip while you become her?</p>
+  <div class="opts" id="drink">
+   <button class="opt on" type="button" data-v="matcha"><svg viewBox="0 0 80 80"><ellipse cx="40" cy="58" rx="28" ry="9" fill="#e9e3ea"/><path d="M12 38h56c0 16-12 24-28 24S12 54 12 38z" fill="#fff" stroke="#e2d6e2"/><ellipse cx="40" cy="38" rx="28" ry="7" fill="#a9cf8a"/><path d="M30 37c4-3 8 3 12 0s8 3 10 0" stroke="#d9efc6" stroke-width="2" fill="none"/></svg><b>Matcha</b><span>Whisk it to log it</span></button>
+   <button class="opt" type="button" data-v="coffee"><svg viewBox="0 0 80 80"><ellipse cx="38" cy="62" rx="30" ry="7" fill="#e9e3ea"/><path d="M60 34c10 0 10 16-2 16" fill="none" stroke="#e2d6e2" stroke-width="5"/><path d="M12 32Q13 58 38 60Q63 58 64 32Z" fill="#fff" stroke="#e2d6e2"/><ellipse cx="38" cy="32" rx="26" ry="7" fill="#7a4a2c"/><path d="M30 31c4-3 9 2 13 0" stroke="#f4e9dc" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M42 30l10-22" stroke="#d9cfd8" stroke-width="3" stroke-linecap="round"/></svg><b>Coffee</b><span>Stir it to log it</span></button>
+  </div>
+  <p class="sub">And a few habits</p>
+  <p class="fine">Pick up to 5, or write your own.</p>
+  <div class="chips" id="habits"></div>
+  <div class="ownrow" id="habRow"><input id="habIn" maxlength="28" placeholder="My habit"><button class="btn" id="habAdd" type="button">Add</button></div>
+ </section>
+
+ <section class="step" data-s="6">
+  <div class="final">
+   <div class="hero"><div class="orbw"><div class="orbh"></div><div class="orb"></div></div></div>
+   <h1 id="finT">Your universe is ready</h1>
+   <p class="lead" id="finL"></p>
+   <div class="sumrow" id="sum"></div>
+   <p class="voicenote">When you’re ready, visit your Studio and record your dream in your own voice. Hearing yourself every morning is a little magic.</p>
+  </div>
+  <button class="btn full" id="open" type="button" style="margin-top:24px">Open my universe</button>
+  <button class="skip" id="back2" type="button">‹ Go back and change something</button>
+ </section>
+
+ <div class="nav" id="nav"><button class="btn ghost" id="back" type="button">‹ Back</button><button class="btn" id="next" type="button">Continue</button></div>
+ <div class="dust" id="dust"></div>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// twinkling sky
+$('#sky').innerHTML=Array.from({length:26},()=>`<i style="left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${(Math.random()*3).toFixed(2)}s;transform:scale(${(.6+Math.random()).toFixed(2)})"></i>`).join('');
+
+// area colours (same as the app) + a simple drawn picture for each
+const AREA={career:['#f3b9c8','#cdb8f0','Career'],money:['#f6d7a8','#f3b9c8','Money'],wellness:['#bfe0d6','#cfe2f6','Wellness'],love:['#f5b5c4','#f8dccb','Love'],travel:['#bcd6f3','#f5c9d3','Travel'],home:['#f2dcc6','#e4d6f4','Home'],mindset:['#d6cbf3','#bcd6f3','Mindset'],creativity:['#f7c3b4','#dcc8f2','Creativity'],spirituality:['#f8e6c2','#d9d0f4','Spirituality']};
+const ICON={
+ career:'<rect x="8" y="16" width="32" height="22" rx="4" fill="#fff"/><path d="M18 16v-4h12v4" stroke="#fff" stroke-width="3" fill="none"/>',
+ money:'<circle cx="24" cy="24" r="16" fill="#fff"/><path d="M24 14v20M29 18c-2-2-10-2-10 2s10 3 10 7-8 4-10 2" stroke="#e3b66a" stroke-width="2.6" fill="none" stroke-linecap="round"/>',
+ wellness:'<path d="M24 40C10 30 8 22 12 16s12-4 12 2c0-6 8-8 12-2s2 14-12 24z" fill="#fff"/>',
+ love:'<path d="M24 40C10 30 6 22 10 15s12-6 14 1c2-7 10-8 14-1s0 15-14 25z" fill="#fff"/>',
+ travel:'<path d="M6 30l36-14-8 22-8-8-8 8 2-12z" fill="#fff"/>',
+ home:'<path d="M8 24L24 10l16 14v16H8z" fill="#fff"/><rect x="20" y="28" width="8" height="12" fill="#e9d5c0"/>',
+ mindset:'<circle cx="24" cy="24" r="14" fill="#fff"/><circle cx="30" cy="19" r="10" fill="#d6cbf3"/>',
+ creativity:'<path d="M12 36L34 14l4 4-22 22H12z" fill="#fff"/><circle cx="36" cy="12" r="3" fill="#fff"/>',
+ spirituality:'<path d="M24 6l3 12 12 3-12 3-3 12-3-12-12-3 12-3z" fill="#fff"/>'};
+const D=(id,area,t)=>({id,area,t});
+const DREAMS=[
+ D('t1','career','Promoted to my dream role'),
+ D('t2','career','Launch my own business'),
+ D('t3','money','Debt free'),
+ D('t4','money','$10K in savings'),
+ D('t10','money','Buy my dream car'),
+ D('t5','wellness','Pilates 4x a week'),
+ D('t6','wellness','My healthiest, glowiest self'),
+ D('t7','love','A soft, loving relationship'),
+ D('t8','love','Girls’ trip with my besties'),
+ D('t9','travel','Summer in Europe'),
+ D('t11','home','My own apartment'),
+ D('t12','mindset','Unshakeable confidence'),
+ D('t13','creativity','Write my first book'),
+ D('t14','spirituality','Trust the timing of my life'),
+ D('t15','spirituality','Growing closer to God')];
+const DET={
+ t1:['They see my value, and so do I.',['Update my CV and portfolio','Share one big win at work','Get the offer'],[['Write down one win from this week',5],['Learn something new for my role',15],['Reach out to one person who inspires me',10]]],
+ t2:['My idea, out in the world.',['Choose my idea','Make my first offer','My first sale'],[['Spend 20 minutes on my business',20],['Write down three ideas',10],['Share my idea with one person',5]]],
+ t3:['Light, free and in control.',['List every debt','Pay off the smallest one','Debt free'],[['Check my balance with love',5],['Skip one thing I don’t need',2],['Put a little extra toward my debt',5]]],
+ t4:['Money that feels like peace.',['My first $1,000','$5,000 saved','$10,000 saved'],[['Move a little into savings',5],['Write down what I spent today',5],['Learn one money tip',10]]],
+ t10:['Keys in my hand.',['Choose my dream car','Save the down payment','Drive it home'],[['Add a little to my car fund',5],['Picture myself driving it',2]]],
+ t5:['Strong, soft and glowing.',['My first full week','One month of Pilates','Three months strong'],[['Book my next class',5],['Do 20 minutes of Pilates',20],['Stretch for 10 minutes',10]]],
+ t6:['I take care of me.',['Water every day for a week','A month of good sleep','Feel my glow'],[['Drink a big glass of water',2],['Eat one colourful meal',15],['Go to bed 30 minutes earlier',5]]],
+ t7:['Love that feels safe and soft.',['Write the love I want','Plan a special date','Feel deeply loved'],[['Do one loving thing for myself',10],['Send a sweet message to someone I love',2],['Write what makes me feel loved',5]]],
+ t8:['Laughing until it hurts.',['Pick the place','Choose the dates','Pack my bag'],[['Text the group chat',2],['Save a little for the trip',5],['Find one place we’d love',10]]],
+ t9:['Sunshine, cobblestones and me.',['Choose my cities','Book my flight','Land in Europe'],[['Save a little for my trip',5],['Plan one day of my trip',15],['Learn five words in a new language',10]]],
+ t11:['A home that feels like me.',['Set my budget','Find the one','Get my keys'],[['Save a little for my home',5],['Save one idea for my space',5],['Look at listings for 10 minutes',10]]],
+ t12:['I trust who I am.',['Say yes to something new','A week of kind self-talk','Walk in like her'],[['Say one kind thing to myself in the mirror',2],['Do one thing that scares me a little',10],['Write three things I love about me',5]]],
+ t13:['My story, in my words.',['Choose my idea','Write the first chapter','Finish my first draft'],[['Write 300 words',20],['Read 10 pages for inspiration',15],['Write down one idea',5]]],
+ t14:['Everything is unfolding for me.',['A week of gratitude','Let go of one worry','Feel at peace'],[['Write three things I’m grateful for',5],['Take five slow breaths',2],['Let go of one thing I can’t control',5]]],
+ t15:['Peace that doesn’t depend on anything.',['Pray every day for a week','Find my community','Feel His peace'],[['Spend 5 quiet minutes in prayer',5],['Read one verse',5],['Do one kind thing for someone',10]]]};
+const OWN=[['Take one small step toward it',10],['Picture it already done',2],['Write why it matters to me',5]];
+const WORDS=['Abundance','Magnetic','Freedom','Peace','Alignment','Gratitude','Expansion','Faith','Worthy','Overflow'];
+const HABITS=['Workout','Read','Meditate','Journal','Drink water','Skincare','Walk','Pray','Sleep early','No phone mornings','Stretch'];
+
+const st={name:'',word:'',dreams:new Set(),own:[],drink:'matcha',habits:new Set()};
+let cur=0;const LAST=6;
+
+const steps=$$('.step');
+$('#dots').innerHTML=steps.map(()=>'<b></b>').join('');
+function show(n){
+ cur=Math.max(0,Math.min(LAST,n));
+ steps.forEach((s,i)=>s.classList.toggle('on',i===cur));
+ $$('#dots b').forEach((b,i)=>{b.className=i===cur?'on':i<cur?'done':''});
+ $('#nav').style.display=(cur<=1||cur===LAST)?'none':'flex';
+ $('#back').style.visibility='visible';
+ if(cur===LAST)finish();
+ check();
+ const f=steps[cur].querySelector('input');if(f&&matchMedia('(hover:hover)').matches)setTimeout(()=>f.focus(),300);
+}
+function check(){
+ let ok=true;
+ if(cur===2)ok=st.name.trim().length>0;
+ if(cur===4)ok=st.dreams.size+st.own.length>0;
+ $('#next').disabled=!ok;
+ $('#next').textContent='Continue';
+}
+$('#next').addEventListener('click',()=>show(cur+1));
+$('#back').addEventListener('click',()=>show(cur-1));
+$$('[data-next]').forEach(b=>b.addEventListener('click',()=>show(cur+1)));
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'&&!['ownIn','habIn'].includes(e.target.id)&&!$('#next').disabled)show(cur+1)});
+
+// 1 name
+$('#name').addEventListener('input',e=>{st.name=e.target.value;const n=st.name.trim();$('#namePrev').innerHTML=n?`Good morning, ${esc(n)} <span class="s">✦</span>`:'';check()});
+
+// birthday (optional)
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+$('#bm').innerHTML+=MONTHS.map((m,i)=>`<option value="${i+1}">${m}</option>`).join('');
+$('#bd').innerHTML+=Array.from({length:31},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join('');
+function bday(){const m=+$('#bm').value,d=+$('#bd').value;st.bday=m&&d?{m,d}:null;$('#bdMsg').textContent=st.bday?`On ${MONTHS[m-1]} ${d}, your page will celebrate you ✦`:''}
+$('#bm').addEventListener('change',bday);$('#bd').addEventListener('change',bday);
+// 2 word
+function words(){ $('#wordChips').innerHTML=WORDS.map(w=>`<button class="chip${st.word===w?' on':''}" type="button" data-w="${w}">${w}</button>`).join('') }
+words();
+$('#wordChips').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;st.word=st.word===b.dataset.w?'':b.dataset.w;$('#word').value=st.word;words()});
+$('#word').addEventListener('input',e=>{st.word=e.target.value.trim();words()});
+
+// 3 dreams
+function art(a){return ''}
+function tint(a){const c=AREA[a];return ` style="background:linear-gradient(135deg,${c[0]},${c[1]})"`}
+function dreams(){
+ $('#dreams').innerHTML=DREAMS.map(d=>`<button class="dr${st.dreams.has(d.id)?' on':''}"${tint(d.area)} type="button" data-d="${d.id}" aria-pressed="${st.dreams.has(d.id)}">${art(d.area)}<span class="ck">✓</span><span class="tx"><span class="t">${esc(d.t)}</span><span class="a">${AREA[d.area][2]}</span></span></button>`).join('')
+ +st.own.map((t,i)=>`<button class="dr on"${tint('mindset')} type="button" data-own="${i}" aria-pressed="true">${art('spirituality')}<span class="ck">✓</span><span class="tx"><span class="t">${esc(t)}</span><span class="a">My own · tap to remove</span></span></button>`).join('')
+ +`<button class="dr own" type="button" data-add><span class="tx"><span class="t">+ Write my own</span><span class="a">Anything you dream of</span></span></button>`;
+ const n=st.dreams.size+st.own.length;
+ $('#count').textContent=n?`${n} ${n===1?'dream':'dreams'} chosen`:'Choose at least one dream';
+ check();
+}
+dreams();
+$('#dreams').addEventListener('click',e=>{
+ const b=e.target.closest('.dr');if(!b)return;
+ if(b.dataset.add!==undefined){$('#ownRow').classList.add('on');$('#ownIn').focus();return}
+ if(b.dataset.own!==undefined){st.own.splice(+b.dataset.own,1);return dreams()}
+ const id=b.dataset.d;st.dreams.has(id)?st.dreams.delete(id):st.dreams.add(id);dreams();
+});
+function addOwn(){const v=$('#ownIn').value.trim();if(!v)return;st.own.push(v);$('#ownIn').value='';$('#ownRow').classList.remove('on');dreams()}
+$('#ownAdd').addEventListener('click',addOwn);
+$('#ownIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addOwn()}});
+
+// 4 drink + habits
+$('#drink').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;st.drink=b.dataset.v;$$('#drink .opt').forEach(o=>o.classList.toggle('on',o===b));habits()});
+function habits(){
+ const list=HABITS.map(h=>h==='Daily matcha'&&st.drink==='coffee'?'Daily coffee':h);
+ if(st.drink==='coffee'&&st.habits.delete('Daily matcha'))st.habits.add('Daily coffee');
+ if(st.drink==='matcha'&&st.habits.delete('Daily coffee'))st.habits.add('Daily matcha');
+ const mine=[...st.habits].filter(h=>!list.includes(h));
+ $('#habits').innerHTML=[...list,...mine].map(h=>`<button class="chip${st.habits.has(h)?' on':''}" type="button" data-h="${esc(h)}">${esc(h)}</button>`).join('')+`<button class="chip" type="button" data-hadd>+ My own</button>`;
+}
+habits();
+$('#habits').addEventListener('click',e=>{if(e.target.closest('[data-hadd]')){$('#habRow').classList.add('on');$('#habIn').focus();return}const b=e.target.closest('[data-h]');if(!b)return;const h=b.dataset.h;if(st.habits.has(h))st.habits.delete(h);else if(st.habits.size<5)st.habits.add(h);habits()});
+
+function addHab(){const v=$('#habIn').value.trim();if(!v)return;if(st.habits.size>=5){$('#habIn').value='';$('#habRow').classList.remove('on');return}st.habits.add(v);$('#habIn').value='';$('#habRow').classList.remove('on');habits()}
+$('#habAdd').addEventListener('click',addHab);
+$('#habIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addHab()}});
+// 6 final
+function finish(){
+ const n=st.name.trim();
+ $('#finT').textContent=n?`Your universe is ready, ${n}`:'Your universe is ready';
+ $('#finL').textContent=st.word?`Your word for 2027: ${st.word}`:'2027 is your year';
+ const k=st.dreams.size+st.own.length;
+ $('#sum').innerHTML=[`✦ ${k} ${k===1?'dream':'dreams'}`,...(st.habits.size?[`${st.habits.size} ${st.habits.size===1?'habit':'habits'}`]:[]),st.drink==='coffee'?'Coffee':'Matcha',...(st.bday?['Birthday saved 🎂'.replace(' 🎂','')]:[])].map(t=>`<span>${esc(t)}</span>`).join('');
+ const d=$('#dust');d.innerHTML=Array.from({length:30},()=>`<i style="left:${Math.random()*100}%;animation-delay:${(Math.random()*1.6).toFixed(2)}s"></i>`).join('');
+}
+$('#back2').addEventListener('click',()=>show(cur-1));
+$('#open').addEventListener('click',()=>{
+ const ds=[...DREAMS.filter(d=>st.dreams.has(d.id)).map(d=>{const x=DET[d.id];return{area:d.area,t:d.t,line:x[0],ms:x[1],acts:x[2]}}),...st.own.map(t=>({area:'mindset',t,line:'',ms:[],acts:OWN}))];
+ localStorage.setItem('tyibh-welcome',JSON.stringify({uid:localStorage.getItem('tyibh-uid'),name:st.name.trim(),word:st.word.trim(),bday:st.bday||null,dreams:ds,drink:st.drink,habits:[...st.habits]}));
+ $('#open').disabled=true;$('#open').textContent='Opening your universe…';location.replace('/app.html');
+});
+
+show(0);
+}
+</script>
+</body>
+</html>
