@@ -6,6 +6,7 @@ let timer = 0;
 let busy = false;
 // Nothing is sent until this device has checked the cloud for a newer copy.
 let ready = false;
+const newer = (a, b) => !!a && (!b || Date.parse(a) > Date.parse(b) + 1000);
 const reveal = () => document.documentElement.classList.remove('tyb-wait');
 
 function status(text) {
@@ -69,7 +70,7 @@ async function checkNewer() {
   try {
     const row = await pullState(uid);
     const mine = localStorage.getItem('tyibh-synced-at') || '';
-    if (row && row.updated_at > mine) {
+    if (row && newer(row.updated_at, mine)) {
       const { data } = await sb.auth.getSession();
       if (data.session) { await hydrate(data.session.user); location.reload(); }
     }
@@ -108,7 +109,7 @@ function addSignOut() {
   try {
     const row = await pullState(uid);
     const mine = localStorage.getItem('tyibh-synced-at') || '';
-    if (row && row.updated_at && row.updated_at > mine) {
+    if (row && newer(row.updated_at, mine)) {
       pending = null;
       await hydrate(data.session.user);
       location.reload();
