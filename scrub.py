@@ -32,7 +32,6 @@ def scrub(s):
         ("g7.title==='Paris with Daniel'", "g7.title==='\\u0000'"),
         ("g14.title==='Spain with Daniel'", "g14.title==='\\u0000'"),
         ('<b id="meName">Estefi</b>', '<b id="meName"></b>'),
-        ("Si la Estefi de antes me viera,", "Si mi yo de antes me viera,"),
         ('data-act="reset" style="justify-self:start">Reset to my starting vision</button>', 'data-act="reset" style="justify-self:start">Start over with an empty universe</button>'),
         ("ask('Reset everything to your starting 2027 vision? Your changes in this browser will be lost.')", "ask('Start over with an empty universe? Everything you have now will be erased. Download your universe first if you want to keep it.')"),
     ]
