@@ -3753,5 +3753,39 @@ render();window.tyWrapOpen=open;
 const peek=()=>{if(location.hash==='#wrapped-preview'){history.replaceState(null,'',location.pathname+location.search);setTimeout(()=>open(YEARS[0],true),400)}};peek();addEventListener('hashchange',peek);
 })();
 </script>
+<style id="fgCss">
+#fgOv{position:fixed;inset:0;z-index:2100;display:grid;place-items:center;padding:20px;background:rgba(70,40,80,.28);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#fgOv[hidden]{display:none}
+#fgCard{position:relative;max-width:540px;width:100%;max-height:calc(100dvh - 40px);overflow:auto;background:#fbf6fa;border-radius:30px;padding:36px 40px 30px;box-shadow:0 30px 80px -30px rgba(80,40,90,.5);transform:translateY(10px) scale(.98);opacity:0;transition:transform .4s ease,opacity .35s ease}
+#fgOv.on #fgCard{transform:none;opacity:1}
+body.night #fgCard{background:#2c2552}
+#fgCard .fgx{position:absolute;top:16px;right:16px;width:36px;height:36px;min-height:0;padding:0;border-radius:50%;border:0;background:rgba(160,120,150,.12);color:var(--ink);font-size:18px;line-height:1;cursor:pointer}
+#fgCard .fgs{display:block;margin:0 auto}
+#fgCard .fgeb{font:600 11.5px Manrope,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#b8902f;margin:4px 0 18px;text-align:center}
+body.night #fgCard .fgeb{color:#ffe3a6}
+#fgCard .fghi,#fgCard .fgpr{font-family:var(--serif);font-style:italic;color:var(--head);line-height:1.2}
+#fgCard .fghi{font-size:26px;margin:0 0 12px}
+#fgCard .fgpr{font-size:24px;margin:18px 0 24px}
+#fgCard .fgp{font:500 15.5px/1.65 Manrope,sans-serif;color:var(--ink);margin:0 0 12px;text-wrap:pretty}
+#fgCard .fgbtn{display:block;margin:0 auto}
+@media(max-width:500px){#fgCard{padding:32px 24px 26px}#fgCard .fgp{font-size:14.5px}#fgCard .fghi{font-size:23px}#fgCard .fgpr{font-size:21px}}
+</style>
+<div id="fgOv" hidden role="dialog" aria-modal="true" aria-label="For the days you need it"><div id="fgCard"><button class="fgx" type="button" aria-label="Close" data-fg="close">×</button>
+<svg class="fgs" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M12 1.5C12.9 8 14.6 10.4 22.5 12 14.6 13.6 12.9 16 12 22.5 11.1 16 9.4 13.6 1.5 12 9.4 10.4 11.1 8 12 1.5Z" fill="#f2cf72"/></svg>
+<p class="fgeb">For the days you need it</p>
+<p class="fghi">Hi, beautiful.</p>
+<p class="fgp">Remember, growth isn’t a straight line. Some days you’ll feel unstoppable, other days you won’t, and that’s okay. Life will always be full of ups and downs.</p>
+<p class="fgp">Whenever you doubt yourself, remember why you started. Think about everything you’ve been through to get to this exact moment and everything you’ve already accomplished. Even the smallest wins matter.</p>
+<p class="fgp">Don’t forget that you’re capable of anything you set your mind to. The only limits are the ones you place on yourself. Keep showing up for yourself, even on the days when it feels hard. You’re becoming everything you once dreamed of.</p>
+<p class="fgpr">I’m so proud of you.</p>
+<button class="btn dark fgbtn" type="button" data-fg="close">Back to my day</button></div></div>
+<script id="fgJs">{
+const ov=document.getElementById('fgOv');let t=0;
+function open(){clearTimeout(t);ov.hidden=false;requestAnimationFrame(()=>ov.classList.add('on'));const c=document.getElementById('fgCard');c.scrollTop=0}
+function close(){ov.classList.remove('on');setTimeout(()=>{ov.hidden=true},320)}
+window.fgOpen=open;
+document.addEventListener('click',e=>{if(e.target.closest('#figure .fpill')){clearTimeout(t);t=setTimeout(open,550);return}if(e.target.closest('[data-fg="close"]')||e.target===ov)close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden)close()});
+}</script>
 </body>
 </html>
