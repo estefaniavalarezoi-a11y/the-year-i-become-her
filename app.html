@@ -1419,17 +1419,7 @@ body.night .wrw{color:#fff;background:radial-gradient(closest-side,color-mix(in 
   <div class="today glass">
     <div class="top">
       <div><h2>Today's action plan</h2><p class="mute" style="margin-top:6px">Small actions. Real change.</p></div>
-      <div class="row"><span class="sm mute" id="todayDate"></span><button class="btn sm" data-act="arc" data-id="actions">History</button></div>
-    </div>
-    <div id="acts"></div>
-    <form data-form="ownAct" id="ownForm" class="ownf"><input type="text" id="ownTx" placeholder="+ Add my own" maxlength="90" aria-label="Add my own action"><button class="btn sm">Add</button></form>
-    <p class="note" style="margin-top:14px">One step comes from your door and two from your dreams, favouring the ones with the least progress. Add one of your own, up to 4 a day.</p>
-  </div>
-</section>
-<section class="band wrap tdgrid" id="agrow">
-  <div class="today glass agx" id="agenda">
-    <div class="top">
-      <div><h2>Today's agenda <span class="agxst" aria-hidden="true">☾</span></h2><p class="mute">Where I need to be today.</p></div><button class="fkbtn" type="button" aria-label="Your fortune for today"><svg viewBox="0 0 300 260" aria-hidden="true">
+      <div class="row"><span class="sm mute" id="todayDate"></span><button class="btn sm" data-act="arc" data-id="actions">History</button><button class="fkbtn" type="button" aria-label="Your fortune for today"><svg viewBox="0 0 300 260" aria-hidden="true">
     <defs>
      <radialGradient id="fkbL" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#f8d9a4"/><stop offset=".6" stop-color="#ecb873"/><stop offset="1" stop-color="#d79a55"/></radialGradient>
      <radialGradient id="fkbR" cx="55%" cy="35%" r="75%"><stop offset="0" stop-color="#fde6bb"/><stop offset=".55" stop-color="#f3c886"/><stop offset="1" stop-color="#e0a660"/></radialGradient>
@@ -1451,7 +1441,17 @@ body.night .wrw{color:#fff;background:radial-gradient(closest-side,color-mix(in 
       <text x="246" y="232" text-anchor="middle" font-size="11" fill="#e8b64c">✦</text>
      </g>
     </g>
-   </svg></button>
+   </svg></button></div>
+    </div>
+    <div id="acts"></div>
+    <form data-form="ownAct" id="ownForm" class="ownf"><input type="text" id="ownTx" placeholder="+ Add my own" maxlength="90" aria-label="Add my own action"><button class="btn sm">Add</button></form>
+    <p class="note" style="margin-top:14px">One step comes from your door and two from your dreams, favouring the ones with the least progress. Add one of your own, up to 4 a day.</p>
+  </div>
+</section>
+<section class="band wrap tdgrid" id="agrow">
+  <div class="today glass agx" id="agenda">
+    <div class="top">
+      <div><h2>Today's agenda <span class="agxst" aria-hidden="true">☾</span></h2><p class="mute">Where I need to be today.</p></div>
     </div>
     <div id="agList"></div>
     <p class="sm mute" id="agFull" hidden></p>
@@ -3855,10 +3855,12 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden)close()}
 }</script>
 <style>.dbbgui{margin:12px 0 4px;display:grid;gap:8px}.dbrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}.dbrow>span{font-size:12.5px;color:var(--mute);min-width:74px;text-align:right}.dbch{display:inline-flex;align-items:center;gap:7px;min-height:0;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.55);font:500 13px Manrope,sans-serif;color:var(--ink);cursor:pointer}body.night .dbch{background:rgba(255,255,255,.08)}.dbch i{width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}.dbch.on{border-color:#9b4a7a;box-shadow:0 0 0 1px #9b4a7a}.dbtip{text-align:center;margin:2px 0 0}</style>
 <style id="fkCss">
-#agenda .top{position:relative}
 .fkbtn{flex:none;width:48px;height:48px;min-height:0;border-radius:50%;border:1px solid rgba(255,255,255,.75);background:rgba(255,255,255,.5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:grid;place-items:center;padding:0;cursor:pointer;box-shadow:0 10px 24px -14px rgba(120,60,110,.55);transition:transform .25s}
 .fkbtn:hover{transform:translateY(-2px) rotate(-4deg)}
 .fkbtn svg{width:32px;height:auto;transform:rotate(-6deg)}
+.fkbtn.wait{animation:fkWig 4s ease-in-out infinite}
+@keyframes fkWig{0%,62%,100%{transform:none;box-shadow:0 10px 24px -14px rgba(120,60,110,.55)}66%{transform:rotate(-12deg) scale(1.06)}70%{transform:rotate(10deg) scale(1.06)}74%{transform:rotate(-7deg) scale(1.04);box-shadow:0 0 0 6px rgba(255,214,140,.35),0 0 22px 4px rgba(255,206,110,.55)}78%{transform:rotate(4deg)}82%{transform:none;box-shadow:0 0 0 3px rgba(255,214,140,.2),0 0 16px 2px rgba(255,206,110,.4)}}
+@media(prefers-reduced-motion:reduce){.fkbtn.wait{animation:none}}
 body.night .fkbtn{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.22)}
 #fkOv{position:fixed;inset:0;z-index:2100;display:grid;place-items:center;padding:20px;background:rgba(70,40,80,.28);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 #fkOv[hidden]{display:none}
@@ -3948,8 +3950,10 @@ function today(){const f=store(),k=dkey();if(f.d===k&&F[f.i])return f;let seen=(
 const opened=()=>{const f=store();return f.d===dkey()&&!!f.o};
 function fill(){const [t,x,b]=F[today().i];fkT.textContent=t;fkX.textContent=x;fkB.textContent=b?'Inspired by '+b:'A little note from me to you'}
 function show(){fill();card.classList.remove('shake');card.classList.toggle('open',opened());card.classList.toggle('was',opened());ov.hidden=false;requestAnimationFrame(()=>ov.classList.add('on'));card.scrollTop=0}
-function crack(){if(card.classList.contains('open'))return;card.classList.add('shake');setTimeout(()=>{card.classList.remove('shake');card.classList.add('open');const f=store();if(f.d===dkey()){f.o=1;keep(f)}},480)}
-function close(){ov.classList.remove('on');setTimeout(()=>{ov.hidden=true},320)}
+function crack(){if(card.classList.contains('open'))return;card.classList.add('shake');setTimeout(()=>{card.classList.remove('shake');card.classList.add('open');const f=store();if(f.d===dkey()){f.o=1;keep(f)}mark()},480)}
+function mark(){const b=document.querySelector('.fkbtn');if(b)b.classList.toggle('wait',!opened())}
+function close(){ov.classList.remove('on');setTimeout(()=>{ov.hidden=true},320);mark()}
+mark();setTimeout(mark,4000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)mark()});setInterval(mark,60000);
 document.addEventListener('click',e=>{if(e.target.closest('.fkbtn')){show();return}if(e.target.closest('#fkSt')){crack();return}if(e.target.closest('[data-fk="close"]')||e.target===ov)close()});
 document.getElementById('fkSt').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();crack()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden)close()});
