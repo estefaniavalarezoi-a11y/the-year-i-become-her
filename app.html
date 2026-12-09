@@ -1255,6 +1255,7 @@ body.night .abyay{color:var(--head)}
  .abov3 small{font-size:9.5px;letter-spacing:.06em}
  .abcard{padding:28px 16px 18px}
 }
+.mtstar{width:16px;height:16px;vertical-align:-3px;margin-left:5px;filter:drop-shadow(0 0 4px rgba(255,206,90,.9));animation:mtTw 2.4s ease-in-out infinite}@keyframes mtTw{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}@media(prefers-reduced-motion:reduce){.mtstar{animation:none}}
 </style>
 <style id="wrCss">/* 2027 Wrapped (prefix wr) */
 #wrInv{margin-top:clamp(10px,1.3vw,18px)}
@@ -2793,7 +2794,7 @@ render();initMeet();moAuto();srRender();srNotice();setAudio($('#stDream').value)
 
 function logMatcha(){const h=S.habits.find(x=>/matcha/i.test(x.name));if(!h){toast('Add a matcha habit first');return}const l=S.hlog[h.id]=S.hlog[h.id]||{};if(l[TODAY]){toast('Matcha already logged today');return}l[TODAY]=true;toast('Matcha logged. A new star is lit');commit()}
 {const btn=$('.bowlbtn'),svg=$('#bowl'),wk=svg.querySelector('.whisk'),fill=$('#wfill'),msg=$('#wmsg');let dist=0,lx=null,lt=0,idle,done=false,cx=0,vx=0;
- const NEED=2600;{const mh=S.habits.find(x=>/matcha/i.test(x.name));done=!!(mh&&S.hlog[mh.id]&&S.hlog[mh.id][TODAY]);if(done)dist=NEED}const set=()=>{const p=Math.min(1,dist/NEED);fill.style.width=(p*100)+'%';msg.textContent=done?'Matcha logged for today ✿':p>0?(p<.5?'Keep whisking…':p<1?'Almost foamy…':''):'Whisk to start'};
+ const NEED=2600;{const mh=S.habits.find(x=>/matcha/i.test(x.name));done=!!(mh&&S.hlog[mh.id]&&S.hlog[mh.id][TODAY]);if(done)dist=NEED}const set=()=>{const p=Math.min(1,dist/NEED);fill.style.width=(p*100)+'%';msg.innerHTML=done?'Matcha logged for today <svg class="mtstar" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2C22 16 24.5 18 38 20 24.5 22 22 24 20 38 18 24 15.5 22 2 20 15.5 18 18 16 20 2Z" fill="#ffd86b" stroke="#e9b84a" stroke-width="1"/></svg>':p>0?(p<.5?'Keep whisking…':p<1?'Almost foamy…':''):'Whisk to start'};
  const move=e=>{const r=svg.getBoundingClientRect(),sx=400/r.width,x=(e.clientX-r.left)*sx;
   const tx=Math.max(-90,Math.min(60,x-234));vx=lx===null?0:x-lx;lx=x;
   wk.style.transform=`translateX(${tx}px) rotate(${Math.max(-14,Math.min(14,vx*.8))}deg)`;
