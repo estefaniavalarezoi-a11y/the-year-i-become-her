@@ -4,6 +4,9 @@ const uid = localStorage.getItem('tyibh-uid');
 let pending = null;
 let timer = 0;
 let busy = false;
+// Nothing is sent until this device has checked the cloud for a newer copy.
+let ready = false;
+const reveal = () => document.documentElement.classList.remove('tyb-wait');
 
 function status(text) {
   document.querySelectorAll('.me small').forEach((el) => { el.textContent = text; });
@@ -14,6 +17,7 @@ function status(text) {
 async function flush() {
   clearTimeout(timer);
   if (busy || pending === null) return;
+  if (!ready) { timer = setTimeout(flush, 600); return; }
   busy = true;
   const raw = pending;
   pending = null;
@@ -58,9 +62,10 @@ addEventListener('tyibh-audio', (e) => {
 });
 
 // Coming back to the app: save what's waiting, or bring in changes made on another device.
-document.addEventListener('visibilitychange', async () => {
-  if (document.hidden) { flush(); return; }
-  if (pending !== null || busy || !uid) return;
+let lastCheck = 0;
+async function checkNewer() {
+  if (!ready || pending !== null || busy || !uid || Date.now() - lastCheck < 4000) return;
+  lastCheck = Date.now();
   try {
     const row = await pullState(uid);
     const mine = localStorage.getItem('tyibh-synced-at') || '';
@@ -69,14 +74,17 @@ document.addEventListener('visibilitychange', async () => {
       if (data.session) { await hydrate(data.session.user); location.reload(); }
     }
   } catch (e) { console.error(e); }
-});
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden) flush(); else checkNewer(); });
+addEventListener('focus', checkNewer);
+addEventListener('pageshow', (e) => { if (e.persisted) checkNewer(); });
 addEventListener('online', flush);
 addEventListener('pagehide', flush);
 
 async function signOut() {
   await flush();
   await sb.auth.signOut();
-  ['tyibh-uid', 'tyibh-synced-at', 'tyibh-urlmap', 'tyibh-audio-r2', STATE_KEY].forEach((k) => localStorage.removeItem(k));
+  ['tyibh-uid', 'tyibh-synced-at', 'tyibh-urlmap', 'tyibh-audio-r2', 'tyibh-before-sync', STATE_KEY].forEach((k) => localStorage.removeItem(k));
   try { indexedDB.deleteDatabase('tyibh-audio'); } catch {}
   location.replace('/');
 }
@@ -96,6 +104,21 @@ function addSignOut() {
   const { data } = await sb.auth.getSession();
   if (!data.session || !uid || data.session.user.id !== uid) { location.replace('/'); return; }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addSignOut); else addSignOut();
+  // Opening the page: if another device saved something newer, bring it in before anything is saved from here.
+  try {
+    const row = await pullState(uid);
+    const mine = localStorage.getItem('tyibh-synced-at') || '';
+    if (row && row.updated_at && row.updated_at > mine) {
+      pending = null;
+      await hydrate(data.session.user);
+      location.reload();
+      return;
+    }
+  } catch (e) { console.error(e); }
+  ready = true;
+  lastCheck = Date.now();
+  reveal();
+  if (pending !== null) flush();
   // First visit: store the starting page right away so it exists in the cloud.
   if (!localStorage.getItem('tyibh-synced-at')) {
     const raw = localStorage.getItem(STATE_KEY);

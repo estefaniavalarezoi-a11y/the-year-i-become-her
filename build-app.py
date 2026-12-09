@@ -4,7 +4,9 @@ from scrub import scrub, check
 src, dst = sys.argv[1], sys.argv[2]
 s = open(src, encoding='utf-8').read()
 gate = ('<link rel="manifest" href="/manifest.webmanifest">'
-        '<script>if(!localStorage.getItem("tyibh-uid"))location.replace("/");</script>'
+        '<style>html.tyb-wait body{opacity:0}</style>'
+        '<script>if(!localStorage.getItem("tyibh-uid"))location.replace("/");'
+        'document.documentElement.classList.add("tyb-wait");setTimeout(function(){document.documentElement.classList.remove("tyb-wait")},4000);</script>'
         '<script type="module" src="/src/sync.js"></script>')
 s = s.replace('</head>', gate + '</head>', 1)
 start = s.index('<footer>')

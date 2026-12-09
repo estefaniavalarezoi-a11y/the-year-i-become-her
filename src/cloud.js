@@ -228,6 +228,8 @@ export async function hydrate(user) {
       row.updated_at = await pushState(user.id, row.state);
     }
     const local = await fromCloud(row.state);
+    // Keep this device's last copy once, just in case.
+    try { const prev = localStorage.getItem(STATE_KEY); if (prev) localStorage.setItem('tyibh-before-sync', prev); } catch {}
     localStorage.setItem(STATE_KEY, JSON.stringify(local));
     localStorage.setItem('tyibh-synced-at', row.updated_at);
   } else {
