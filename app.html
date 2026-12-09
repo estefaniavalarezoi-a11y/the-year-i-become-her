@@ -1429,7 +1429,29 @@ body.night .wrw{color:#fff;background:radial-gradient(closest-side,color-mix(in 
 <section class="band wrap tdgrid" id="agrow">
   <div class="today glass agx" id="agenda">
     <div class="top">
-      <div><h2>Today's agenda <span class="agxst" aria-hidden="true">☾</span></h2><p class="mute">Where I need to be today.</p></div>
+      <div><h2>Today's agenda <span class="agxst" aria-hidden="true">☾</span></h2><p class="mute">Where I need to be today.</p></div><button class="fkbtn" type="button" aria-label="Your fortune for today"><svg viewBox="0 0 300 260" aria-hidden="true">
+    <defs>
+     <radialGradient id="fkbL" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#f8d9a4"/><stop offset=".6" stop-color="#ecb873"/><stop offset="1" stop-color="#d79a55"/></radialGradient>
+     <radialGradient id="fkbR" cx="55%" cy="35%" r="75%"><stop offset="0" stop-color="#fde6bb"/><stop offset=".55" stop-color="#f3c886"/><stop offset="1" stop-color="#e0a660"/></radialGradient>
+     <filter id="fkbS" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="#a0623a" flood-opacity=".22"/></filter>
+    </defs>
+    <g filter="url(#fkbS)">
+     <g class="half hl">
+      <path d="M178 18 C 130 6, 52 40, 36 100 C 24 146, 46 186, 82 196 C 118 176, 142 130, 160 70 C 166 48, 172 30, 178 18 Z" fill="url(#fkbL)"/>
+      <path d="M178 18 C 192 34, 174 92, 152 148 C 142 174, 130 194, 118 206 C 134 160, 150 100, 160 70 C 166 48, 172 30, 178 18 Z" fill="#c9803e"/>
+      <path d="M62 70 C 80 46, 112 30, 146 26" stroke="#fff3dc" stroke-width="7" stroke-linecap="round" fill="none" opacity=".7"/>
+     </g>
+     <g class="half hr">
+      <path d="M178 18 C 228 16, 290 70, 282 140 C 276 196, 236 236, 180 240 C 156 242, 140 232, 136 220 C 152 178, 170 128, 184 72 C 189 50, 187 30, 178 18 Z" fill="url(#fkbR)"/>
+      <path d="M136 220 C 164 226, 214 224, 254 202 C 238 226, 210 238, 180 240 C 156 242, 140 232, 136 220 Z" fill="#c9803e" opacity=".85"/>
+      <path d="M214 34 C 246 50, 268 82, 272 116" stroke="#fff3dc" stroke-width="6" stroke-linecap="round" fill="none" opacity=".6"/>
+     </g>
+     <g class="tip" style="transition:opacity .3s">
+      <path d="M206 216 L 258 198 L 270 244 L 236 238 Z" fill="#fffdf7"/>
+      <text x="246" y="232" text-anchor="middle" font-size="11" fill="#e8b64c">✦</text>
+     </g>
+    </g>
+   </svg></button>
     </div>
     <div id="agList"></div>
     <p class="sm mute" id="agFull" hidden></p>
@@ -3832,5 +3854,105 @@ document.addEventListener('click',e=>{if(e.target.closest('#figure .fpill')){cle
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden)close()});
 }</script>
 <style>.dbbgui{margin:12px 0 4px;display:grid;gap:8px}.dbrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}.dbrow>span{font-size:12.5px;color:var(--mute);min-width:74px;text-align:right}.dbch{display:inline-flex;align-items:center;gap:7px;min-height:0;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.55);font:500 13px Manrope,sans-serif;color:var(--ink);cursor:pointer}body.night .dbch{background:rgba(255,255,255,.08)}.dbch i{width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}.dbch.on{border-color:#9b4a7a;box-shadow:0 0 0 1px #9b4a7a}.dbtip{text-align:center;margin:2px 0 0}</style>
+<style id="fkCss">
+#agenda .top{position:relative}
+.fkbtn{flex:none;width:48px;height:48px;min-height:0;border-radius:50%;border:1px solid rgba(255,255,255,.75);background:rgba(255,255,255,.5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:grid;place-items:center;padding:0;cursor:pointer;box-shadow:0 10px 24px -14px rgba(120,60,110,.55);transition:transform .25s}
+.fkbtn:hover{transform:translateY(-2px) rotate(-4deg)}
+.fkbtn svg{width:32px;height:auto;transform:rotate(-6deg)}
+body.night .fkbtn{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.22)}
+#fkOv{position:fixed;inset:0;z-index:2100;display:grid;place-items:center;padding:20px;background:rgba(70,40,80,.28);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#fkOv[hidden]{display:none}
+#fkCard{position:relative;max-width:460px;width:100%;max-height:calc(100dvh - 40px);overflow:auto;background:#fbf6fa;border-radius:30px;padding:34px 34px 28px;text-align:center;box-shadow:0 30px 80px -30px rgba(80,40,90,.5);transform:translateY(10px) scale(.98);opacity:0;transition:transform .4s ease,opacity .35s ease}
+#fkOv.on #fkCard{transform:none;opacity:1}
+body.night #fkCard{background:#2c2552}
+#fkCard .fkx{position:absolute;top:16px;right:16px;width:36px;height:36px;min-height:0;padding:0;border-radius:50%;border:0;background:rgba(160,120,150,.12);color:var(--ink);font-size:18px;line-height:1;cursor:pointer}
+#fkCard .fkh{font:italic 30px/1.15 var(--serif);color:var(--head);margin:4px 0 4px}
+#fkCard .fkl{font:500 14.5px/1.5 Manrope,sans-serif;color:var(--mute);margin:0}
+.fkst{position:relative;height:240px;width:290px;margin:4px auto 0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.fkst:focus-visible{outline:2px dashed var(--head);outline-offset:6px;border-radius:20px}
+.fkglow{position:absolute;left:50%;top:56%;width:230px;height:120px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(255,214,150,.55),rgba(255,214,150,0));transition:opacity .6s}
+body.night .fkglow{background:radial-gradient(closest-side,rgba(255,222,160,.35),rgba(255,222,160,0))}
+.fkck{position:absolute;left:50%;top:50%;width:210px;transform:translate(-50%,-50%);animation:fkBob 3.4s ease-in-out infinite}
+.fkck svg{display:block;width:100%;height:auto;overflow:visible}
+.fkck .half{transition:transform .9s cubic-bezier(.3,1.4,.5,1);transform-box:fill-box}
+.fkck .hl{transform-origin:80% 90%}.fkck .hr{transform-origin:20% 90%}
+.fksp{position:absolute;font-size:14px;color:#e8b64c;opacity:0;animation:fkTw 2.6s ease-in-out infinite}
+body.night .fksp{color:#ffe3a6}
+.fksp.a{left:28px;top:52px}.fksp.b{right:32px;top:38px;animation-delay:.9s}.fksp.c{right:52px;bottom:44px;animation-delay:1.6s;font-size:11px}
+@keyframes fkBob{0%,100%{transform:translate(-50%,-50%) rotate(-2deg)}50%{transform:translate(-50%,-54%) rotate(2deg)}}
+@keyframes fkTw{0%,100%{opacity:0;transform:scale(.6)}50%{opacity:1;transform:scale(1)}}
+@keyframes fkShake{0%,100%{transform:translate(-50%,-50%) rotate(0)}20%{transform:translate(-50%,-50%) rotate(-6deg)}40%{transform:translate(-50%,-50%) rotate(5deg)}60%{transform:translate(-50%,-50%) rotate(-4deg)}80%{transform:translate(-50%,-50%) rotate(3deg)}}
+#fkCard.shake .fkck{animation:fkShake .5s ease-in-out}
+#fkCard.open .fkck{animation:none;transform:translate(-50%,-50%)}
+#fkCard.open .hl{transform:translate(-60px,6px) rotate(-22deg)}
+#fkCard.open .hr{transform:translate(60px,6px) rotate(22deg)}
+#fkCard.open .tip{opacity:0}
+#fkCard.open .fkglow{opacity:.5}
+.fkhint{font:500 13px Manrope,sans-serif;color:var(--mute);margin:2px 0 0}
+#fkCard.open .fkhint{display:none}
+.fkslip{position:relative;margin:-96px auto 0;max-width:380px;background:#fffdf7;color:#45293f;border-radius:6px;padding:22px 24px 18px;text-align:left;box-shadow:0 14px 34px -16px rgba(120,80,60,.45);display:none}
+body.night .fkslip{background:#fff8ee}
+#fkCard.open .fkslip{display:block;animation:fkUnroll .9s .35s cubic-bezier(.2,.8,.2,1) both}
+#fkCard.open.was .fkslip,#fkCard.open.was .fkacts{animation:none}
+#fkCard.open.was .half{transition:none}
+@keyframes fkUnroll{0%{clip-path:inset(0 50% 0 50%);opacity:0;transform:translateY(-40px) scale(.9)}30%{opacity:1}100%{clip-path:inset(-20px -20px -40px -20px);opacity:1;transform:none}}
+.fkslip .fkey{display:flex;align-items:center;gap:8px;font:600 10.5px Manrope,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#b8902f;margin:0 0 10px}
+.fkslip .fkey i{font-style:normal;color:#e8b64c}
+.fkslip .fktt{font:italic 25px/1.15 var(--serif);color:#8c4a6e;margin:0 0 8px}
+.fkslip .fktx{font:500 15px/1.6 Manrope,sans-serif;margin:0 0 14px;text-wrap:pretty}
+.fkslip .fkby{font:500 12.5px Manrope,sans-serif;color:#9a7a8e;margin:0;padding-top:10px;border-top:1px dashed rgba(140,74,110,.22)}
+.fkacts{display:none;flex-direction:column;align-items:center;gap:6px;margin-top:22px}
+#fkCard.open .fkacts{display:flex;animation:fkIn .4s 1.1s both}
+@keyframes fkIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.fkacts .fkok{min-height:46px;padding:0 26px;border-radius:999px;border:0;background:linear-gradient(135deg,#e8a3c0,#c98bb7);color:#fff;font:600 14.5px Manrope,sans-serif;cursor:pointer;box-shadow:0 10px 24px -12px rgba(160,70,120,.6)}
+.fkacts .fknote{font:500 12.5px Manrope,sans-serif;color:var(--mute);margin:4px 0 0}
+@media(max-width:500px){#fkCard{padding:30px 22px 24px}#fkCard .fkh{font-size:27px}.fkst{width:250px;height:210px}.fkck{width:180px}.fkslip{margin-top:-80px;padding:20px 20px 16px}.fkslip .fktx{font-size:14.5px}.fkslip .fktt{font-size:23px}}
+@media(prefers-reduced-motion:reduce){.fkck,.fksp{animation:none}}
+</style>
+<div id="fkOv" hidden role="dialog" aria-modal="true" aria-label="Your fortune for today"><div id="fkCard"><button class="fkx" type="button" aria-label="Close" data-fk="close">×</button>
+<h2 class="fkh">Your fortune for today</h2><p class="fkl">Tiny practices that changed my life.</p>
+<div class="fkst" id="fkSt" role="button" tabindex="0" aria-label="Open your fortune cookie"><div class="fkglow"></div><span class="fksp a">✦</span><span class="fksp b">✦</span><span class="fksp c">✦</span><div class="fkck"><svg viewBox="0 0 300 260" aria-hidden="true">
+    <defs>
+     <radialGradient id="fkoL" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#f8d9a4"/><stop offset=".6" stop-color="#ecb873"/><stop offset="1" stop-color="#d79a55"/></radialGradient>
+     <radialGradient id="fkoR" cx="55%" cy="35%" r="75%"><stop offset="0" stop-color="#fde6bb"/><stop offset=".55" stop-color="#f3c886"/><stop offset="1" stop-color="#e0a660"/></radialGradient>
+     <filter id="fkoS" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="#a0623a" flood-opacity=".22"/></filter>
+    </defs>
+    <g filter="url(#fkoS)">
+     <g class="half hl">
+      <path d="M178 18 C 130 6, 52 40, 36 100 C 24 146, 46 186, 82 196 C 118 176, 142 130, 160 70 C 166 48, 172 30, 178 18 Z" fill="url(#fkoL)"/>
+      <path d="M178 18 C 192 34, 174 92, 152 148 C 142 174, 130 194, 118 206 C 134 160, 150 100, 160 70 C 166 48, 172 30, 178 18 Z" fill="#c9803e"/>
+      <path d="M62 70 C 80 46, 112 30, 146 26" stroke="#fff3dc" stroke-width="7" stroke-linecap="round" fill="none" opacity=".7"/>
+     </g>
+     <g class="half hr">
+      <path d="M178 18 C 228 16, 290 70, 282 140 C 276 196, 236 236, 180 240 C 156 242, 140 232, 136 220 C 152 178, 170 128, 184 72 C 189 50, 187 30, 178 18 Z" fill="url(#fkoR)"/>
+      <path d="M136 220 C 164 226, 214 224, 254 202 C 238 226, 210 238, 180 240 C 156 242, 140 232, 136 220 Z" fill="#c9803e" opacity=".85"/>
+      <path d="M214 34 C 246 50, 268 82, 272 116" stroke="#fff3dc" stroke-width="6" stroke-linecap="round" fill="none" opacity=".6"/>
+     </g>
+     <g class="tip" style="transition:opacity .3s">
+      <path d="M206 216 L 258 198 L 270 244 L 236 238 Z" fill="#fffdf7"/>
+      <text x="246" y="232" text-anchor="middle" font-size="11" fill="#e8b64c">✦</text>
+     </g>
+    </g>
+   </svg></div></div>
+<p class="fkhint">Tap the cookie to open it.</p>
+<div class="fkslip" aria-live="polite"><p class="fkey"><i>✦</i> Your fortune</p><h3 class="fktt" id="fkT"></h3><p class="fktx" id="fkX"></p><p class="fkby" id="fkB"></p></div>
+<div class="fkacts"><button class="fkok" type="button" data-fk="close">I’ll keep it with me</button><p class="fknote">A new fortune is waiting for you tomorrow.</p></div>
+</div></div>
+<script id="fkJs">{
+const F=[["Give yourself a high five.", "Look in the mirror this morning and high five yourself. You’re the one who’s been showing up for you.", "Mel Robbins"], ["Count 5-4-3-2-1 and move.", "When you feel yourself hesitating, count backwards and do it before your mind talks you out of it.", "Mel Robbins"], ["Let them.", "Someone doing something that bothers you? Let them. Put that energy back into your own life.", "Mel Robbins"], ["Decide who you’ll be.", "Before you get out of bed, decide who you’re going to be today. Don’t wait to feel like her, just act like her.", "Joe Dispenza"], ["Catch the old you.", "Today, notice one moment when the old you shows up, the worry, the scroll, the doubt, and gently choose differently.", "Joe Dispenza"], ["Say “I love you” in the mirror.", "Look into your eyes and say it with your name. It feels strange at first, and that’s the point.", "Louise Hay"], ["Write “I am enough”.", "Write it where you’ll see it: your mirror, your phone, a sticky note. Read it every time you pass by.", "Marisa Peer"], ["Come back to now.", "When you catch yourself worrying about something that hasn’t happened, take three slow breaths and feel your hands.", "Eckhart Tolle"], ["Watch your thoughts.", "Today, notice one thought and say “there’s that thought.” You are the one noticing, not the thought.", "Eckhart Tolle"], ["Fall asleep living your dream.", "Tonight, as you drift off, imagine one small scene that would only happen if your dream came true. Feel it as if it’s real.", "Neville Goddard"], ["Your last five minutes.", "The last thoughts before you sleep stay with you all night. Make them kind ones about yourself.", "Wayne Dyer"], ["Count ten thank yous.", "Before your coffee, think of ten things you’re grateful for, and say “thank you” for each one.", "Rhonda Byrne"], ["Cast one vote for her.", "Every small action is a vote for who you’re becoming. What’s one vote you can cast today?", "James Clear"], ["Just two minutes.", "Don’t do the whole thing. Do two minutes of it today. Starting is the real win.", "James Clear"], ["Write three pages.", "Tomorrow morning, before anything else, write whatever comes to your mind. No rules, no rereading.", "Julia Cameron"], ["Ask “Is it true?”", "When a painful thought shows up, ask yourself: is it true? Can I really know it’s true?", "Byron Katie"], ["Be kind to yourself today.", "Put a hand on your heart and say what you’d tell a friend who’s struggling.", "Kristin Neff"], ["Everything is figureoutable.", "Whatever is worrying you today, you don’t need the whole answer. Just the next step.", "Marie Forleo"], ["Read your dream out loud.", "Write what you want and by when, and read it out loud twice today, morning and night.", "Napoleon Hill"], ["A tiny morning ritual.", "One minute of silence, one affirmation, one line in your journal. Small is still powerful.", "Hal Elrod"], ["Dress like her.", "Wear something today that the woman you’re becoming would wear, even if you’re staying home.", ""], ["Choose from love, not fear.", "Before your next decision, ask yourself: what would I choose if I weren’t afraid?", ""], ["Do the hardest thing first.", "Pick the one task you keep avoiding and do it before anything else. The rest of the day feels lighter.", "Brian Tracy"], ["Find the morning light.", "Step outside for ten minutes after you wake up, no sunglasses. Your body and your mood will thank you.", "Andrew Huberman"], ["Stand like her for two minutes.", "Before something that scares you, stand tall, hands on your hips, chin up. Let your body lead your mind.", "Amy Cuddy"], ["Choose to see it differently.", "When something upsets you today, say softly: “I choose to see this differently.”", "Gabby Bernstein"], ["Say the four healing words.", "Think of someone, or yourself, and say: I’m sorry. Please forgive me. Thank you. I love you.", "Ho’oponopono"], ["Three good things.", "Tonight, write three things that went well today and why they happened.", "Martin Seligman"], ["“The story I’m telling myself is…”", "When something hurts, start with that sentence. It reminds you that it’s a story, not always the truth.", "Brené Brown"], ["Hold it for 17 seconds.", "Think of your dream and hold the feeling for 17 seconds, then a little longer. That’s how a wish starts to feel real.", "Abraham Hicks"], ["We can do hard things.", "When today feels heavy, put your hand on your heart and say it out loud: I can do hard things.", "Glennon Doyle"]];
+const ov=document.getElementById('fkOv'),card=document.getElementById('fkCard');
+const dkey=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const W=window.tyWrap,store=()=>{const S=W&&W.S&&W.S();if(S){if(!S.fk||typeof S.fk!=='object')S.fk={};return S.fk}try{return JSON.parse(localStorage.getItem('tyibh-fk'))||{}}catch(_){return{}}};
+const keep=f=>{if(W&&W.S&&W.S()){W.S().fk=f;W.save()}else try{localStorage.setItem('tyibh-fk',JSON.stringify(f))}catch(_){}};
+function today(){const f=store(),k=dkey();if(f.d===k&&F[f.i])return f;let seen=(f.seen||[]).filter(i=>i<F.length);if(seen.length>=F.length)seen=[];const left=F.map((_,i)=>i).filter(i=>!seen.includes(i)&&i!==f.i);const pool=left.length?left:F.map((_,i)=>i);const i=pool[Math.floor(Math.random()*pool.length)];const n={d:k,i,o:0,seen:[...seen,i]};keep(n);return n}
+const opened=()=>{const f=store();return f.d===dkey()&&!!f.o};
+function fill(){const [t,x,b]=F[today().i];fkT.textContent=t;fkX.textContent=x;fkB.textContent=b?'Inspired by '+b:'A little note from me to you'}
+function show(){fill();card.classList.remove('shake');card.classList.toggle('open',opened());card.classList.toggle('was',opened());ov.hidden=false;requestAnimationFrame(()=>ov.classList.add('on'));card.scrollTop=0}
+function crack(){if(card.classList.contains('open'))return;card.classList.add('shake');setTimeout(()=>{card.classList.remove('shake');card.classList.add('open');const f=store();if(f.d===dkey()){f.o=1;keep(f)}},480)}
+function close(){ov.classList.remove('on');setTimeout(()=>{ov.hidden=true},320)}
+document.addEventListener('click',e=>{if(e.target.closest('.fkbtn')){show();return}if(e.target.closest('#fkSt')){crack();return}if(e.target.closest('[data-fk="close"]')||e.target===ov)close()});
+document.getElementById('fkSt').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();crack()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden)close()});
+}</script>
 </body>
 </html>
