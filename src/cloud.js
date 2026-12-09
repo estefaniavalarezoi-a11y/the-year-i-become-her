@@ -158,18 +158,19 @@ function audioDb() {
 /** Voices still in Supabase are copied to R2 once (the Supabase copy stays as a backup). */
 async function migrateAudio(uid, have) {
   const { data, error } = await sb.storage.from(BUCKET).list(`${uid}/audio`, { limit: 200 });
-  if (error || !data) return have;
+  if (error || !data) return { have, done: false };
+  let done = true;
   const names = new Set(have.map((f) => f.path.split('/').pop()));
   for (const f of data) {
     if (!f.name || f.name.startsWith('.') || names.has(f.name)) continue;
     try {
       const { data: blob } = await sb.storage.from(BUCKET).download(`${uid}/audio/${f.name}`);
-      if (!blob) continue;
+      if (!blob) { done = false; continue; }
       await r2Put(`${uid}/audio/${f.name}`, blob, blob.type || 'audio/webm');
       have.push({ path: `${uid}/audio/${f.name}` });
-    } catch (e) { console.warn('voice not moved yet', f.name, e); }
+    } catch (e) { done = false; console.warn('voice not moved yet', f.name, e); }
   }
-  return have;
+  return { have, done };
 }
 
 export async function pullAudio(uid) {
@@ -177,8 +178,10 @@ export async function pullAudio(uid) {
   try {
     files = await r2List('audio');
     if (!localStorage.getItem('tyibh-audio-r2')) {
-      files = await migrateAudio(uid, files);
-      localStorage.setItem('tyibh-audio-r2', '1');
+      const m = await migrateAudio(uid, files);
+      files = m.have;
+      if (m.done) localStorage.setItem('tyibh-audio-r2', '1');
+      else return; // keep the voices already on this device until every one has moved
     }
   } catch (e) { console.warn('voices: R2 not reachable', e); return; }
   const db = await audioDb();
