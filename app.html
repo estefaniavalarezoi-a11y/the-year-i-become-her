@@ -1400,7 +1400,7 @@ body.night .wrw{color:#fff;background:radial-gradient(closest-side,color-mix(in 
     <p class="mantra"><span id="cMLab">2027 mantra</span> · <i id="cMantra"></i></p>
   </div>
   <button class="sndbtn" aria-label="Turn pond sound off">🔈</button>
-  <p class="pondhint" id="pondHint"><span class="phl">Tap a lily pad to open its page. </span>Tap the moon for night.</p>
+  <p class="pondhint" id="pondHint">Tap the moon for night.</p>
 </section>
 <div class="wrap"><div class="greet glass" id="greet"></div></div>
 <div class="wrap" id="wrInv" hidden></div>
@@ -2613,7 +2613,7 @@ function tcNums(){const i=dayIdx();return TCK.map((_,k)=>ANG[(i+k*3)%ANG.length]
 function renderCards(flipNow=true){const el=document.getElementById('tCards');if(!el)return;const ch=S.tcards[TODAY],nums=tcNums();
  const one=(k,i,pick,lock)=>`<button class="tcard${pick&&flipNow?' flip':''}${lock?' locked':''}" data-act="tcPick" data-id="${k}" aria-label="${TCN[k]} card, ${nums[i]}${lock?', opens tomorrow':''}"><span class="tin"><span class="tback"><span class="tnum">${nums[i]}</span>${TCART[k]}<span class="tname">${TCN[k]}</span></span><span class="tfront"><span class="tnum">${pick?ch.n:nums[i]}</span><span class="tmsg">${pick?esc(ch.t):''}</span><span class="tname">✦ <span class="tnl">today's </span>reminder</span></span></span></button>`;
  const all=ch&&ch.all;el.classList.toggle('solo',!!ch&&!all);el.innerHTML=!ch?TCK.map((k,i)=>one(k,i,false)).join(''):all?TCK.map((k,i)=>k===ch.c?one(k,i,true):one(k,i,false,true)).join(''):one(ch.c,TCK.indexOf(ch.c),true);
- $('#tcInfo').textContent=!ch?'Choose one card. It will be your reminder for the day.':all?'Your card is open. The other two rest until tomorrow ✦ Tap your card to see it alone.':'This is what you needed to hear today. Tap it to see all three cards ✦'}
+ $('#tcInfo').textContent=!ch?'Choose one card. It will be your reminder for the day.':all?'Tap your card to see it alone.':'Tap to see all 3 cards.'}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act="tcPick"]');if(!b||b.dataset.busy)return;if(S.tcards[TODAY]){if(b.classList.contains('locked')){toast('You already chose your card today ✦ these open tomorrow');return}S.tcards[TODAY].all=!S.tcards[TODAY].all;save();renderCards(true);return}const k=b.dataset.id,used=new Set(Object.values(S.tcards).slice(-20).map(x=>x.t)),pool=REM.filter(t=>!used.has(t)),src=pool.length?pool:REM;
  document.querySelectorAll('#tCards .tcard').forEach(c=>{c.dataset.busy=1;if(c!==b)c.classList.add('gone')});b.classList.add('chosen');
  setTimeout(()=>{S.tcards[TODAY]={c:k,t:src[Math.floor(Math.random()*src.length)],n:tcNums()[TCK.indexOf(k)]};save();renderCards(false);const c=document.querySelector('#tCards .tcard');requestAnimationFrame(()=>requestAnimationFrame(()=>{c.classList.add('flip');if(typeof starfall==='function')setTimeout(starfall,600)}))},520)});
@@ -2931,10 +2931,10 @@ hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();ptr
 hero.addEventListener('pointerleave',()=>{ptr=null;lastP=null;followers=[]});
 disp.addEventListener('pointerdown',e=>{const r=hero.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,m=moon();
  {const hp=PADS.find(p=>p._x!=null&&Math.hypot(x-p._x,y-p._y)<p._r*1.15);if(hp){hp.hop=performance.now();pondDrop(1)}}
- if(Math.hypot(x-m.x,y-m.y)<m.r*1.8){night=!night;hero.classList.toggle('night',night);document.body.classList.toggle('night',night);try{localStorage.setItem('tyibh-night',night?'1':'')}catch(_){}document.getElementById('pondHint').innerHTML=night?'Tap the moon for morning.':'<span class="phl">Tap a lily pad to open its page. </span>Tap the moon for night.'}
+ if(Math.hypot(x-m.x,y-m.y)<m.r*1.8){night=!night;hero.classList.toggle('night',night);document.body.classList.toggle('night',night);try{localStorage.setItem('tyibh-night',night?'1':'')}catch(_){}document.getElementById('pondHint').innerHTML=night?'Tap the moon for morning.':'Tap the moon for night.'}
  rip.push({x,y,r:0,m:160});drop(x,y,24,2.4);if(RM)draw()});
 try{if(localStorage.getItem('tyibh-night')){night=true;hero.classList.add('night');document.body.classList.add('night');const ph=document.getElementById('pondHint');if(ph)ph.innerHTML='Tap the moon for morning.'}}catch(_){}
-addEventListener('tyibh-night',()=>{night=!night;hero.classList.toggle('night',night);document.body.classList.toggle('night',night);try{localStorage.setItem('tyibh-night',night?'1':'')}catch(_){}document.getElementById('pondHint').innerHTML=night?'Tap the moon for morning.':'<span class="phl">Tap a lily pad to open its page. </span>Tap the moon for night.'});
+addEventListener('tyibh-night',()=>{night=!night;hero.classList.toggle('night',night);document.body.classList.toggle('night',night);try{localStorage.setItem('tyibh-night',night?'1':'')}catch(_){}document.getElementById('pondHint').innerHTML=night?'Tap the moon for morning.':'Tap the moon for night.'});
 if(!RM)requestAnimationFrame(loop);
 }
 </script>
@@ -3039,7 +3039,7 @@ const pondRO=new ResizeObserver(size);pondRO.observe(hero);
 hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();ptr={x:e.clientX-r.left,y:e.clientY-r.top};if(!followers.length)pickT=0;if(lastP){const d=Math.hypot(ptr.x-lastP.x,ptr.y-lastP.y),n=Math.min(8,Math.ceil(d/12));for(let i=1;i<=n;i++)drop(lastP.x+(ptr.x-lastP.x)*i/n,lastP.y+(ptr.y-lastP.y)*i/n,13,.42)}lastP={...ptr};if(RM){simWater();draw()}});
 hero.addEventListener('pointerleave',()=>{ptr=null;lastP=null;followers=[]});
 hero.addEventListener('pointerdown',e=>{const r=hero.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,m=moon();
- if(Math.hypot(x-m.x,y-m.y)<m.r*1.8){night=!night;hero.classList.toggle('night',night);document.body.classList.toggle('night',night);try{localStorage.setItem('tyibh-night',night?'1':'')}catch(_){}(document.getElementById('pondHint')||{}).innerHTML=night?'Tap the moon for morning.':'<span class="phl">Tap a lily pad to open its page. </span>Tap the moon for night.'}
+ if(Math.hypot(x-m.x,y-m.y)<m.r*1.8){night=!night;hero.classList.toggle('night',night);document.body.classList.toggle('night',night);try{localStorage.setItem('tyibh-night',night?'1':'')}catch(_){}(document.getElementById('pondHint')||{}).innerHTML=night?'Tap the moon for morning.':'Tap the moon for night.'}
  rip.push({x,y,r:0,m:160});drop(x,y,24,2.4);if(RM)draw()});
 night=document.body.classList.contains('night');new MutationObserver(()=>{night=document.body.classList.contains('night')}).observe(document.body,{attributes:true,attributeFilter:['class']});
 if(!RM)requestAnimationFrame(loop);
@@ -3194,7 +3194,7 @@ const pondRO=new ResizeObserver(size);pondRO.observe(hero);
 hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();ptr={x:e.clientX-r.left,y:e.clientY-r.top};if(!followers.length)pickT=0;if(lastP){const d=Math.hypot(ptr.x-lastP.x,ptr.y-lastP.y),n=Math.min(8,Math.ceil(d/12));for(let i=1;i<=n;i++)drop(lastP.x+(ptr.x-lastP.x)*i/n,lastP.y+(ptr.y-lastP.y)*i/n,13,.42)}lastP={...ptr};if(RM){simWater();draw()}});
 hero.addEventListener('pointerleave',()=>{ptr=null;lastP=null;followers=[]});
 hero.addEventListener('pointerdown',e=>{const r=hero.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,m=moon();
- if(Math.hypot(x-m.x,y-m.y)<m.r*1.8){night=!night;hero.classList.toggle('night',night);document.body.classList.toggle('night',night);try{localStorage.setItem('tyibh-night',night?'1':'')}catch(_){}(document.getElementById('pondHint')||{}).innerHTML=night?'Tap the moon for morning.':'<span class="phl">Tap a lily pad to open its page. </span>Tap the moon for night.'}
+ if(Math.hypot(x-m.x,y-m.y)<m.r*1.8){night=!night;hero.classList.toggle('night',night);document.body.classList.toggle('night',night);try{localStorage.setItem('tyibh-night',night?'1':'')}catch(_){}(document.getElementById('pondHint')||{}).innerHTML=night?'Tap the moon for morning.':'Tap the moon for night.'}
  rip.push({x,y,r:0,m:160});drop(x,y,24,2.4);if(RM)draw()});
 night=document.body.classList.contains('night');new MutationObserver(()=>{night=document.body.classList.contains('night')}).observe(document.body,{attributes:true,attributeFilter:['class']});
 if(!RM)requestAnimationFrame(loop);
