@@ -3,7 +3,8 @@ import sys
 from scrub import scrub, check
 src, dst = sys.argv[1], sys.argv[2]
 s = open(src, encoding='utf-8').read()
-gate = ('<script>if(!localStorage.getItem("tyibh-uid"))location.replace("/");</script>'
+gate = ('<link rel="manifest" href="/manifest.webmanifest">'
+        '<script>if(!localStorage.getItem("tyibh-uid"))location.replace("/");</script>'
         '<script type="module" src="/src/sync.js"></script>')
 s = s.replace('</head>', gate + '</head>', 1)
 start = s.index('<footer>')

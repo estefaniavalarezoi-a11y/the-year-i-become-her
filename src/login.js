@@ -2,6 +2,11 @@ import { sb, currentUser, hydrate } from './cloud.js';
 
 const $ = (s) => document.querySelector(s);
 const msg = (t, err = false) => { $('#msg').textContent = t; $('#msg').classList.toggle('err', err); };
+// Opened from the Home Screen or Dock: the email link opens in the browser, so this window signs in with the code.
+const inApp = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+if (inApp) { $('#fine').textContent = 'No password. We email you a code to sign in.'; $('#go').textContent = '✦ Send my code'; }
+function showCode() { $('#codeForm').hidden = false; $('#haveCode').hidden = true; setTimeout(() => $('#code').focus(), 50); }
+$('#haveCode').addEventListener('click', showCode);
 
 async function openApp(user) {
   msg('Opening your universe…');
@@ -41,7 +46,21 @@ $('#form').addEventListener('submit', async (e) => {
     const busy = /rate limit|too many|seconds/i.test(error.message);
     return msg(busy ? 'Too many links for now ✦ Use the last email you got, or try again in about an hour.' : error.message, true);
   }
-  msg('✦ Check your email and tap the link to open your page. You can close this tab.');
+  if (inApp) { msg('✦ Check your email for your code.'); showCode(); }
+  else { msg('✦ Check your email and tap the link to open your page. You can close this tab.'); $('#haveCode').hidden = false; }
+});
+
+$('#codeForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const email = $('#email').value.trim(), token = $('#code').value.replace(/\D/g, '');
+  if (!email) return msg('Type your email above first ✦', true);
+  if (token.length < 6) return msg('Type the 6 numbers from your email ✦', true);
+  $('#goCode').disabled = true;
+  msg('Checking your code…');
+  const { data, error } = await sb.auth.verifyOtp({ email, token, type: 'email' });
+  $('#goCode').disabled = false;
+  if (error) return msg('That code didn’t work ✦ Check it, or ask for a new one above.', true);
+  if (data && data.user) openApp(data.user);
 });
 
 start();
