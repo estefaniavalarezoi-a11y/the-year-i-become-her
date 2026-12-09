@@ -76,7 +76,7 @@ addEventListener('pagehide', flush);
 async function signOut() {
   await flush();
   await sb.auth.signOut();
-  ['tyibh-uid', 'tyibh-synced-at', 'tyibh-urlmap', STATE_KEY].forEach((k) => localStorage.removeItem(k));
+  ['tyibh-uid', 'tyibh-synced-at', 'tyibh-urlmap', 'tyibh-audio-r2', STATE_KEY].forEach((k) => localStorage.removeItem(k));
   try { indexedDB.deleteDatabase('tyibh-audio'); } catch {}
   location.replace('/');
 }

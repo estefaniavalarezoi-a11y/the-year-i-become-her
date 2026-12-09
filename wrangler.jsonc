@@ -1,6 +1,8 @@
 {
   "name": "the-year-i-become-her",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./dist" },
+  "main": "worker/index.js",
+  "assets": { "directory": "./dist", "binding": "ASSETS" },
+  "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "tyibh-media" }],
   "preview_urls": false
 }

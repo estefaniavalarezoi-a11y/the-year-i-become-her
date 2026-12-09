@@ -3,3 +3,5 @@ dist
 .env
 .env.*
 __pycache__/
+.dev.vars
+.wrangler/
