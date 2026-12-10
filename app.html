@@ -341,7 +341,7 @@ body.night .mosparks i{color:#fff}
 .srtag{font:italic 400 16px var(--serif);color:var(--rose);margin-top:4px;letter-spacing:.02em}
 .srlead{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.45;text-wrap:balance}
 .sract{display:grid;gap:6px;justify-items:center;min-width:200px}
-.srgo{border:0;cursor:pointer;font:600 14px var(--sans);padding:12px 24px;border-radius:999px;color:#fff;background:linear-gradient(110deg,#e79bbf,#c9a6f2);box-shadow:0 8px 24px -8px rgba(200,110,170,.6);white-space:nowrap;transition:transform .3s,box-shadow .3s}
+.srgo{border:0;cursor:pointer;font:600 14px var(--sans);padding:12px 24px;border-radius:999px;color:#fff;background:linear-gradient(110deg,#e79bbf,#c9a6f2);box-shadow:0 8px 24px -8px rgba(200,110,170,.6);white-space:nowrap;transition:transform .16s var(--ease-o),box-shadow .2s var(--ease-o)}
 .srgo:hover{transform:translateY(-2px);box-shadow:0 12px 26px -8px rgba(200,110,170,.7)}
 .srgo:disabled{cursor:default;transform:none;background:rgba(255,255,255,.55);color:var(--head);box-shadow:0 0 0 1px rgba(200,140,175,.3);font:italic 400 16px var(--serif);padding:11px 24px}
 body.night .srgo:disabled{background:rgba(255,255,255,.08);color:#f3c9e0;box-shadow:0 0 0 1px rgba(255,255,255,.18)}
@@ -1372,6 +1372,34 @@ body.night .wrw{color:#fff;background:radial-gradient(closest-side,color-mix(in 
 @media(prefers-reduced-motion:no-preference){.wrbody{animation:wrIn .45s ease}@keyframes wrIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}
 
 .wrbr{display:none}@media(max-width:700px){.wrbr{display:inline}.wrinv .wrbd{font-size:14px}}
+
+/* ios + motion polish (10 dic) */
+:root{--ease-o:cubic-bezier(.23,1,.32,1)}
+.btn,.mochip,.ib,.agdel,nav.top a,.mrec button{transition:transform .16s var(--ease-o),background-color .2s var(--ease-o),box-shadow .2s var(--ease-o),opacity .2s var(--ease-o);-webkit-tap-highlight-color:transparent}
+.btn:active,.srgo:active:not(:disabled),.mochip:active,.ib:active,.agdel:active,nav.top a:active,.mrec button:active,.ck:active{transform:scale(.97)}
+.card{transition:transform .24s var(--ease-o),opacity .24s var(--ease-o)}
+.ck span{transition-duration:.2s}
+.wstat span{white-space:nowrap}
+.mrec button.lock{white-space:nowrap}
+.tname,.mfc .mk,#mnx .mnxph,.sreye,.abfund,nav.top .grp{font-size:11px}
+.tcards:not(.solo) .tname{font-size:10px;letter-spacing:.06em}
+.abk .abl{font-size:11px}
+.mfc .mk,#mnx .mnxph{font-size:11px!important}
+.hxdh small,.wrnote small{font-size:11px}
+@media (pointer:coarse){.agdel{min-width:36px;min-height:36px;display:inline-grid;place-items:center;font-size:18px}}
+@media (max-width:600px){
+ h2,.srcard h2,#today .today h2,#agenda.agx h2,.hscard h2,.jartxt h2,.yhhd h2,.drawer header h2,.brxbox h2{font-size:26px!important}
+ .greet h2{font-size:24px!important}
+ #meet .mhintro h2{font-size:30px!important}
+ h3,.mfc h3{font-size:24px}
+ p.num{font-size:36px!important}
+ .abv{font-size:24px!important}
+ .year{grid-template-columns:1fr!important;gap:12px}
+ .agdel{min-width:36px;min-height:36px;display:inline-grid;place-items:center;font-size:18px}
+ .mo .mg{gap:5px;row-gap:5px}
+ .mo .mg button{font-size:13px;border-radius:9px}
+ .mo .mg b{font-size:11px}
+}
 </style>
 <link rel="manifest" href="/manifest.webmanifest"><style>html.tyb-wait body{opacity:0}</style><script>if(!localStorage.getItem("tyibh-uid"))location.replace("/");document.documentElement.classList.add("tyb-wait");setTimeout(function(){document.documentElement.classList.remove("tyb-wait")},4000);</script><script type="module" src="/src/sync.js"></script></head>
 <body>
@@ -2540,7 +2568,7 @@ function renderLetter(){const L=S.letter,n=daysTo('2027-12-31');$('#envMsg').inn
 function renderYear(){renderLetter();const m=dayMap(),keys={};S.keys.forEach(k=>(keys[k.date]=keys[k.date]||[]).push(k));$('#yrLabel').textContent=yrView;
  $('#yearGrid').innerHTML=MN.map((name,mi)=>{const first=new Date(yrView,mi,1),n=new Date(yrView,mi+1,0).getDate(),off=(first.getDay()+6)%7,mk=`${yrView}-${pad(mi+1)}`;let cells='';for(let i=0;i<off;i++)cells+='<span></span>';
   for(let d=1;d<=n;d++){const k=`${mk}-${pad(d)}`,c=(m[k]||[]).length,l=c>=4?3:c>=2?2:c?1:0;const se=seasonOf(k);cells+=`<button data-act="yday" data-id="${k}" ${se?`style="--sc:${SCOL[se.c]||se.c}"`:''} class="${se?'sea ':''}${l?'l'+l:''}${keys[k]?' key':''}${k===TODAY?' td':''}${k>TODAY?' fut':''}${k===ySel?' sel':''}" aria-label="${name} ${d}${c?', '+c+' things done':''}${keys[k]?', '+esc(keys[k].map(x=>x.t).join(', ')):''}${se?', '+esc(se.t):''}">${d}${l?'<span class="dot"></span>':''}</button>`}
-  return `<div class="glass mo"><span class="mwater" aria-hidden="true"></span><h4>${name}</h4><input class="th" data-theme="${mk}" value="${esc(S.themes[mk]||'')}" placeholder="Name this month" aria-label="Theme for ${name}"><div class="mg">${['M','T','W','T','F','S','S'].map(x=>`<b>${x}</b>`).join('')}${cells}</div>${(()=>{const st=monthStats(mk);return `<div class="mrec"><span>${st.days?`${st.days} days ✦ ${st.wn} wins`:''}</span>${(()=>{const [yy,mo]=mk.split('-').map(Number),ld=new Date(yy,mo,0).getDate(),od=`${mk}-${pad(ld-2)}`;return TODAY>=od?`<button data-act="recap" data-id="${mk}">Recap</button>`:`<button class="lock" data-act="recapLock" data-msg="Your ${MN[mo-1]} opens on ${MN[mo-1].slice(0,3)} ${ld-2} ✦ keep living it" aria-label="My month locked">🔒 Opens ${MN[mo-1].slice(0,3)} ${ld-2}</button>`})()}</div>`})()}</div>`}).join('');
+  return `<div class="glass mo"><span class="mwater" aria-hidden="true"></span><h4>${name}</h4><input class="th" data-theme="${mk}" value="${esc(S.themes[mk]||'')}" placeholder="Name this month" aria-label="Theme for ${name}"><div class="mg">${['M','T','W','T','F','S','S'].map(x=>`<b>${x}</b>`).join('')}${cells}</div>${(()=>{const st=monthStats(mk);return `<div class="mrec"><span>${st.days?`${st.days} days ✦ ${st.wn} wins`:''}</span>${(()=>{const [yy,mo]=mk.split('-').map(Number),ld=new Date(yy,mo,0).getDate(),od=`${mk}-${pad(ld-2)}`;return TODAY>=od?`<button data-act="recap" data-id="${mk}">Recap</button>`:`<button class="lock" data-act="recapLock" data-msg="Your ${MN[mo-1]} opens on ${MN[mo-1].slice(0,3)} ${ld-2} ✦ keep living it" aria-label="My month locked">🔒 Opens ${MN[mo-1].slice(0,3)}&nbsp;${ld-2}</button>`})()}</div>`})()}</div>`}).join('');
  $('#seasonChips').innerHTML=S.seasons.map(s=>`<span class="schip"><i style="display:inline-block;width:12px;height:12px;border-radius:4px;background:${SCOL[s.c]||s.c}"></i>${esc(s.t)} <span class="mute" style="font-size:11px">${esc(S.cats[s.c]||'')} · ${parse(s.from).toLocaleDateString('en-US',{month:'short',day:'numeric'})} – ${parse(s.to).toLocaleDateString('en-US',{month:'short',day:'numeric'})}</span><button class="ib" data-act="seaDel" data-id="${s.id}" aria-label="Remove ${esc(s.t)}">×</button></span>`).join('')||'<span class="sm mute">Color your first season: a trip, a launch, a rest week.</span>';
  $('#seaColor').innerHTML=Object.entries(SCOL).map(([n,c])=>`<button type="button" role="radio" data-act="seaC" data-id="${n}" aria-checked="${n===seaC}"><i style="background:${c}"></i>${esc(S.cats[n]||n)}</button>`).join('');
  if(!document.activeElement||!document.activeElement.dataset||!document.activeElement.dataset.cat)$('#catLegend').innerHTML=Object.entries(SCOL).map(([n,c])=>`<span class="catl"><i style="background:${c}"></i><input data-cat="${n}" value="${esc(S.cats[n]||'')}" aria-label="Name for this color"></span>`).join('');
@@ -2808,7 +2836,7 @@ function renderWeek(){const el=document.getElementById('weekCard');if(!el)return
  const fmt=x=>x.toLocaleDateString('en-US',{month:'short',day:'numeric'});
  el.innerHTML=`${ready}<div class="wkh"><div><p class="sm mute">${wkOff===0?'My week':wkOff===-1?'Last week':'A past week'}<span class="wnav"><button data-act="wkPrev" aria-label="Previous week">‹</button><button data-act="wkNext" aria-label="Next week" ${wkOff===0?'disabled':''}>›</button></span></p><h3>${fmt(days[0])} – ${fmt(days[6])}</h3></div><label class="wword"><span class="sm mute">My week in one word</span><input type="text" data-wk="${wk}" maxlength="24" placeholder="Bloom" value="${esc(S.weeks[wk]||'')}"></label></div>
  <div class="wdays">${days.map((x,i)=>`<span class="${m[ks[i]]?'on':''}${ks[i]===TODAY?' td':''}${ks[i]>TODAY?' fut':''}"><b>${'MTWTFSS'[i]}</b><i>${m[ks[i]]?'✦':x.getDate()}</i></span>`).join('')}</div>
- <p class="wstat">${lit} ${lit===1?'star':'stars'} lit · ${wins} ${wins===1?'win':'wins'} · ${hab} habits · ${gr} gratitude ${gr===1?'day':'days'} · ${th} thoughts · ${rr} 3·6·9</p><button class="btn sm wall" data-act="arc" data-id="weeks">See all my weeks</button>`}
+ <p class="wstat"><span>${lit} ${lit===1?'star':'stars'} lit</span> · <span>${wins} ${wins===1?'win':'wins'}</span> · <span>${hab} habits</span> · <span>${gr} gratitude ${gr===1?'day':'days'}</span> · <span>${th} thoughts</span> · <span>${rr} 3·6·9</span></p><button class="btn sm wall" data-act="arc" data-id="weeks">See all my weeks</button>`}
 document.addEventListener('input',e=>{const t=e.target;if(t.dataset.wk){const v=t.value.trim();if(v)S.weeks[t.dataset.wk]=v;else delete S.weeks[t.dataset.wk];save();return}if(t.dataset.mr){const[mk,q]=t.dataset.mr.split('|');S.mref[mk]=S.mref[mk]||{};S.mref[mk][q]=t.value;save()}});
 function render(){syncSide();renderWeek();renderThoughts();renderJar();renderBoard2();renderDoor();renderCards();renderGrat();renderRitual();renderYear();renderCover();renderBoard();renderToday();renderCons();renderProof();renderHabits();renderMind();renderStudio()}
 document.querySelectorAll('.head').forEach((h,i)=>h.insertAdjacentHTML('afterbegin',LOTUS.replaceAll('id="lp','id="lp'+i+'_').replaceAll('url(#lp','url(#lp'+i+'_')));
