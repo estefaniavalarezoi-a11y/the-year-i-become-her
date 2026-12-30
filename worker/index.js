@@ -1,6 +1,7 @@
 // Private photos and voice recordings, stored in Cloudflare R2.
 // Every person can only reach her own folder: <user id>/...
 // Sign-in stays in Supabase; this worker asks Supabase who the token belongs to.
+import { hotmart, isRevoked } from './hotmart.js';
 
 const SUPABASE_URL = 'https://yvvxmkcppwrlugdnwtaw.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_6CR3JuEmBAUGsLq5onUItA_Pp4FBnOj';
@@ -30,6 +31,7 @@ async function userId(request, env) {
   if (!r.ok) return null;
   const u = await r.json();
   if (!u || !u.id) return null;
+  if (await isRevoked(env, u.email)) return null;
   if (who.size > 500) who.clear();
   who.set(token, { uid: u.id, until: Date.now() + 5 * 60 * 1000 });
   return u.id;
@@ -194,6 +196,7 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     try {
+      if (url.pathname === '/api/hotmart') return await hotmart(env, request, url.origin);
       if (url.pathname.startsWith('/api/')) return await api(env, url, request);
       if (url.pathname.startsWith('/m/') && (request.method === 'GET' || request.method === 'HEAD')) return await serve(env, url, request);
     } catch (e) {
