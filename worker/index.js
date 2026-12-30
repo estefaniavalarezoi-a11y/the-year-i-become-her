@@ -1,3 +1,5 @@
+import { backup } from './backup.js';
+
 // Private photos and voice recordings, stored in Cloudflare R2.
 // Every person can only reach her own folder: <user id>/...
 // Sign-in stays in Supabase; this worker asks Supabase who the token belongs to.
@@ -201,5 +203,9 @@ export default {
       return fail(500, 'something went wrong');
     }
     return env.ASSETS.fetch(request);
+  },
+  // Daily: copy everyone's text data to R2 and touch Supabase so it never pauses.
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(backup(env));
   },
 };
