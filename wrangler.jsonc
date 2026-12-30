@@ -4,5 +4,6 @@
   "main": "worker/index.js",
   "assets": { "directory": "./dist", "binding": "ASSETS" },
   "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "tyibh-media" }],
+  "triggers": { "crons": ["0 8 * * *"] },
   "preview_urls": false
 }
