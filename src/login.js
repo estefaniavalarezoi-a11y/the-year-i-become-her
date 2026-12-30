@@ -43,6 +43,7 @@ $('#form').addEventListener('submit', async (e) => {
   const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: location.origin + '/' } });
   $('#go').disabled = false;
   if (error) {
+    if (/signups? not allowed|otp_disabled|not allowed/i.test(error.message)) return msg('This email isn’t on the list yet ✦ Use the email you bought with. If you just bought, give it a minute and check your inbox.', true);
     const busy = /rate limit|too many|seconds/i.test(error.message);
     return msg(busy ? 'Too many links for now ✦ Use the last email you got, or try again in about an hour.' : error.message, true);
   }
