@@ -2141,13 +2141,24 @@ function writeStory(d,l,extra){
  const night=r(T(['Tonight, as the day winds down, I think about everything that happened today.','It is evening now. The house is quiet, and I replay my day with a smile.'],['Esta noche, mientras el día se calma, pienso en todo lo que pasó hoy.','Ya es de noche. La casa está en silencio y repaso mi día con una sonrisa.']));
  const letter=r(T(['If I could talk to the girl who first pinned this dream, I would hold her hands and tell her: you did it.','To the me who was still waiting: it came. All of it.'],['Si pudiera hablar con la chica que pinchó este sueño por primera vez, le tomaría las manos y le diría: lo lograste.','A la yo que todavía estaba esperando: llegó. Todo.']));
  const her=herLines(l);
- const shapes=[
-  [open,sceneLine,senses,named,feel,pause,work,her,extra,end],
-  [open,look,sceneLine,named,feel,her,extra,pause,end],
-  [open,night,sceneLine,named,work,feel,her,extra,end],
-  [open,named,sceneLine,senses,pause,her,extra,letter,end],
-  [open,sceneLine,named,her,extra,work,feel,pause,end]];
- return [...r(shapes),close].filter(Boolean).join('\n\n');
+ const rest=scenes.filter(x=>x!==scene).sort(()=>Math.random()-.5),s2=rest[0],s3=rest[1];
+ const pre2=r(T(['A little later, ','And then, ','Later on, '],['Más tarde, ','Y luego, ','Un rato después, '])),pre3=r(T(['Somewhere in the middle of the day, ','Without even planning it, ','Then, almost casually, '],['A mitad del día, ','Sin siquiera planearlo, ','Y de pronto, casi sin darme cuenta, ']));
+ const sc2=s2?pre2+s2+'.':'',sc3=s3?pre3+s3+'.':'';
+ const detail=r(T(['I stop for a second just to take it in, because I want to remember exactly how this feels.',"Nobody around me knows how long I waited for this, and that's okay. I know.",'I think about how many times I pictured this exact moment, and now I am really here, inside it.','Part of me still wants to pinch myself, and the other part just smiles, because it makes complete sense.'],['Me detengo un segundo solo para sentirlo, porque quiero acordarme exactamente de cómo se siente esto.','Nadie a mi alrededor sabe cuánto esperé esto, y está bien. Yo lo sé.','Pienso en cuántas veces imaginé este momento exacto, y ahora estoy aquí de verdad, dentro de él.','Una parte de mí todavía quiere pellizcarse, y la otra solo sonríe, porque todo tiene sentido.']));
+ const body=r(T(['My shoulders are down. My breathing is slow. There is no rush in me, no worry, nothing left to prove.','A warmth spreads from my chest all the way to my fingertips, and my whole body says yes.','For the first time in a long time, my mind is quiet. I am not planning the next thing. I am just here, and it is enough.'],['Mis hombros están sueltos. Mi respiración es lenta. No hay prisa en mí, ni preocupación, ni nada que demostrar.','Un calor se va desde mi pecho hasta las puntas de mis dedos, y todo mi cuerpo dice que sí.','Por primera vez en mucho tiempo, mi mente está en silencio. No estoy planeando lo siguiente. Solo estoy aquí, y es suficiente.']));
+ const oldme=r(T(['I think about the girl who first wrote this on her vision board, not sure she was allowed to want so much. I want to hug her. She was right to want it all.','I remember the nights I doubted it, and I send a little thank you to the girl who kept going anyway.'],['Pienso en la chica que escribió esto por primera vez en su vision board, sin saber si le estaba permitido querer tanto. Quiero abrazarla. Tenía razón en quererlo todo.','Me acuerdo de las noches en que dudé, y le mando un gracias chiquito a la chica que siguió de todos modos.']));
+ const ident=r(T(["I'm not hoping anymore, and I'm not chasing. I am the kind of woman this happens to, and it happens to me naturally.","This is not luck. This is who I became, and I am proud of every version of me that got me here."],['Ya no tengo esperanza de que pase, ni estoy persiguiendo nada. Soy la clase de mujer a la que esto le pasa, y me pasa con naturalidad.','Esto no es suerte. Es en quien me convertí, y estoy orgullosa de cada versión de mí que me trajo hasta aquí.']));
+ const thanks=r(T(['Thank you for the people who believed in me, for the days I wanted to quit and did not, and for every small yes that led me here.','Thank you for every sign, every quiet coincidence, every door that opened right when I needed it.'],['Gracias por las personas que creyeron en mí, por los días en que quise rendirme y no lo hice, y por cada pequeño sí que me trajo hasta aquí.','Gracias por cada señal, cada casualidad silenciosa, cada puerta que se abrió justo cuando la necesitaba.']));
+ const more=T('And tomorrow there is even more, because this was never the finish line. It was only proof that I can.','Y mañana hay todavía más, porque esto nunca fue la meta. Fue solo la prueba de que puedo.');
+ const P=[
+  [open],
+  [sceneLine,senses,detail],
+  [named,sc2,body],
+  [feel,sc3,her,extra],
+  [oldme,work,ident],
+  [pause,thanks,more,end],
+  [close]];
+ return P.map(p=>p.filter(Boolean).join(' ')).filter(Boolean).join('\n\n');
 }
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 /* ---------- Meet her: future self profile (S.her) ---------- */
